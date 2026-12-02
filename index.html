@@ -226,13 +226,22 @@
       color: #8B5A2B;
     }
 
-  .hero-logo {
+  .hero-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 1.25rem;
+}
+
+.hero-logo {
   display: block;
   width: 100%;
   max-width: 340px;
   height: auto;
-  margin-top: -5rem;
-  margin-bottom: -2rem;
+  margin-top: -1.5rem;
+  margin-bottom: -9rem;
 }
 
 .hero h1 {
@@ -256,11 +265,12 @@
   color: var(--ink);
 }
 
- .hero-rating {
+.hero-rating {
   display: inline-block;
-  margin-bottom: 1.5rem;
   font-size: 0.95rem;
-}   
+  position: relative;
+  left: 3.5rem;
+}
 
   .brand-name {
   color: #3E4E2F;
