@@ -1408,54 +1408,357 @@ Consultá el historial cuando lo necesites. </div>
         </div>
 
         <!-- Interactive Animal Search Demo -->
-        <div class="search-demo">
-          <div class="search-controls">
-            <h3 style="font-size:1.2rem; margin-bottom:0.85rem;">Probá buscar un animal</h3>
-            <label for="tagInput">Número de caravana</label>
-            <div class="search-input-row">
-              <input id="tagInput" class="search-input" type="text" value="M102" placeholder="Ej: M102" />
-              <button id="searchBtn" class="btn btn-primary" type="button">Buscar</button>
-            </div>
-            <div class="quick-chips">
-              <span>Ejemplos:</span>
-              <button type="button" class="chip" data-tag="M102">M102</button>
-              <button type="button" class="chip" data-tag="A047">A047</button>
-              <button type="button" class="chip" data-tag="T108">T108</button>
-            </div>
-            <div>
-              <button type="button" id="signalToggle" class="signal-toggle">
-                <span class="dot-live"></span>
-                <span id="signalText">Con señal</span>
-              </button>
-            </div>
-          </div>
+       <!-- =====================================================================
+  SIMULADOR "Probá buscar un animal" · MiAgroData
+  CÓMO USARLO EN LA LANDING (index.html):
+  1) Borrá el bloque <div class="search-demo"> ... </div> de la sección #como
+     (y su JS: "Interactive Tag Search Demo" + "Signal online/offline toggle").
+  2) Pegá en su lugar el bloque <section-sim> de abajo (HTML).
+  3) Pegá el <style> dentro de tu <style> y el <script> al final del body.
+===================================================================== -->
 
-          <div class="animal-result" id="animalResult">
-            <div class="animal-result-header">
-              <span class="animal-id" id="resId">Caravana N° M102</span>
-              <span class="badge badge-green" id="resStatus">Preñada</span>
-            </div>
-            <div class="animal-grid">
-              <div class="animal-field">
-                <span>Categoría</span>
-                <strong id="resCat">Vaquillona</strong>
-              </div>
-              <div class="animal-field">
-                <span>Sanidad</span>
-                <strong id="resSan">Aftosa y Brucelosis al día</strong>
-              </div>
-              <div class="animal-field">
-                <span>Genealogía</span>
-                <strong id="resGen">Padre: Toro #04 · Madre: Vaca #A19</strong>
-              </div>
-              <div class="animal-field">
-                <span>Último evento</span>
-                <strong id="resEvt">Tacto positivo · Parto est. 28 días</strong>
-              </div>
-            </div>
-          </div>
-        </div>
+<style>
+/* ---------- Simulador (todo con prefijo sim- para no chocar con tu CSS) ---------- */
+.sim-wrap{display:grid;grid-template-columns:1fr 430px;gap:2.5rem;align-items:start;background:var(--surface,#fff);border:1px solid var(--border,#DCD8CC);border-radius:16px;padding:1.75rem}
+.sim-side h3{font-size:1.2rem;margin-bottom:.6rem}
+.sim-side p{color:var(--ink-muted,#526055);font-size:.95rem;margin-bottom:1rem}
+.sim-chips{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;font-size:.8rem;color:var(--ink-muted,#526055);margin-bottom:1rem}
+.sim-chip{background:var(--bg,#F6F5F0);border:1px solid var(--border,#DCD8CC);border-radius:999px;padding:.25rem .7rem;font:600 .78rem 'DM Sans',sans-serif;cursor:pointer;color:var(--ink,#17241A)}
+.sim-chip:hover{border-color:#3E4E2F}
+.sim-tip{background:#F5EAD7;color:#7C4D12;border-radius:10px;padding:.65rem .85rem;font-size:.82rem;margin-bottom:1rem}
+.sim-signal{display:inline-flex;align-items:center;gap:.5rem;font:600 .82rem 'DM Sans',sans-serif;color:#3E4E2F;background:#E5ECE5;padding:.4rem .8rem;border-radius:999px;border:none;cursor:pointer}
+.sim-signal.off{background:#F5EAD7;color:#8B5A2B}
 
+/* Marco tipo celular */
+.sim{--vm:#3E4E2F;--cuero:#8B5A2B;--cuero2:#714823;--osc:#3B2A1D;--arena:#F5F3EE;--borde:#E2DCCB;--terra:#A8452F;--exito:#4F6B3A;
+  background:var(--arena);border:6px solid #17241A;border-radius:28px;overflow:hidden;font-family:'Inter','DM Sans',system-ui,sans-serif;color:var(--osc);
+  height:640px;display:flex;flex-direction:column;position:relative;box-shadow:0 14px 34px rgba(23,36,26,.18)}
+.sim *{box-sizing:border-box}
+.sim-head{background:var(--vm);border-bottom:3px solid var(--cuero);padding:10px 14px 8px;color:#FBF7ED;flex-shrink:0}
+.sim-head-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sim-logo{font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px}
+.sim-logo i{font-style:normal;background:rgba(255,255,255,.15);border-radius:6px;width:28px;height:28px;display:grid;place-items:center;font-size:15px}
+.sim-user{font-size:11px;font-weight:600;background:rgba(0,0,0,.15);border:1px solid rgba(251,247,237,.4);border-radius:8px;padding:5px 9px}
+.sim-title{margin:4px 0 0;font-size:13px;font-weight:500;opacity:.95;letter-spacing:.3px}
+.sim-body{flex:1;overflow-y:auto;padding:16px 14px 70px}
+.sim-card{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:18px 14px;box-shadow:0 2px 10px rgba(59,42,29,.06)}
+.sim-back{display:flex;align-items:center;gap:5px;background:none;border:none;color:var(--cuero2);font:600 12.5px inherit;cursor:pointer;padding:0;margin-bottom:12px}
+.sim-label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.sim-inwrap{position:relative;margin-bottom:12px}
+.sim-notch{position:absolute;top:-8px;left:20px;width:14px;height:14px;border-radius:50%;background:var(--arena);border:2px solid var(--borde);z-index:2}
+.sim-input{width:100%;font:600 26px inherit;padding:14px;border-radius:12px;border:2px solid var(--borde);background:#FFFDF8;color:var(--osc);text-align:center;letter-spacing:1px}
+.sim-input:focus{outline:3px solid var(--vm);outline-offset:2px}
+.sim-warn{font-size:12px;color:var(--cuero);font-weight:700;margin:6px 0 0}
+.sim-btn{width:100%;padding:13px;border-radius:12px;border:none;background:var(--vm);color:#FBF7ED;font:600 15px inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.sim-btn:disabled{opacity:.45;cursor:not-allowed}
+.sim-btn.cuero{background:var(--cuero)}
+.sim-btn.out{background:transparent;color:var(--vm);border:2px solid var(--vm);margin-top:10px}
+.sim-btn.outc{background:transparent;color:var(--cuero2);border:2px solid var(--cuero)}
+.sim-res{margin-top:14px;border-radius:12px;padding:14px;text-align:center}
+.sim-res.ok{background:#EFEBDD;border:1px solid #8A9A6B}
+.sim-res.no{background:#F6EFE0;border:1px solid var(--cuero)}
+.sim-res p{margin:0 0 10px;font-size:14px;line-height:1.4}
+.sim-big{font-size:26px;font-weight:700;margin-bottom:2px}
+.sim-sub{font-size:12.5px;color:#8A7A63;font-weight:600}
+.sim-head-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;gap:8px}
+.sim-badge{display:inline-block;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;color:#FBF7ED;white-space:nowrap}
+.sim-boxes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.sim-box{flex:1;min-width:92px;background:#F5F2EC;border-radius:10px;padding:9px 11px}
+.sim-box small{display:block;font-size:11px;color:#8A7A63;font-weight:600}
+.sim-box b{font-size:13px}
+.sim-next{background:#EFEBDD;border:1px dashed #8A9A6B;border-radius:10px;padding:11px 13px;margin-bottom:14px}
+.sim-next small{display:block;font-size:11px;font-weight:700;color:var(--vm);text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
+.sim-next div{font-size:13px;font-weight:600}
+.sim-sec{font-size:11px;font-weight:700;color:#8A9A6B;text-transform:uppercase;letter-spacing:.4px;margin:0 0 6px}
+.sim-fila{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:13px}
+.sim-fila span:first-child{color:#6B5A45}
+.sim-fila span:last-child{font-weight:600;text-align:right}
+.sim-fila .vacio{color:#A89A82;font-style:italic;font-weight:400}
+.sim-cria{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:9px 12px;border-radius:10px;border:1px solid var(--borde);background:#F5F2EC;margin-top:6px;font:inherit;cursor:pointer}
+.sim-cria b{font-size:13px}.sim-cria span{font-size:12px;color:#8A7A63;font-weight:600}
+.sim-lote{background:#F5F2EC;border-radius:8px;padding:7px 10px;font-size:12px;margin-top:6px}
+.sim-filtros{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.sim-pill{padding:6px 11px;border-radius:999px;border:2px solid var(--borde);background:#FFFDF8;color:var(--osc);font:600 12px inherit;cursor:pointer}
+.sim-pill.on{background:var(--vm);border-color:var(--vm);color:#FBF7ED}
+.sim-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:11px 13px;border-radius:10px;border:1px solid var(--borde);background:#FFFDF8;margin-bottom:8px;font:inherit;cursor:pointer}
+.sim-row b{font-size:15px;display:block}.sim-row small{font-size:12px;color:#8A7A63}
+.sim-tipos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 18px}
+.sim-tipo{padding:13px 8px;border-radius:12px;border:2px solid var(--borde);background:#FFFDF8;color:var(--osc);font:600 15px inherit;cursor:pointer}
+.sim-tipo.on{border-color:var(--vm);background:var(--vm);color:#FBF7ED}
+.sim-h3{background:var(--vm);color:#FBF7ED;font-size:15px;font-weight:600;padding:8px 12px;border-radius:8px;margin:14px 0 6px}
+.sim-tag{display:flex;justify-content:center;margin:6px 0 4px}
+.sim-tag div{background:var(--cuero);color:#FBF7ED;border-radius:12px;padding:10px 24px;text-align:center}
+.sim-tag b{font-size:22px;display:block}.sim-tag small{font-size:11px;opacity:.9;font-weight:600}
+.sim-check{width:46px;height:46px;border-radius:50%;background:var(--exito);display:grid;place-items:center;margin:0 auto 12px;color:#FBF7ED;font-size:24px}
+.sim-center{text-align:center}
+.sim-sync{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--exito);color:var(--exito);border-radius:999px;padding:4px 11px;font:600 11px 'Inter',sans-serif;box-shadow:0 2px 8px rgba(59,42,29,.12)}
+.sim-sync.pend{border-color:var(--terra);color:var(--terra)}
+.sim-sync.work{border-color:var(--cuero);color:var(--cuero)}
+.sim-foot{font-size:11px;color:#8A7A63;text-align:center;margin-top:14px}
+@media(max-width:900px){.sim-wrap{grid-template-columns:1fr;padding:1.1rem}.sim{max-width:430px;margin:0 auto;width:100%}}
+</style>
+
+<!-- ============ <section-sim>: reemplaza el viejo <div class="search-demo"> ============ -->
+<div class="sim-wrap" id="simWrap">
+  <div class="sim-side">
+    <h3>Probá buscar un animal</h3>
+    <p>Esta es una réplica de la app. Buscá una caravana, abrí la ficha, mirá la lista completa o dá de alta un animal nuevo, igual que en el campo.</p>
+    <div class="sim-chips">
+      <span>Ejemplos:</span>
+      <button type="button" class="sim-chip" data-ej="M102">M102</button>
+      <button type="button" class="sim-chip" data-ej="A047">A047</button>
+      <button type="button" class="sim-chip" data-ej="A016">A016</button>
+      <button type="button" class="sim-chip" data-ej="T108">T108</button>
+      <button type="button" class="sim-chip" data-ej="Z999">Z999 (no existe)</button>
+    </div>
+    <div class="sim-tip">⚠️ Igual que en la app, se respetan mayúsculas y minúsculas: probá <b>A047</b> y después <b>a047</b>.</div>
+    <button type="button" class="sim-signal" id="simSignal"><span>📶</span><span id="simSignalTxt">Con señal</span></button>
+    <p style="font-size:.8rem;margin:.7rem 0 0">Apagá la señal y dá de alta un animal: queda pendiente y se sincroniza solo al volver la conexión.</p>
+  </div>
+
+  <div class="sim" id="sim" aria-label="Simulador de MiAgroData">
+    <div class="sim-head">
+      <div class="sim-head-top">
+        <div class="sim-logo"><i>🌿</i>MiAgroData</div>
+        <div class="sim-user">Hola, Productor ▾</div>
+      </div>
+      <p class="sim-title" id="simTitulo">BUSCAR ANIMAL</p>
+    </div>
+    <div class="sim-body" id="simBody"></div>
+    <div class="sim-sync" id="simSync"><span>✅</span><span id="simSyncTxt">Guardado en la nube</span></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const root = document.getElementById('sim');
+  if (!root) return;
+  const body = document.getElementById('simBody');
+  const titulo = document.getElementById('simTitulo');
+
+  /* ---------- Fechas relativas a hoy (así los datos siempre se ven actuales) ---------- */
+  const hoy = new Date();
+  const iso = (d) => { const x = new Date(hoy); x.setDate(x.getDate() + d); return x.toISOString().slice(0, 10); };
+  const fmt = (s) => { const [y, m, d] = s.split('-'); return d + '/' + m + '/' + y; };
+  const sumar = (s, n) => { const x = new Date(s + 'T00:00:00'); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* ---------- Animales de ejemplo (mismos campos que la ficha real) ---------- */
+  const DB = {
+    M102: { tipo: 'Vaquillona', raza: 'Angus', est: 'Campo Norte', lote: 'Lote 2', nac: iso(-760), madre: 'A019', padre: 'La Joya',
+      ia: { fecha: iso(-130), nombre: 'SEMEX 4410' }, tacto: { fecha: iso(-85), res: 'Preniada', origen: 'IA' }, crias: [] },
+    A047: { tipo: 'Vaca', raza: 'Angus', est: 'Campo Norte', lote: 'Lote 1', nac: iso(-2300), madre: 'A003', padre: 'Rauch',
+      ia: { fecha: iso(-262), nombre: 'Escoses' }, tacto: { fecha: iso(-215), res: 'Preniada', origen: 'IA' }, crias: [{ car: 'T108', sexo: 'Macho' }] },
+    A016: { tipo: 'Vaca', raza: 'Hereford', est: 'Campo La Marta', lote: 'Lote 1', nac: iso(-2900), madre: null, padre: 'Messi',
+      ia: null, tacto: { fecha: iso(-300), res: 'Preniada', origen: null }, paricion: iso(-45), crias: [{ car: 'T110', sexo: 'Hembra' }] },
+    A031: { tipo: 'Vaca', raza: 'Angus', est: 'Campo Norte', lote: 'Lote 1', nac: iso(-2500), madre: null, padre: 'Rauch',
+      ia: null, tacto: { fecha: iso(-20), res: 'Vacia', origen: null }, crias: [] },
+    T108: { tipo: 'Ternero', raza: 'Angus', est: 'Campo Norte', lote: 'Lote 3', nac: iso(-60), madre: 'A047', padre: 'Escoses',
+      ia: null, tacto: null, crias: [], cria: true },
+    T110: { tipo: 'Ternera', raza: 'Hereford', est: 'Campo La Marta', lote: 'Lote 3', nac: iso(-45), madre: 'A016', padre: 'Messi',
+      ia: null, tacto: null, crias: [], cria: true },
+    '04': { tipo: 'Toro', raza: 'Angus', est: 'Campo Norte', lote: null, nac: iso(-1700), madre: null, padre: null,
+      ia: null, tacto: null, crias: [] }
+  };
+  const TIPOS = ['Vaca', 'Vaquillona', 'Toro', 'Novillo', 'Ternera', 'Ternero'];
+  const APLICA = ['Vaca', 'Vaquillona', 'Ternera'];
+
+  /* ---------- Misma lógica que la app ---------- */
+  function estado(a) {
+    if (a.cria || !APLICA.includes(a.tipo)) return null;
+    if ((a.paricion) || (a.crias && a.crias.length)) return { t: 'Parida', c: '#8B5A2B' };
+    if (a.tacto && a.tacto.res === 'Preniada') return { t: 'Preñada', c: '#4F6B3A' };
+    if (a.tacto && a.tacto.res === 'Vacia') return { t: 'Vacía', c: '#A8452F' };
+    return null;
+  }
+  function proxima(a) {
+    if (a.paricion) return 'Próximo servicio sugerido: ' + fmt(sumar(a.paricion, 40));
+    if (a.ia && !(a.crias && a.crias.length)) return 'Parto probable: ' + fmt(sumar(a.ia.fecha, 275)) + ' — ' + fmt(sumar(a.ia.fecha, 290));
+    if (a.cria) return 'Destete sugerido: ' + fmt(sumar(a.nac, 205));
+    return null;
+  }
+  const fila = (e, v) => '<div class="sim-fila"><span>' + e + '</span>' + (v ? '<span>' + esc(v) + '</span>' : '<span class="vacio">Sin registrar</span>') + '</div>';
+  const badge = (e) => e ? '<span class="sim-badge" style="background:' + e.c + '">' + e.t + '</span>' : '';
+
+  /* ---------- Estado de la pantalla ---------- */
+  let S = { p: 'buscar', q: '', res: null, car: null, origen: 'buscar', filtro: null, tipoAlta: null, online: true, pend: 0 };
+
+  function titular() {
+    return { buscar: 'BUSCAR ANIMAL', ficha: 'Ficha del animal', lista: 'TODOS MIS ANIMALES', alta: 'Nueva ficha', ok: 'Confirmación' }[S.p];
+  }
+
+  /* ---------- Sincronización (pastilla inferior) ---------- */
+  const sync = document.getElementById('simSync');
+  const syncTxt = document.getElementById('simSyncTxt');
+  function pintarSync(modo) {
+    sync.className = 'sim-sync';
+    const ic = sync.firstElementChild;
+    if (modo === 'pend') { sync.classList.add('pend'); ic.textContent = '📡'; syncTxt.textContent = 'Sin señal: pendiente'; }
+    else if (modo === 'off') { sync.classList.add('pend'); ic.textContent = '📡'; syncTxt.textContent = 'Sin señal: se guarda en el celu'; }
+    else if (modo === 'work') { sync.classList.add('work'); ic.textContent = '☁️'; syncTxt.textContent = 'Guardando...'; }
+    else { ic.textContent = '✅'; syncTxt.textContent = 'Guardado en la nube'; }
+  }
+  function refrescarSync() { pintarSync(!S.online ? (S.pend > 0 ? 'pend' : 'off') : 'ok'); }
+
+  /* ---------- Pantallas ---------- */
+  function vBuscar() {
+    return '<div class="sim-card">' +
+      '<label class="sim-label" for="simQ">Número de caravana</label>' +
+      '<div class="sim-inwrap"><div class="sim-notch"></div>' +
+      '<input id="simQ" class="sim-input" type="text" autocomplete="off" placeholder="Ej: M102" value="' + esc(S.q) + '">' +
+      '<p class="sim-warn">⚠️ Importante: El sistema respeta mayúsculas y minúsculas. (No es lo mismo A016 que a016).</p></div>' +
+      '<button class="sim-btn" id="simBuscar" data-act="buscar" ' + (S.q.trim() ? '' : 'disabled') + '>🔍 Buscar</button>' +
+      '<button class="sim-btn out" data-act="lista">☰ Ver todos los animales</button>' +
+      '<div id="simRes">' + vResultado() + '</div></div>' +
+      '<p class="sim-foot">Los datos se guardan tal como los cargás. Nada se completa automáticamente.</p>';
+  }
+  function vResultado() {
+    if (S.res === 'existe') {
+      const a = DB[S.car];
+      return '<div class="sim-res ok"><p><b>✅ Caravana registrada: N° ' + esc(S.car) + ' · ' + a.tipo + '</b></p>' +
+        '<button class="sim-btn" data-act="ficha" data-car="' + esc(S.car) + '" data-or="buscar">Ver / Editar Ficha</button></div>';
+    }
+    if (S.res === 'no') {
+      return '<div class="sim-res no"><p>No hay ninguna ficha con la caravana <b>' + esc(S.q.trim()) + '</b>.</p>' +
+        '<button class="sim-btn cuero" data-act="alta">Ingresar ficha</button></div>';
+    }
+    return '';
+  }
+
+  function vFicha() {
+    const a = DB[S.car]; const e = estado(a); const prox = proxima(a);
+    const origenTxt = a.tacto && a.tacto.origen ? (a.tacto.origen === 'IA' ? 'IATF' : 'Toro') : null;
+    let h = '<div class="sim-card"><button class="sim-back" data-act="volver">← ' + (S.origen === 'lista' ? 'Volver al listado' : 'Volver a buscar') + '</button>' +
+      '<div class="sim-head-row"><div><div class="sim-big" style="font-size:28px">N° ' + esc(S.car) + '</div>' +
+      '<div class="sim-sub" style="font-size:13px;margin-top:3px">' + a.tipo + (a.raza ? ' · ' + a.raza : '') + (a.est ? ' · ' + a.est : '') + '</div></div>' + badge(e) + '</div>' +
+      '<div class="sim-boxes">' +
+      '<div class="sim-box"><small>Nacimiento</small><b>' + (a.nac ? fmt(a.nac) : 'Sin registrar') + '</b></div>' +
+      '<div class="sim-box"><small>Madre</small><b>' + (a.madre || 'Sin registrar') + '</b></div>' +
+      '<div class="sim-box"><small>Padre</small><b>' + (a.padre || 'Sin registrar') + '</b></div></div>';
+    if (prox) h += '<div class="sim-next"><small>📅 Próxima acción</small><div>' + prox + '</div></div>';
+
+    h += '<p class="sim-sec">Historial reciente</p><div style="margin-bottom:14px">';
+    if (a.ia) h += fila('IATF (' + fmt(a.ia.fecha) + ')', a.ia.nombre);
+    if (a.tacto) {
+      h += fila('Tacto (' + fmt(a.tacto.fecha) + ')', a.tacto.res === 'Preniada' ? 'Preñada' : 'Vacía');
+      if (origenTxt) h += fila('Origen de la preñez', origenTxt);
+    }
+    if (a.paricion) h += fila('Parición (' + fmt(a.paricion) + ')', 'Registrada');
+    if (a.crias && a.crias.length) {
+      h += '<div style="margin-top:4px"><div style="font-size:12px;color:#6B5A45">Crías registradas (' + a.crias.length + ')</div>';
+      a.crias.forEach((c) => {
+        h += '<button class="sim-cria" data-act="ficha" data-car="' + esc(c.car) + '" data-or="ficha"><b>N° ' + esc(c.car) + '</b><span>' + (c.sexo === 'Macho' ? 'Ternero' : 'Ternera') + '</span></button>';
+      });
+      h += '</div>';
+    } else if (!a.ia && !a.tacto) {
+      h += '<p style="font-size:12.5px;color:#8A7A63;font-style:italic;margin:4px 0 0">Todavía no hay servicios, tactos ni crías registradas.</p>';
+    }
+    h += '</div><p class="sim-sec">Lote</p>' + fila('Lote actual', a.lote);
+    if (a.lote) h += '<div class="sim-lote"><b>' + fmt(iso(-20)) + '</b> · Sin lote → ' + esc(a.lote) + ' <span style="color:#8A7A63">(Alimentación)</span></div>';
+    h += '<button class="sim-btn cuero" style="margin-top:16px" data-act="demo-editar">Editar ficha</button></div>';
+    return h;
+  }
+
+  function vLista() {
+    const todos = Object.keys(DB).sort((x, y) => x.localeCompare(y, 'es', { numeric: true }));
+    const cont = {}; todos.forEach((k) => { cont[DB[k].tipo] = (cont[DB[k].tipo] || 0) + 1; });
+    const cats = TIPOS.filter((t) => cont[t]);
+    const lista = todos.filter((k) => !S.filtro || DB[k].tipo === S.filtro);
+    let h = '<div class="sim-card"><button class="sim-back" data-act="volver">← Volver a buscar</button>' +
+      '<div class="sim-big" style="font-size:18px;margin-bottom:12px">Todos los animales (' + todos.length + ')</div>' +
+      '<div class="sim-filtros"><button class="sim-pill ' + (S.filtro ? '' : 'on') + '" data-act="filtro" data-f="">Todas (' + todos.length + ')</button>' +
+      cats.map((c) => '<button class="sim-pill ' + (S.filtro === c ? 'on' : '') + '" data-act="filtro" data-f="' + c + '">' + c + ' (' + cont[c] + ')</button>').join('') + '</div>';
+    lista.forEach((k) => {
+      const a = DB[k];
+      h += '<button class="sim-row" data-act="ficha" data-car="' + esc(k) + '" data-or="lista"><div><b>N° ' + esc(k) + '</b><small>' + a.tipo + (a.est ? ' · ' + a.est : '') + (a.lote ? ' · Lote: ' + a.lote : '') + '</small></div>' + badge(estado(a)) + '</button>';
+    });
+    return h + '</div>';
+  }
+
+  function vAlta() {
+    const car = S.q.trim();
+    return '<div class="sim-card"><button class="sim-back" data-act="volver">← Volver a buscar</button>' +
+      '<div class="sim-tag"><div><b>N° ' + esc(car) + '</b><small>Ficha nueva</small></div></div>' +
+      '<p class="sim-foot" style="margin:2px 0 6px">Para cambiar el número, volvé a buscar.</p>' +
+      '<div class="sim-h3">Categoría <span style="color:#F2B8A8">*</span></div>' +
+      '<div class="sim-tipos">' + TIPOS.map((t) => '<button class="sim-tipo ' + (S.tipoAlta === t ? 'on' : '') + '" data-act="tipo" data-t="' + t + '">' + t + '</button>').join('') + '</div>' +
+      '<button class="sim-btn cuero" data-act="guardar" ' + (S.tipoAlta ? '' : 'disabled') + '>Registrar animal</button></div>';
+  }
+
+  function vOk() {
+    const a = DB[S.car];
+    return '<div class="sim-card sim-center" style="padding:26px 16px"><div class="sim-check">✓</div>' +
+      '<p style="font-weight:600;margin:0 0 16px">Animal registrado correctamente</p>' +
+      '<div style="background:#3E4E2F;border-radius:12px;padding:14px 26px;margin-bottom:18px;color:#FBF7ED"><div style="font-size:28px;font-weight:700">' + esc(S.car) + '</div><div style="font-size:13px;color:#8A9A6B;font-weight:600">' + a.tipo + '</div></div>' +
+      (S.online ? '' : '<p style="font-size:12.5px;color:#A8452F;font-weight:600;margin:0 0 14px">📡 Sin señal: quedó guardado en el celular y se sube solo cuando vuelva la conexión.</p>') +
+      '<button class="sim-btn" data-act="ficha" data-car="' + esc(S.car) + '" data-or="buscar" style="margin-bottom:10px">Ver ficha</button>' +
+      '<button class="sim-btn outc" data-act="nueva">Buscar otra caravana</button></div>';
+  }
+
+  function render() {
+    titulo.textContent = titular();
+    body.innerHTML = { buscar: vBuscar, ficha: vFicha, lista: vLista, alta: vAlta, ok: vOk }[S.p]();
+    body.scrollTop = 0;
+    refrescarSync();
+  }
+
+  /* ---------- Acciones ---------- */
+  function buscar() {
+    const n = S.q.trim(); if (!n) return;
+    if (DB[n]) { S.res = 'existe'; S.car = n; } else { S.res = 'no'; }
+    document.getElementById('simRes').innerHTML = vResultado();
+  }
+  function buscarEjemplo(c) { S = Object.assign(S, { p: 'buscar', q: c, res: null }); render(); buscar(); }
+
+  root.addEventListener('input', (e) => {
+    if (e.target.id !== 'simQ') return;
+    S.q = e.target.value; S.res = null;
+    document.getElementById('simBuscar').disabled = !S.q.trim();
+    document.getElementById('simRes').innerHTML = '';
+  });
+  root.addEventListener('keydown', (e) => { if (e.target.id === 'simQ' && e.key === 'Enter') buscar(); });
+
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const act = b.dataset.act;
+    if (act === 'buscar') buscar();
+    else if (act === 'ficha') { S.car = b.dataset.car; S.origen = b.dataset.or === 'ficha' ? S.origen : b.dataset.or; S.p = 'ficha'; render(); }
+    else if (act === 'volver') { S.p = S.p === 'ficha' && S.origen === 'lista' ? 'lista' : 'buscar'; render(); }
+    else if (act === 'lista') { S.p = 'lista'; S.filtro = null; render(); }
+    else if (act === 'filtro') { S.filtro = b.dataset.f || null; render(); }
+    else if (act === 'alta') { S.p = 'alta'; S.tipoAlta = null; render(); }
+    else if (act === 'tipo') { S.tipoAlta = S.tipoAlta === b.dataset.t ? null : b.dataset.t; render(); }
+    else if (act === 'guardar') {
+      const car = S.q.trim();
+      DB[car] = { tipo: S.tipoAlta, raza: null, est: null, lote: null, nac: null, madre: null, padre: null, ia: null, tacto: null, crias: [] };
+      S.car = car; S.p = 'ok';
+      if (!S.online) S.pend += 1;
+      else { pintarSync('work'); setTimeout(refrescarSync, 900); }
+      render();
+      if (S.online) { pintarSync('work'); setTimeout(refrescarSync, 900); }
+    }
+    else if (act === 'nueva') { S = Object.assign(S, { p: 'buscar', q: '', res: null }); render(); }
+    else if (act === 'demo-editar') { b.textContent = 'En la app real acá editás toda la ficha ✏️'; b.disabled = true; }
+  });
+
+  /* Chips de ejemplo (fuera del marco) */
+  document.querySelectorAll('.sim-chip').forEach((c) => c.addEventListener('click', () => buscarEjemplo(c.dataset.ej)));
+
+  /* Con señal / sin señal */
+  const sig = document.getElementById('simSignal'), sigTxt = document.getElementById('simSignalTxt');
+  sig.addEventListener('click', () => {
+    S.online = !S.online;
+    sig.classList.toggle('off', !S.online);
+    sigTxt.textContent = S.online ? 'Con señal' : 'Sin señal (modo potrero)';
+    if (S.online && S.pend > 0) {
+      pintarSync('work');
+      setTimeout(() => { S.pend = 0; refrescarSync(); }, 1100);
+    } else refrescarSync();
+  });
+
+  render();
+})();
+</script>
         <div style="margin-top:2rem; text-align:center;">
           <a href="https://app.miagrodata.com.ar/?utm_source=landing" class="btn btn-primary">PROBALA GRATIS</a>
         </div>
