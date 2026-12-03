@@ -1029,12 +1029,38 @@
       text-align: center;
     }
 
+        /* Quiénes somos */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .about-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+    .about-text p {
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
+      max-width: 60ch;
+    }
+    .about-sign {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
     @media (max-width: 900px) {
       .hero-grid,
       .featured-benefits,
       .accordion-grid,
       .steps-grid,
       .search-demo,
+      .about-grid,
       .pricing-grid {
         grid-template-columns: 1fr;
       }
@@ -1208,6 +1234,7 @@
         <a href="#como">¿Cómo funciona?</a>
         <a href="#suscripcion">Suscripción</a>
         <a href="#faq">Preguntas frecuentes</a>
+        <a href="#quienes">Quiénes somos</a>
         <a href="#contacto">Contacto</a>
       </nav>
 
@@ -1223,6 +1250,7 @@
       <a href="#como">¿Cómo funciona?</a>
       <a href="#suscripcion">Suscripción</a>
       <a href="#faq">Preguntas frecuentes</a>
+      <a href="#quienes">Quiénes somos</a>
       <a href="#contacto">Contacto</a>
       <a href="https://app.miagrodata.com.ar">Iniciá sesión</a>
     </div>
@@ -1334,7 +1362,7 @@
             </button>
             <div class="acc-panel">
               <div class="acc-panel-inner">
-                <div class="acc-content">Cada productor ve únicamente su información: nadie más accede a tus datos. Todo se guarda en tu cuenta y queda respaldado en la nube</div>
+                <div class="acc-content">Cada productor ve únicamente su información: nadie más accede a tus datos. Todo se guarda en tu cuenta y queda respaldado en la nube. Y son tuyos: podés descargarlos en PDF o Excel cuando quieras.</div>
               </div>
             </div>
           </div>
@@ -1954,6 +1982,18 @@ Consultá el historial cuando lo necesites. </div>
             </div>
           </div>
 
+                    <div class="acc-item">
+            <button class="acc-trigger" type="button" aria-expanded="false">
+              <span class="acc-title">¿Puedo llevarme mis datos si dejo de usarla?</span>
+              <span class="acc-plus">+</span>
+            </button>
+            <div class="acc-panel">
+              <div class="acc-panel-inner">
+                <div class="faq-content">Sí. Los datos son tuyos y los podés descargar en PDF o Excel en cualquier momento. No existe un tiempo de permanencia mínima de suscripción. </div>
+              </div>
+            </div>
+          </div>
+
           <div class="acc-item">
             <button class="acc-trigger" type="button" aria-expanded="false">
               <span class="acc-title">¿Qué pasa cuando terminan los 15 días?</span>
@@ -1977,6 +2017,21 @@ Consultá el historial cuando lo necesites. </div>
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+        <!-- QUIÉNES SOMOS -->
+    <section id="quienes">
+      <div class="container about-grid">
+        <img src="quienes.jpg" alt="Equipo de MiAgroData en el campo" class="about-photo" />
+        <div class="about-text">
+          <div class="eyebrow">Quiénes somos</div>
+          <h2>Hecha por gente del campo, <span class="brand-name">para el campo</span></h2>
+          <p>[Tu historia en 2 o 3 líneas: de dónde sos, qué hacías antes, por qué creaste MiAgroData. Ej: "Nací en el campo y vi cómo se perdían datos entre cuadernos y planillas..."]</p>
+          <p>[Cómo la fuiste armando: con qué productores o veterinarios la probaste y qué cambiaste a partir de lo que te dijeron.]</p>
+          <p>Hoy MiAgroData la usan [X] productores y [X] animales cargados, y la seguimos mejorando con cada consulta que nos llega.</p>
+          <p class="about-sign">[Tu nombre] · [Ciudad, provincia]</p>
         </div>
       </div>
     </section>
