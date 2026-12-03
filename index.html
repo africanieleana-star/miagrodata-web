@@ -714,6 +714,7 @@
     }
 
     .step-card {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -721,13 +722,13 @@
     }
 
     .step-num {
-      width: 32px;
-      height: 32px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: var(--green-soft);
-      color: var(--green);
+      background: var(--green);
+      color: #FFFFFF;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 1rem;
       display: grid;
       place-items: center;
       margin-bottom: 1rem;
@@ -1155,6 +1156,39 @@
 .hi-bub.me{align-self:flex-end;background:var(--vm);color:#FBF7ED;border-bottom-right-radius:4px}
 .hi-bub.bot{align-self:flex-start;background:#fff;border:1px solid #DDD3BF;border-left:4px solid var(--vm);border-bottom-left-radius:4px}
 
+
+        /* ===== Flechas entre los pasos ===== */
+    @media (min-width: 901px) {
+      .step-card:not(:last-child)::after {
+        content: "→";
+        position: absolute;
+        top: 1.65rem;
+        right: -1.15rem;
+        width: 1.05rem;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--earth);
+        z-index: 2;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .step-card:not(:last-child)::after {
+        content: "↓";
+        position: absolute;
+        left: 50%;
+        bottom: -1.25rem;
+        transform: translateX(-50%);
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--earth);
+        z-index: 2;
+      }
+    }
     
   </style>
 </head>
@@ -1426,19 +1460,19 @@ Consultá el historial cuando lo necesites. </div>
           <div class="step-card">
             <div class="step-num">1</div>
             <h3>Registrate gratis</h3>
-            <p>Creá tu cuenta con tu email. Probala 15 días, sin tarjetas.</p>
+            <p>Creá tu cuenta con tu email y probala 15 días, sin tarjeta.</p>
           </div>
 
           <div class="step-card">
             <div class="step-num">2</div>
             <h3>Cargá tus animales</h3>
-            <p>Cargá tus animales de forma manual o a través de un Excel.</p>
+            <p>Cargá tus animales de forma manual o a través de un Excel, todos juntos. Simple y rápido.</p>
           </div>
 
           <div class="step-card">
             <div class="step-num">3</div>
             <h3>Consultá tu rodeo</h3>
-            <p>Estadísticas, sanidad y genealogía en un solo lugar, o preguntale al chat.</p>
+            <p>Mirá cuántas vacas están preñadas, qué vacunas tocan este mes y quién es el padre de cada ternero. O preguntáselo al chat, por voz o texto.</p>
           </div>
         </div>
 
