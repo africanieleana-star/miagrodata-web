@@ -1723,17 +1723,28 @@ Consultá el historial cuando lo necesites. </div>
   }
   function refrescarSync() { pintarSync(!S.online ? (S.pend > 0 ? 'pend' : 'off') : 'ok'); }
 
-  /* ---------- Pantallas ---------- */
-  function vBuscar() {
-    return '<div class="sim-card">' +
-      '<label class="sim-label" for="simQ">Número de caravana</label>' +
-      '<div class="sim-inwrap"><div class="sim-notch"></div>' +
+
+/* ---------- Pantallas ---------- */
+function vBuscar() {
+  return '<div class="sim-card">' +
+    '<label class="sim-label" for="simQ">Número de caravana</label>' +
+
+    '<div class="sim-inwrap">' +
+      '<div class="sim-notch"></div>' +
       '<input id="simQ" class="sim-input" type="text" autocomplete="off" placeholder="Ej: M102" value="' + esc(S.q) + '">' +
+    '</div>' +
+
+    '<div class="sim-actions">' +
       '<button class="sim-btn" id="simBuscar" data-act="buscar" ' + (S.q.trim() ? '' : 'disabled') + '>🔍 Buscar</button>' +
       '<button class="sim-btn out" data-act="lista">☰ Ver todos los animales</button>' +
-      '<div id="simRes">' + vResultado() + '</div></div>' +
-      '<p class="sim-foot">Los datos se guardan tal como los cargás. Nada se completa automáticamente.</p>';
-  }
+    '</div>' +
+
+    '<div id="simRes">' + vResultado() + '</div>' +
+
+    '<p class="sim-foot">Los datos se guardan tal como los cargás. Nada se completa automáticamente.</p>' +
+  '</div>';
+}
+
   function vResultado() {
     if (S.res === 'existe') {
       const a = DB[S.car];
