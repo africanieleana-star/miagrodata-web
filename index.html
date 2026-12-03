@@ -288,7 +288,7 @@
     }
 
     h2 {
-      font-size: clamp(1.75rem, 3.4vw, 2.4rem)
+      font-size: clamp(1.75rem, 3.4vw, 2.4rem);
       margin-bottom: 0.9rem;
     }
 
@@ -1073,7 +1073,58 @@
       color: var(--ink);        
     }
 
-  
+      /* ===== Feedlot demo ===== */
+    .feedlot-block { margin-top: 3rem; }
+    .feedlot-head { text-align: center; max-width: 640px; margin: 0 auto 1.75rem; }
+    .feedlot-head h2 { margin-bottom: 0.9rem; }
+    .feedlot-head p { color: var(--ink-muted); }
+    .feedlot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .feedlot-top {
+      background: var(--green); color: #F6F5F0;
+      padding: 0.95rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.88rem; font-weight: 600;
+    }
+    .fl-tabs { display: flex; gap: 0.4rem; padding: 0.9rem 1.25rem 0; flex-wrap: wrap; }
+    .fl-tab {
+      background: transparent; border: 1px solid var(--border); color: var(--ink-muted);
+      padding: 0.4rem 0.9rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; font-family: inherit; transition: all .18s;
+    }
+    .fl-tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .fl-panel { display: none; padding: 1.15rem 1.25rem 1.35rem; }
+    .fl-panel.active { display: block; }
+    .fl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: center; }
+    .fl-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; margin-bottom: 1rem; }
+    .fl-pen {
+      display: flex; justify-content: space-between; align-items: center; gap: .75rem;
+      padding: .75rem .9rem; border: 1px solid var(--border); border-radius: 10px;
+      margin-bottom: .55rem; background: var(--bg);
+    }
+    .fl-pen strong { font-size: .92rem; }
+    .fl-pen span.sub { display: block; font-size: .78rem; color: var(--ink-muted); }
+    .fl-chart { width: 100%; height: auto; }
+    .fl-bar-row { margin-bottom: .75rem; }
+    .fl-bar-label { display: flex; justify-content: space-between; font-size: .82rem; font-weight: 600; margin-bottom: .25rem; }
+    .fl-bar { height: 10px; background: var(--bg-alt); border-radius: 999px; overflow: hidden; }
+    .fl-bar > div { height: 100%; background: var(--green); border-radius: 999px; transition: width .5s ease; }
+    .fl-input-row { display: flex; gap: .55rem; margin-bottom: .9rem; align-items: center; }
+    .fl-input-row label { font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
+    .fl-range { width: 100%; accent-color: var(--green); }
+    .fl-alert {
+      margin-top: .9rem; padding: .65rem .85rem; border-radius: 9px; font-size: .8rem; font-weight: 600;
+      background: #F8E4DF; color: #8F2D19;
+    }
+    .fl-chips { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: 1.25rem; }
+    .fl-chip { font-size: .8rem; font-weight: 600; background: var(--green-soft); color: var(--green); padding: .35rem .8rem; border-radius: 999px; }
+
+    
     @media (max-width: 1180px) {
       nav.desktop-nav { gap: 0.9rem; }
       nav.desktop-nav a { font-size: 0.85rem; }
@@ -1085,10 +1136,15 @@
       .featured-benefits,
       .accordion-grid,
       .steps-grid,
-      .search-demo,
+            .search-demo,
       .about-grid,
+      .fl-grid,
       .pricing-grid {
         grid-template-columns: 1fr;
+      }
+
+      .fl-kpis .kpi-num {
+        font-size: 1.15rem;
       }
 
       nav.desktop-nav,
@@ -1902,7 +1958,103 @@ function vBuscar() {
 
   render();
 })();
-</script>
+</script
+
+          <!-- FEEDLOT DEMO -->
+        <div class="feedlot-block">
+          <div class="feedlot-head">
+            <div class="eyebrow">Para engorde a corral</div>
+            <h2>Y si tenés <span class="brand-name">feedlot</span>, todavía más control</h2>
+            <p>Corrales, mixer, pesadas, insumos y resultados en un solo lugar. Probalo con datos de ejemplo.</p>
+          </div>
+
+          <div class="feedlot-card">
+            <div class="feedlot-top">
+              <span>MiAgroData · Feedlot</span>
+              <span class="sync-pill"><span class="dot-live"></span>Guardado en la nube</span>
+            </div>
+
+            <div class="fl-tabs" role="tablist">
+              <button type="button" class="fl-tab active" data-fl="corrales">🏠 Corrales</button>
+              <button type="button" class="fl-tab" data-fl="mixer">🚜 Mixer</button>
+              <button type="button" class="fl-tab" data-fl="pesadas">⚖️ Pesadas</button>
+              <button type="button" class="fl-tab" data-fl="resultados">📈 Resultados</button>
+            </div>
+
+            <!-- CORRALES -->
+            <div class="fl-panel active" id="fl-corrales">
+              <div class="fl-kpis">
+                <div class="kpi-box"><div class="kpi-num">4</div><div class="kpi-lbl">Corrales</div></div>
+                <div class="kpi-box"><div class="kpi-num">480</div><div class="kpi-lbl">Cabezas</div></div>
+                <div class="kpi-box"><div class="kpi-num">0,3%</div><div class="kpi-lbl">Bajas</div></div>
+              </div>
+              <div class="fl-pen"><div><strong>Corral 1</strong><span class="sub">120 cab · Novillitos · 84 días</span></div><span class="badge badge-green">En engorde</span></div>
+              <div class="fl-pen"><div><strong>Corral 2</strong><span class="sub">130 cab · Terneros · 51 días</span></div><span class="badge badge-green">En engorde</span></div>
+              <div class="fl-pen"><div><strong>Corral 3</strong><span class="sub">110 cab · Vaquillonas · 112 días</span></div><span class="badge badge-amber">Cerca del objetivo</span></div>
+              <div class="fl-pen"><div><strong>Corral 4</strong><span class="sub">120 cab · Terneras · 23 días</span></div><span class="badge badge-green">En engorde</span></div>
+              <div class="fl-alert">⚠️ Retiro sanitario vigente en Corral 3: no enviar a faena antes del 14/12.</div>
+            </div>
+
+            <!-- MIXER -->
+            <div class="fl-panel" id="fl-mixer">
+              <div class="fl-grid">
+                <div>
+                  <div class="fl-input-row" style="flex-direction:column; align-items:stretch;">
+                    <label for="mixerKg">Kg que salieron del mixer: <span id="mixerKgVal">3.000</span> kg</label>
+                    <input type="range" class="fl-range" id="mixerKg" min="1000" max="6000" step="100" value="3000" />
+                  </div>
+                  <p style="font-size:.85rem; color:var(--ink-muted);">Cargás una vez lo que salió del mixer y se reparte solo entre los corrales, según las cabezas. También descuenta los insumos del stock.</p>
+                </div>
+                <div id="mixerReparto"></div>
+              </div>
+            </div>
+
+            <!-- PESADAS -->
+            <div class="fl-panel" id="fl-pesadas">
+              <div class="fl-grid">
+                <svg class="fl-chart" viewBox="0 0 320 180" role="img" aria-label="Curva de peso">
+                  <line x1="30" y1="150" x2="305" y2="150" stroke="#DCD8CC"/>
+                  <line x1="30" y1="95" x2="305" y2="95" stroke="#DCD8CC" stroke-dasharray="3 4"/>
+                  <line x1="30" y1="40" x2="305" y2="40" stroke="#B5593C" stroke-dasharray="5 4"/>
+                  <text x="305" y="34" font-size="10" fill="#B5593C" text-anchor="end">Objetivo 420 kg</text>
+                  <polyline fill="none" stroke="#26402B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                    points="35,140 90,122 145,100 200,78 255,58"/>
+                  <g fill="#26402B"><circle cx="35" cy="140" r="4"/><circle cx="90" cy="122" r="4"/><circle cx="145" cy="100" r="4"/><circle cx="200" cy="78" r="4"/><circle cx="255" cy="58" r="4"/></g>
+                  <g font-size="10" fill="#526055" text-anchor="middle"><text x="35" y="168">Ingreso</text><text x="145" y="168">Día 40</text><text x="255" y="168">Día 84</text></g>
+                </svg>
+                <div>
+                  <div class="fl-kpis" style="grid-template-columns:1fr 1fr;">
+                    <div class="kpi-box"><div class="kpi-num">1,42</div><div class="kpi-lbl">Aumento kg/día</div></div>
+                    <div class="kpi-box"><div class="kpi-num">387</div><div class="kpi-lbl">Peso actual kg</div></div>
+                  </div>
+                  <p style="font-size:.85rem; color:var(--ink-muted);">Cargá pesadas a mano o importá el CSV de tu balanza: la app calcula el promedio y proyecta cuándo llegan al peso objetivo.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- RESULTADOS -->
+            <div class="fl-panel" id="fl-resultados">
+              <div class="fl-kpis">
+                <div class="kpi-box"><div class="kpi-num">6,2 : 1</div><div class="kpi-lbl">Conversión</div></div>
+                <div class="kpi-box"><div class="kpi-num">1,42</div><div class="kpi-lbl">Kg/día</div></div>
+                <div class="kpi-box"><div class="kpi-num">$ 1.850</div><div class="kpi-lbl">Costo por kg</div></div>
+              </div>
+              <div class="fl-bar-row"><div class="fl-bar-label"><span>Avance al peso objetivo</span><span>78%</span></div><div class="fl-bar"><div style="width:78%"></div></div></div>
+              <div class="fl-bar-row"><div class="fl-bar-label"><span>Stock de maíz</span><span>62%</span></div><div class="fl-bar"><div style="width:62%"></div></div></div>
+              <p style="font-size:.85rem; color:var(--ink-muted); margin-top:.5rem;">Conversión, costo por kilo producido y margen de cada corral, calculados solos con lo que cargaste.</p>
+            </div>
+          </div>
+
+          <div class="fl-chips">
+            <span class="fl-chip">Alimentación y dietas</span>
+            <span class="fl-chip">Sanidad y retiros</span>
+            <span class="fl-chip">Insumos y stock</span>
+            <span class="fl-chip">Salidas y clientes</span>
+            <span class="fl-chip">Informes PDF</span>
+            <span class="fl-chip">Funciona sin señal</span>
+          </div>
+        </div>
+  
         <div style="margin-top:2rem; text-align:center;">
           <a href="https://app.miagrodata.com.ar/?utm_source=landing" class="btn btn-primary">PROBALA GRATIS</a>
         </div>
@@ -2193,6 +2345,49 @@ function vBuscar() {
     
     setupAccordion('benefitsAccordion');
     setupAccordion('faqAccordion');
+
+  
+    // ===== Feedlot demo =====
+    (function () {
+      // Pestañas
+      document.querySelectorAll('.fl-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.fl-tab').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.fl-panel').forEach(p => p.classList.remove('active'));
+          tab.classList.add('active');
+          document.getElementById('fl-' + tab.dataset.fl).classList.add('active');
+        });
+      });
+
+      // Mixer: reparte los kg entre corrales según las cabezas
+      const corrales = [
+        { n: 'Corral 1', cab: 120 },
+        { n: 'Corral 2', cab: 130 },
+        { n: 'Corral 3', cab: 110 },
+        { n: 'Corral 4', cab: 120 }
+      ];
+      const input = document.getElementById('mixerKg');
+      const valor = document.getElementById('mixerKgVal');
+      const reparto = document.getElementById('mixerReparto');
+      if (!input || !valor || !reparto) return;
+
+      const maxCab = Math.max(...corrales.map(c => c.cab));
+      const cabTotal = corrales.reduce((s, c) => s + c.cab, 0);
+
+      function renderMixer() {
+        const total = Number(input.value);
+        valor.textContent = total.toLocaleString('es-AR');
+        reparto.innerHTML = corrales.map(c => {
+          const kg = Math.round(total * c.cab / cabTotal);
+          const ancho = Math.round(c.cab / maxCab * 100);
+          return '<div class="fl-bar-row"><div class="fl-bar-label"><span>' + c.n + ' · ' + c.cab +
+            ' cab</span><span>' + kg.toLocaleString('es-AR') + ' kg</span></div>' +
+            '<div class="fl-bar"><div style="width:' + ancho + '%"></div></div></div>';
+        }).join('');
+      }
+      input.addEventListener('input', renderMixer);
+      renderMixer();
+    })();
 
   </script>
   <script>
