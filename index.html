@@ -1073,7 +1073,7 @@
       color: var(--ink);        
     }
 
-      /* ===== Feedlot demo ===== */
+          /* ===== Feedlot demo ===== */
     .feedlot-block { margin-top: 3rem; }
     .feedlot-head { text-align: center; max-width: 640px; margin: 0 auto 1.75rem; }
     .feedlot-head h2 { margin-bottom: 0.9rem; }
@@ -1089,8 +1089,15 @@
       background: var(--green); color: #F6F5F0;
       padding: 0.95rem 1.25rem;
       display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: .5rem;
       font-size: 0.88rem; font-weight: 600;
     }
+    .fl-top-right { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+    .fl-reset {
+      background: rgba(255,255,255,.14); color: #F6F5F0; border: none; border-radius: 999px;
+      padding: .28rem .7rem; font-size: .76rem; font-weight: 600; font-family: inherit; cursor: pointer;
+    }
+    .fl-reset:hover { background: rgba(255,255,255,.24); }
     .fl-tabs { display: flex; gap: 0.4rem; padding: 0.9rem 1.25rem 0; flex-wrap: wrap; }
     .fl-tab {
       background: transparent; border: 1px solid var(--border); color: var(--ink-muted);
@@ -1100,28 +1107,67 @@
     .fl-tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
     .fl-panel { display: none; padding: 1.15rem 1.25rem 1.35rem; }
     .fl-panel.active { display: block; }
-    .fl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: center; }
+    .fl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
     .fl-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; margin-bottom: 1rem; }
     .fl-pen {
       display: flex; justify-content: space-between; align-items: center; gap: .75rem;
+      width: 100%; text-align: left; font-family: inherit; color: inherit; cursor: pointer;
       padding: .75rem .9rem; border: 1px solid var(--border); border-radius: 10px;
-      margin-bottom: .55rem; background: var(--bg);
+      margin-bottom: .55rem; background: var(--bg); transition: border-color .18s;
     }
+    .fl-pen:hover { border-color: var(--green); }
     .fl-pen strong { font-size: .92rem; }
-    .fl-pen span.sub { display: block; font-size: .78rem; color: var(--ink-muted); }
-    .fl-chart { width: 100%; height: auto; }
+    .fl-pen .sub { display: block; font-size: .78rem; color: var(--ink-muted); }
+    .fl-chart { width: 100%; height: auto; display: block; }
     .fl-bar-row { margin-bottom: .75rem; }
-    .fl-bar-label { display: flex; justify-content: space-between; font-size: .82rem; font-weight: 600; margin-bottom: .25rem; }
+    .fl-bar-label { display: flex; justify-content: space-between; gap: .5rem; font-size: .82rem; font-weight: 600; margin-bottom: .25rem; }
     .fl-bar { height: 10px; background: var(--bg-alt); border-radius: 999px; overflow: hidden; }
-    .fl-bar > div { height: 100%; background: var(--green); border-radius: 999px; transition: width .5s ease; }
-    .fl-input-row { display: flex; gap: .55rem; margin-bottom: .9rem; align-items: center; }
-    .fl-input-row label { font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
+    .fl-bar > div { height: 100%; background: var(--green); border-radius: 999px; transition: width .4s ease; }
+    .fl-sel { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+    .fl-selbtn {
+      background: var(--bg); border: 1px solid var(--border); color: var(--ink);
+      padding: .35rem .8rem; border-radius: 999px; font-size: .8rem; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .fl-selbtn.on { background: var(--green); color: #fff; border-color: var(--green); }
+    .fl-ctl { margin-bottom: .9rem; }
+    .fl-ctl label { display: block; font-size: .74rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: .35rem; }
     .fl-range { width: 100%; accent-color: var(--green); }
+    .fl-est {
+      background: var(--green-soft); color: var(--green); border-radius: 10px;
+      padding: .75rem .9rem; font-size: .9rem; font-weight: 600; line-height: 1.5; margin-bottom: .9rem;
+    }
+    .fl-est small { display: block; font-weight: 500; font-size: .78rem; margin-top: .3rem; color: var(--ink-muted); }
+    .fl-est .warn-line { color: #8F2D19; font-weight: 700; }
+    .fl-form { display: flex; gap: .5rem; margin-bottom: .55rem; }
+    .fl-form input {
+      flex: 1; min-width: 0; padding: .65rem .85rem; border: 1px solid var(--border); border-radius: 9px;
+      font-family: inherit; font-size: .92rem; font-weight: 600; background: var(--bg); color: var(--ink);
+    }
+    .fl-btn {
+      background: var(--green); color: #fff; border: 1px solid var(--green); border-radius: 9px;
+      padding: .65rem 1rem; font-size: .85rem; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .fl-btn:hover { background: var(--green-hover); }
+    .fl-btn.ghost { background: transparent; color: var(--ink); border-color: var(--border); width: 100%; }
+    .fl-btn.ghost:hover { border-color: var(--green); background: var(--surface); }
+    .fl-btn.full { width: 100%; margin-top: .6rem; }
+    .fl-msg { font-size: .8rem; color: var(--green); font-weight: 600; margin-top: .5rem; min-height: 1.1em; }
+    .fl-sub { font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: .55rem; }
+    .fl-line { display: flex; justify-content: space-between; gap: .5rem; padding: .45rem 0; border-bottom: 1px solid var(--border); font-size: .88rem; }
+    .fl-line em { font-style: normal; color: var(--ink-muted); font-size: .78rem; }
+    .fl-line.total { border-bottom: none; font-size: .95rem; padding-top: .7rem; }
+    .fl-small { font-size: .78rem; color: var(--ink-muted); }
+    .fl-hist { margin-top: 1.1rem; }
+    .fl-hist-row { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: .5rem; padding: .45rem 0; border-bottom: 1px solid var(--border); font-size: .84rem; }
+    .fl-hist-row span:last-child { text-align: right; color: var(--ink-muted); }
     .fl-alert {
-      margin-top: .9rem; padding: .65rem .85rem; border-radius: 9px; font-size: .8rem; font-weight: 600;
+      margin-top: .75rem; padding: .65rem .85rem; border-radius: 9px; font-size: .8rem; font-weight: 600;
       background: #F8E4DF; color: #8F2D19;
     }
-    .fl-chips { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: 1.25rem; }
+    .fl-alert.warn { background: #F5EAD7; color: #7C4D12; }
+    .fl-alert.ok { background: #E3EFE5; color: #1E4625; }
+    .fl-hint { text-align: center; font-size: .82rem; color: var(--ink-muted); margin-top: .9rem; }
+    .fl-chips { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: 1.1rem; }
     .fl-chip { font-size: .8rem; font-weight: 600; background: var(--green-soft); color: var(--green); padding: .35rem .8rem; border-radius: 999px; }
 
     
@@ -1960,91 +2006,41 @@ function vBuscar() {
 })();
 </script
 
-          <!-- FEEDLOT DEMO -->
-        <div class="feedlot-block">
+                  <!-- FEEDLOT DEMO -->
+        <div class="feedlot-block" id="flDemo">
           <div class="feedlot-head">
             <div class="eyebrow">Para engorde a corral</div>
             <h2>Y si tenés <span class="brand-name">feedlot</span>, todavía más control</h2>
-            <p>Corrales, mixer, pesadas, insumos, dietas, sanidad, informes, resultados y mucho más, en un solo lugar. 
-            Probalo con datos de ejemplo.</p>
+            <p>Corrales, mixer, pesadas, insumos y resultados en un solo lugar. Probalo: todo se recalcula con datos de ejemplo.</p>
           </div>
 
           <div class="feedlot-card">
             <div class="feedlot-top">
               <span>MiAgroData · Feedlot</span>
-              <span class="sync-pill"><span class="dot-live"></span>Guardado en la nube</span>
+              <span class="fl-top-right">
+                <button type="button" class="fl-reset" data-act="reset">↺ Reiniciar demo</button>
+                <span class="sync-pill"><span class="dot-live"></span>Guardado en la nube</span>
+              </span>
             </div>
 
             <div class="fl-tabs" role="tablist">
               <button type="button" class="fl-tab active" data-fl="corrales">🏠 Corrales</button>
               <button type="button" class="fl-tab" data-fl="mixer">🚜 Mixer</button>
               <button type="button" class="fl-tab" data-fl="pesadas">⚖️ Pesadas</button>
+              <button type="button" class="fl-tab" data-fl="insumos">📦 Insumos</button>
               <button type="button" class="fl-tab" data-fl="resultados">📈 Resultados</button>
+              <button type="button" class="fl-tab" data-fl="salidas">🚚 Salidas</button>
             </div>
 
-            <!-- CORRALES -->
-            <div class="fl-panel active" id="fl-corrales">
-              <div class="fl-kpis">
-                <div class="kpi-box"><div class="kpi-num">4</div><div class="kpi-lbl">Corrales</div></div>
-                <div class="kpi-box"><div class="kpi-num">480</div><div class="kpi-lbl">Cabezas</div></div>
-                <div class="kpi-box"><div class="kpi-num">0,3%</div><div class="kpi-lbl">Bajas</div></div>
-              </div>
-              <div class="fl-pen"><div><strong>Corral 1</strong><span class="sub">120 cab · Novillitos · 84 días</span></div><span class="badge badge-green">En engorde</span></div>
-              <div class="fl-pen"><div><strong>Corral 2</strong><span class="sub">130 cab · Terneros · 51 días</span></div><span class="badge badge-green">En engorde</span></div>
-              <div class="fl-pen"><div><strong>Corral 3</strong><span class="sub">110 cab · Vaquillonas · 112 días</span></div><span class="badge badge-amber">Cerca del objetivo</span></div>
-              <div class="fl-pen"><div><strong>Corral 4</strong><span class="sub">120 cab · Terneras · 23 días</span></div><span class="badge badge-green">En engorde</span></div>
-              <div class="fl-alert">⚠️ Retiro sanitario vigente en Corral 3: no enviar a faena antes del 14/12.</div>
-            </div>
-
-            <!-- MIXER -->
-            <div class="fl-panel" id="fl-mixer">
-              <div class="fl-grid">
-                <div>
-                  <div class="fl-input-row" style="flex-direction:column; align-items:stretch;">
-                    <label for="mixerKg">Kg que salieron del mixer: <span id="mixerKgVal">3.000</span> kg</label>
-                    <input type="range" class="fl-range" id="mixerKg" min="1000" max="6000" step="100" value="3000" />
-                  </div>
-                  <p style="font-size:.85rem; color:var(--ink-muted);">Cargás una vez lo que salió del mixer y se reparte solo entre los corrales, según las cabezas. También descuenta los insumos del stock.</p>
-                </div>
-                <div id="mixerReparto"></div>
-              </div>
-            </div>
-
-            <!-- PESADAS -->
-            <div class="fl-panel" id="fl-pesadas">
-              <div class="fl-grid">
-                <svg class="fl-chart" viewBox="0 0 320 180" role="img" aria-label="Curva de peso">
-                  <line x1="30" y1="150" x2="305" y2="150" stroke="#DCD8CC"/>
-                  <line x1="30" y1="95" x2="305" y2="95" stroke="#DCD8CC" stroke-dasharray="3 4"/>
-                  <line x1="30" y1="40" x2="305" y2="40" stroke="#B5593C" stroke-dasharray="5 4"/>
-                  <text x="305" y="34" font-size="10" fill="#B5593C" text-anchor="end">Objetivo 420 kg</text>
-                  <polyline fill="none" stroke="#26402B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
-                    points="35,140 90,122 145,100 200,78 255,58"/>
-                  <g fill="#26402B"><circle cx="35" cy="140" r="4"/><circle cx="90" cy="122" r="4"/><circle cx="145" cy="100" r="4"/><circle cx="200" cy="78" r="4"/><circle cx="255" cy="58" r="4"/></g>
-                  <g font-size="10" fill="#526055" text-anchor="middle"><text x="35" y="168">Ingreso</text><text x="145" y="168">Día 40</text><text x="255" y="168">Día 84</text></g>
-                </svg>
-                <div>
-                  <div class="fl-kpis" style="grid-template-columns:1fr 1fr;">
-                    <div class="kpi-box"><div class="kpi-num">1,42</div><div class="kpi-lbl">Aumento kg/día</div></div>
-                    <div class="kpi-box"><div class="kpi-num">387</div><div class="kpi-lbl">Peso actual kg</div></div>
-                  </div>
-                  <p style="font-size:.85rem; color:var(--ink-muted);">Cargá pesadas a mano o importá el CSV de tu balanza: la app calcula el promedio y proyecta cuándo llegan al peso objetivo.</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- RESULTADOS -->
-            <div class="fl-panel" id="fl-resultados">
-              <div class="fl-kpis">
-                <div class="kpi-box"><div class="kpi-num">6,2 : 1</div><div class="kpi-lbl">Conversión</div></div>
-                <div class="kpi-box"><div class="kpi-num">1,42</div><div class="kpi-lbl">Kg/día</div></div>
-                <div class="kpi-box"><div class="kpi-num">$ 1.850</div><div class="kpi-lbl">Costo por kg</div></div>
-              </div>
-              <div class="fl-bar-row"><div class="fl-bar-label"><span>Avance al peso objetivo</span><span>78%</span></div><div class="fl-bar"><div style="width:78%"></div></div></div>
-              <div class="fl-bar-row"><div class="fl-bar-label"><span>Stock de maíz</span><span>62%</span></div><div class="fl-bar"><div style="width:62%"></div></div></div>
-              <p style="font-size:.85rem; color:var(--ink-muted); margin-top:.5rem;">Conversión, costo por kilo producido y margen de cada corral, calculados solos con lo que cargaste.</p>
-            </div>
+            <div class="fl-panel active" id="fl-corrales"></div>
+            <div class="fl-panel" id="fl-mixer"></div>
+            <div class="fl-panel" id="fl-pesadas"></div>
+            <div class="fl-panel" id="fl-insumos"></div>
+            <div class="fl-panel" id="fl-resultados"></div>
+            <div class="fl-panel" id="fl-salidas"></div>
           </div>
+
+          <p class="fl-hint">Tocá un corral, movés el mixer, cargá una pesada o cambiá el precio de venta: todo se recalcula.</p>
 
           <div class="fl-chips">
             <span class="fl-chip">Alimentación y dietas</span>
@@ -2348,46 +2344,378 @@ function vBuscar() {
     setupAccordion('faqAccordion');
 
   
+    
     // ===== Feedlot demo =====
     (function () {
-      // Pestañas
-      document.querySelectorAll('.fl-tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-          document.querySelectorAll('.fl-tab').forEach(t => t.classList.remove('active'));
-          document.querySelectorAll('.fl-panel').forEach(p => p.classList.remove('active'));
-          tab.classList.add('active');
-          document.getElementById('fl-' + tab.dataset.fl).classList.add('active');
+      const root = document.getElementById('flDemo');
+      if (!root) return;
+      const q = (s) => root.querySelector(s);
+
+      /* ---------- Helpers ---------- */
+      const HOY = new Date(); HOY.setHours(0, 0, 0, 0);
+      const DIA = 86400000;
+      const addDias = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+      const p2 = (n) => String(n).padStart(2, '0');
+      const fecha = (d) => p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + '/' + d.getFullYear();
+      const corto = (d) => p2(d.getDate()) + '/' + p2(d.getMonth() + 1);
+      const miles = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      const coma = (n, d) => Number(n).toFixed(d).replace('.', ',');
+      const plata = (n) => '$ ' + miles(n);
+      const mill = (n) => '$ ' + coma(n / 1e6, 1) + ' M';
+      const dias = (n) => n + (n === 1 ? ' día' : ' días');
+      const kpi = (n, l) => '<div class="kpi-box"><div class="kpi-num">' + n + '</div><div class="kpi-lbl">' + l + '</div></div>';
+      const diffDias = (d) => Math.round((d - HOY) / DIA);
+
+      /* ---------- Datos de ejemplo ---------- */
+      // Precios y stocks son de EJEMPLO: ajustalos a valores actuales.
+      const DIETA = [
+        { id: 'maiz', n: 'Maíz molido',               pct: 52, ms: 0.88, precio: 280,  stock: 62000 },
+        { id: 'silo', n: 'Silo de planta entera',     pct: 28, ms: 0.35, precio: 55,   stock: 85000 },
+        { id: 'exp',  n: 'Expeller de soja',          pct: 14, ms: 0.90, precio: 520,  stock: 24000 },
+        { id: 'nuc',  n: 'Núcleo vitamínico-mineral', pct: 4,  ms: 0.95, precio: 1100, stock: 5500 },
+        { id: 'sal',  n: 'Sal y bicarbonato',         pct: 2,  ms: 0.95, precio: 400,  stock: 3000 }
+      ];
+      const MS_MEZCLA = DIETA.reduce((s, i) => s + i.pct / 100 * i.ms, 0);
+      const COSTO_KG = DIETA.reduce((s, i) => s + i.pct / 100 * i.precio, 0);
+
+      // pes = [días respecto de hoy (negativo = pasado), kg promedio]
+      const CORRALES0 = [
+        { n: 'Corral 1', cat: 'Novillitos',  cab: 120, bajas: 1, obj: 420, retiro: null,
+          pes: [[-91, 268], [-63, 308], [-35, 348], [-7, 387]] },
+        { n: 'Corral 2', cat: 'Terneros',    cab: 130, bajas: 0, obj: 380, retiro: null,
+          pes: [[-58, 190], [-33, 227], [-7, 262]] },
+        { n: 'Corral 3', cat: 'Vaquillonas', cab: 110, bajas: 1, obj: 400, retiro: { prod: 'Ivermectina 3,15%', dias: 30 },
+          pes: [[-119, 245], [-91, 277], [-63, 309], [-35, 341], [-7, 372]] },
+        { n: 'Corral 4', cat: 'Terneras',    cab: 120, bajas: 0, obj: 340, retiro: null,
+          pes: [[-30, 175], [-19, 192], [-7, 207]] }
+      ];
+
+      let corrales, stock, tandas, S;
+      function iniciar() {
+        corrales = JSON.parse(JSON.stringify(CORRALES0));
+        stock = {}; DIETA.forEach((i) => { stock[i.id] = i.stock; });
+        tandas = [];
+        S = { tab: 'corrales', sel: 0, mixerKg: 5800, precio: 3600, msgPes: '', msgMix: '' };
+      }
+      const cabTotal = () => corrales.reduce((s, c) => s + c.cab, 0);
+
+      /* ---------- Cálculo de un corral ---------- */
+      function calc(c) {
+        const p = c.pes.slice().sort((a, b) => a[0] - b[0]);
+        const first = p[0], last = p[p.length - 1];
+        const span = last[0] - first[0];
+        const gdp = span > 0 ? (last[1] - first[1]) / span : 0;
+        const faltan = c.obj - last[1];
+        let fechaObj = null, diasHoy = null, llego = false;
+        if (faltan <= 0) { llego = true; fechaObj = HOY; diasHoy = 0; }
+        else if (gdp > 0) {
+          const d = Math.ceil(faltan / gdp);
+          fechaObj = addDias(HOY, last[0] + d);
+          diasHoy = Math.max(0, last[0] + d);
+        }
+        return { p, first, last, gdp, faltan, fechaObj, diasHoy, llego, diasCorral: -first[0], ganado: last[1] - first[1] };
+      }
+      const finRetiro = (c) => (c.retiro ? addDias(HOY, c.retiro.dias) : null);
+
+      /* ---------- Navegación de pestañas ---------- */
+      const RENDER = { corrales: renderCorrales, mixer: renderMixer, pesadas: renderPesadas, insumos: renderInsumos, resultados: renderResultados, salidas: renderSalidas };
+      function setTab(t) {
+        S.tab = t;
+        root.querySelectorAll('.fl-tab').forEach((b) => b.classList.toggle('active', b.dataset.fl === t));
+        root.querySelectorAll('.fl-panel').forEach((p) => p.classList.toggle('active', p.id === 'fl-' + t));
+        RENDER[t]();
+      }
+
+      /* ================= CORRALES ================= */
+      function renderCorrales() {
+        const cab = cabTotal();
+        const bajas = corrales.reduce((s, c) => s + c.bajas, 0);
+        let h = '<div class="fl-kpis">' + kpi(corrales.length, 'Corrales') + kpi(miles(cab), 'Cabezas') +
+          kpi(coma(bajas / (cab + bajas) * 100, 1) + '%', 'Bajas (' + bajas + ')') + '</div>';
+
+        corrales.forEach((c, i) => {
+          const k = calc(c);
+          const cerca = k.diasHoy !== null && k.diasHoy <= 30;
+          const fin = finRetiro(c);
+          h += '<button type="button" class="fl-pen" data-corral="' + i + '"><div><strong>' + c.n + '</strong>' +
+            '<span class="sub">' + c.cab + ' cab · ' + c.cat + ' · ' + dias(k.diasCorral) + ' en corral</span>' +
+            '<span class="sub">' + k.last[1] + ' kg · +' + coma(k.gdp, 2) + ' kg/día · objetivo ' + c.obj + ' kg</span>' +
+            (fin ? '<span class="sub">💉 Retiro (' + c.retiro.prod + ') hasta el ' + fecha(fin) + '</span>' : '') +
+            '</div><span class="badge ' + (cerca ? 'badge-amber' : 'badge-green') + '">' +
+            (k.diasHoy === null ? 'Sin estimar' : cerca ? 'Salida en ~' + dias(k.diasHoy) : 'En engorde') + '</span></button>';
         });
+
+        corrales.forEach((c) => {
+          const fin = finRetiro(c);
+          if (fin) h += '<div class="fl-alert">⚠️ Retiro sanitario vigente en ' + c.n + ' (' + c.retiro.prod + '): no enviar a faena antes del ' + fecha(fin) + '.</div>';
+        });
+        const low = DIETA.map((i) => ({ i: i, d: stock[i.id] / (S.mixerKg * i.pct / 100) })).sort((a, b) => a.d - b.d)[0];
+        if (low.d < 30) {
+          h += '<div class="fl-alert warn">📦 ' + low.i.n + ': stock para ~' + dias(Math.floor(low.d)) + ' (hasta el ' + corto(addDias(HOY, Math.floor(low.d))) + '). Conviene pedir antes.</div>';
+        }
+        q('#fl-corrales').innerHTML = h;
+      }
+
+      /* ================= PESADAS ================= */
+      function renderPesadas() {
+        const c = corrales[S.sel];
+        let h = '<div class="fl-sel">' + corrales.map((x, i) =>
+          '<button type="button" class="fl-selbtn' + (i === S.sel ? ' on' : '') + '" data-corral="' + i + '">' + x.n + '</button>').join('') + '</div>' +
+          '<div class="fl-grid">' +
+            '<div id="pesChart"></div>' +
+            '<div>' +
+              '<div class="fl-kpis" id="pesKpis"></div>' +
+              '<div class="fl-ctl"><label for="flObj">Peso objetivo: <b id="flObjVal"></b> kg</label>' +
+                '<input type="range" class="fl-range" id="flObj" min="250" max="550" step="5" value="' + c.obj + '" /></div>' +
+              '<div class="fl-est" id="pesEst"></div>' +
+              '<div class="fl-form"><input type="text" inputmode="decimal" id="flKg" placeholder="Peso promedio de hoy (kg)" />' +
+                '<button type="button" class="fl-btn" data-act="cargar">Cargar pesada</button></div>' +
+              '<button type="button" class="fl-btn ghost" data-act="csv">📥 Importar CSV de la balanza</button>' +
+              '<div class="fl-msg" id="pesMsg"></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="fl-hist" id="pesHist"></div>';
+        q('#fl-pesadas').innerHTML = h;
+        pesLive();
+      }
+
+      function chart(c, k) {
+        const W = 340, H = 200, L = 42, R = 14, T = 16, B = 30;
+        const dEnd = k.fechaObj && !k.llego ? diffDias(k.fechaObj) : 0;
+        const xMin = k.first[0], xMax = Math.max(dEnd, 0) + 8;
+        const kgs = k.p.map((p) => p[1]).concat([c.obj]);
+        const yMin = Math.floor((Math.min.apply(null, kgs) - 15) / 10) * 10;
+        const yMax = Math.ceil((Math.max.apply(null, kgs) + 15) / 10) * 10;
+        const X = (d) => (L + (d - xMin) / (xMax - xMin) * (W - L - R)).toFixed(1);
+        const Y = (v) => (T + (yMax - v) / (yMax - yMin) * (H - T - B)).toFixed(1);
+        let s = '<svg class="fl-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Curva de peso del ' + c.n + '">';
+        for (let i = 0; i < 4; i++) {
+          const v = yMin + (yMax - yMin) * i / 3;
+          s += '<line x1="' + L + '" y1="' + Y(v) + '" x2="' + (W - R) + '" y2="' + Y(v) + '" stroke="#E4E0D4"/>' +
+               '<text x="' + (L - 6) + '" y="' + (Number(Y(v)) + 3) + '" font-size="10" fill="#526055" text-anchor="end">' + Math.round(v) + '</text>';
+        }
+        s += '<line x1="' + X(0) + '" y1="' + T + '" x2="' + X(0) + '" y2="' + (H - B) + '" stroke="#9AA59B" stroke-dasharray="2 4"/>';
+        s += '<line x1="' + L + '" y1="' + Y(c.obj) + '" x2="' + (W - R) + '" y2="' + Y(c.obj) + '" stroke="#B5593C" stroke-dasharray="5 4"/>' +
+             '<text x="' + (W - R) + '" y="' + (Number(Y(c.obj)) - 5) + '" font-size="10" fill="#B5593C" text-anchor="end">Objetivo ' + c.obj + ' kg</text>';
+        if (dEnd > 0 && k.gdp > 0) {
+          s += '<line x1="' + X(k.last[0]) + '" y1="' + Y(k.last[1]) + '" x2="' + X(dEnd) + '" y2="' + Y(c.obj) + '" stroke="#26402B" stroke-opacity=".55" stroke-width="2.5" stroke-dasharray="5 4"/>' +
+               '<circle cx="' + X(dEnd) + '" cy="' + Y(c.obj) + '" r="5" fill="#fff" stroke="#B5593C" stroke-width="2"/>' +
+               '<text x="' + X(dEnd) + '" y="' + (H - 10) + '" font-size="10" fill="#B5593C" font-weight="700" text-anchor="middle">' + corto(k.fechaObj) + '</text>';
+        }
+        s += '<polyline fill="none" stroke="#26402B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="' +
+             k.p.map((p) => X(p[0]) + ',' + Y(p[1])).join(' ') + '"/>';
+        k.p.forEach((p) => { s += '<circle cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="4" fill="#26402B"/>'; });
+        s += '<text x="' + X(k.last[0]) + '" y="' + (Number(Y(k.last[1])) - 9) + '" font-size="11" font-weight="700" fill="#26402B" text-anchor="middle">' + k.last[1] + ' kg</text>';
+        s += '<text x="' + L + '" y="' + (H - 10) + '" font-size="10" fill="#526055">Ingreso</text>' +
+             '<text x="' + X(0) + '" y="' + (H - 10) + '" font-size="10" fill="#526055" text-anchor="middle">Hoy</text>';
+        return s + '</svg>';
+      }
+
+      function estimacion(c, k) {
+        let t;
+        if (k.llego) t = 'Ya alcanzó el peso objetivo de ' + c.obj + ' kg.';
+        else if (k.gdp <= 0) t = 'Con las pesadas cargadas el peso no aumenta: todavía no se puede estimar.';
+        else t = 'Con el aumento acumulado, llegaría a ' + c.obj + ' kg en unos ' + dias(k.diasHoy) + ' (≈ ' + fecha(k.fechaObj) + ')';
+        let h = '<div>' + t + '</div><small>Base: pesada de ' + k.last[1] + ' kg del ' + fecha(addDias(HOY, k.last[0])) +
+          ' · aumento acumulado ' + coma(k.gdp, 2) + ' kg/día</small>';
+        const fin = finRetiro(c);
+        if (fin && k.fechaObj && fin > k.fechaObj) {
+          h += '<small class="warn-line">⚠️ Retiro sanitario hasta el ' + fecha(fin) + ': esperá a esa fecha para enviar a faena.</small>';
+        }
+        return h;
+      }
+
+      function pesLive() {
+        const c = corrales[S.sel], k = calc(c);
+        q('#flObjVal').textContent = c.obj;
+        q('#pesChart').innerHTML = chart(c, k);
+        q('#pesKpis').innerHTML = kpi(k.last[1], 'Peso actual kg') + kpi(coma(k.gdp, 2), 'Aumento kg/día') + kpi(k.diasCorral, 'Días en corral');
+        q('#pesEst').innerHTML = estimacion(c, k);
+        q('#pesMsg').textContent = S.msgPes || '';
+        let h = '<div class="fl-sub">Historial de pesadas · ' + c.n + '</div>';
+        for (let i = k.p.length - 1; i >= 0; i--) {
+          const p = k.p[i], ant = k.p[i - 1];
+          let d = 'Ingreso';
+          if (ant) { const v = (p[1] - ant[1]) / (p[0] - ant[0]); d = (v >= 0 ? '+' : '') + coma(v, 2) + ' kg/día'; }
+          h += '<div class="fl-hist-row"><span>' + fecha(addDias(HOY, p[0])) + (p[0] === 0 ? ' · hoy' : '') + '</span><b>' + p[1] + ' kg</b><span>' + d + '</span></div>';
+        }
+        q('#pesHist').innerHTML = h;
+      }
+
+      function agregarPesada(kg, msg) {
+        const c = corrales[S.sel];
+        c.pes = c.pes.filter((p) => p[0] !== 0);
+        c.pes.push([0, kg]);
+        S.msgPes = msg;
+        pesLive();
+      }
+
+      /* ================= MIXER ================= */
+      function renderMixer() {
+        q('#fl-mixer').innerHTML =
+          '<div class="fl-grid">' +
+            '<div>' +
+              '<div class="fl-ctl"><label for="flMixer">Kg que salieron del mixer hoy: <b id="flMixerVal"></b> kg</label>' +
+                '<input type="range" class="fl-range" id="flMixer" min="3000" max="8000" step="100" value="' + S.mixerKg + '" /></div>' +
+              '<div id="mixIng"></div>' +
+            '</div>' +
+            '<div id="mixRep"></div>' +
+          '</div>' +
+          '<div id="mixAct"></div>';
+        mixLive();
+      }
+
+      function mixLive() {
+        const kg = S.mixerKg, cab = cabTotal();
+        q('#flMixerVal').textContent = miles(kg);
+        const ks = corrales.map(calc);
+        const pesos = corrales.map((c, i) => c.cab * Math.pow(ks[i].last[1], 0.75));
+        const totP = pesos.reduce((a, b) => a + b, 0);
+
+        q('#mixIng').innerHTML = '<div class="fl-sub">Ración de terminación</div>' +
+          DIETA.map((i) => '<div class="fl-line"><span>' + i.n + ' <em>' + i.pct + '%</em></span><b>' + miles(kg * i.pct / 100) + ' kg</b></div>').join('') +
+          '<div class="fl-line total"><span>Costo de la tanda</span><b>' + plata(kg * COSTO_KG) + '</b></div>' +
+          '<div class="fl-small">' + plata(COSTO_KG) + ' por kg de ración · ' + coma(kg * MS_MEZCLA / cab, 1) + ' kg de MS por cabeza</div>';
+
+        const kgC = corrales.map((c, i) => kg * pesos[i] / totP);
+        const maxKg = Math.max.apply(null, kgC);
+        q('#mixRep').innerHTML = '<div class="fl-sub">Reparto por corral (según cabezas y peso)</div>' +
+          corrales.map((c, i) => '<div class="fl-bar-row"><div class="fl-bar-label"><span>' + c.n + ' · ' + c.cab + ' cab</span><span>' + miles(kgC[i]) + ' kg</span></div>' +
+            '<div class="fl-bar"><div style="width:' + (kgC[i] / maxKg * 100).toFixed(0) + '%"></div></div>' +
+            '<div class="fl-small">' + coma(kgC[i] / c.cab, 1) + ' kg por cabeza</div></div>').join('');
+
+        let a = '<button type="button" class="fl-btn full" data-act="registrar">✅ Registrar distribución de hoy (descuenta del stock)</button>' +
+          '<div class="fl-msg">' + (S.msgMix || '') + '</div>';
+        if (tandas.length) {
+          a += '<div class="fl-hist"><div class="fl-sub">Últimas distribuciones</div>' + tandas.slice(0, 3).map((t) =>
+            '<div class="fl-hist-row"><span>' + fecha(t.f) + ' ' + t.f.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }) + '</span><b>' + miles(t.kg) + ' kg</b><span>' + plata(t.costo) + '</span></div>').join('') + '</div>';
+        }
+        q('#mixAct').innerHTML = a;
+      }
+
+      function registrarTanda() {
+        const kg = S.mixerKg;
+        const falta = DIETA.filter((i) => stock[i.id] < kg * i.pct / 100);
+        if (falta.length) { S.msgMix = '⚠️ No alcanza el stock de: ' + falta.map((i) => i.n).join(', ') + '.'; return mixLive(); }
+        DIETA.forEach((i) => { stock[i.id] -= kg * i.pct / 100; });
+        tandas.unshift({ f: new Date(), kg: kg, costo: kg * COSTO_KG });
+        S.msgMix = '✅ Distribución registrada: se descontaron ' + miles(kg) + ' kg de insumos. Mirá la pestaña Insumos.';
+        mixLive();
+      }
+
+      /* ================= INSUMOS ================= */
+      function renderInsumos() {
+        const kg = S.mixerKg;
+        const filas = DIETA.map((i) => { const d = stock[i.id] / (kg * i.pct / 100); return { i: i, d: d }; });
+        const minD = Math.min.apply(null, filas.map((f) => f.d));
+        const valor = DIETA.reduce((s, i) => s + stock[i.id] * i.precio, 0);
+        let h = '<div class="fl-kpis">' + kpi(mill(valor), 'Valor en stock') + kpi(miles(kg) + ' kg', 'Consumo diario') + kpi(Math.floor(minD) + ' días', 'Autonomía mínima') + '</div>';
+        filas.forEach((f) => {
+          const col = f.d < 15 ? '#B5593C' : f.d < 30 ? '#C58A2B' : '#26402B';
+          h += '<div class="fl-bar-row"><div class="fl-bar-label"><span>' + f.i.n + '</span><span>' + miles(stock[f.i.id]) + ' kg · alcanza ~' + dias(Math.floor(f.d)) + '</span></div>' +
+               '<div class="fl-bar"><div style="width:' + Math.min(100, f.d / 60 * 100).toFixed(0) + '%;background:' + col + '"></div></div></div>';
+        });
+        filas.filter((f) => f.d < 30).forEach((f) => {
+          h += '<div class="fl-alert ' + (f.d < 15 ? '' : 'warn') + '">' + (f.d < 15 ? '🚨' : '📦') + ' ' + f.i.n + ': alcanza hasta el ' + fecha(addDias(HOY, Math.floor(f.d))) + '. Conviene pedir antes.</div>';
+        });
+        h += '<p class="fl-small" style="margin-top:.9rem;">El consumo diario sale de la última distribución del Mixer (' + miles(kg) + ' kg). Probá cambiarlo en esa pestaña y volvé.</p>';
+        q('#fl-insumos').innerHTML = h;
+      }
+
+      /* ================= RESULTADOS ================= */
+      function renderResultados() {
+        q('#fl-resultados').innerHTML =
+          '<div id="resKpis"></div>' +
+          '<div class="fl-ctl"><label for="flPrecio">Precio de venta: <b id="flPrecioVal"></b> por kg vivo</label>' +
+            '<input type="range" class="fl-range" id="flPrecio" min="2500" max="5000" step="50" value="' + S.precio + '" /></div>' +
+          '<div id="resRows"></div>';
+        resLive();
+      }
+
+      function resLive() {
+        const ks = corrales.map(calc), cab = cabTotal();
+        const msCab = S.mixerKg * MS_MEZCLA / cab;
+        const gdpPond = corrales.reduce((s, c, i) => s + c.cab * ks[i].gdp, 0) / cab;
+        const conv = gdpPond > 0 ? msCab / gdpPond : 0;
+        const costoKg = gdpPond > 0 ? (conv / MS_MEZCLA) * COSTO_KG : 0;
+        q('#flPrecioVal').textContent = '$ ' + miles(S.precio);
+        q('#resKpis').innerHTML = '<div class="fl-kpis">' + kpi(coma(conv, 1) + ' : 1', 'Conversión (MS)') + kpi(coma(gdpPond, 2), 'Kg/día promedio') + kpi(plata(costoKg), 'Costo alim. por kg') + '</div>';
+
+        const filas = corrales.map((c, i) => {
+          const kgProd = c.cab * ks[i].ganado;
+          return { c: c, kgProd: kgProd, costo: kgProd * costoKg, valor: kgProd * S.precio, margen: kgProd * (S.precio - costoKg) };
+        });
+        const tot = filas.reduce((a, f) => ({ kg: a.kg + f.kgProd, margen: a.margen + f.margen }), { kg: 0, margen: 0 });
+        const maxM = Math.max.apply(null, filas.map((f) => Math.abs(f.margen))) || 1;
+        let h = '<div class="fl-sub">Margen por corral sobre los kg producidos</div>';
+        filas.forEach((f) => {
+          h += '<div class="fl-bar-row"><div class="fl-bar-label"><span>' + f.c.n + ' · ' + miles(f.kgProd) + ' kg producidos</span><span>' + mill(f.margen) + '</span></div>' +
+               '<div class="fl-bar"><div style="width:' + (Math.abs(f.margen) / maxM * 100).toFixed(0) + '%;background:' + (f.margen >= 0 ? '#26402B' : '#B5593C') + '"></div></div></div>';
+        });
+        h += '<div class="fl-line total"><span>Margen bruto acumulado</span><b>' + mill(tot.margen) + '</b></div>' +
+             '<p class="fl-small">Margen sobre alimentación: precio de venta menos costo de ración por kg producido (' + plata(S.precio - costoKg) + ' por kg). No incluye compra de animales ni sanidad. Valores de ejemplo.</p>';
+        q('#resRows').innerHTML = h;
+      }
+
+      /* ================= SALIDAS ================= */
+      function renderSalidas() {
+        const filas = corrales.map((c) => {
+          const k = calc(c);
+          let sal = k.fechaObj, nota = '';
+          const fin = finRetiro(c);
+          if (sal && fin && fin > sal) {
+            nota = '⚠️ Retiro sanitario (' + c.retiro.prod + ') hasta el ' + fecha(fin) + ': la salida se mueve a esa fecha.';
+            sal = fin;
+          }
+          return { c: c, sal: sal, nota: nota, kg: c.cab * c.obj };
+        }).filter((f) => f.sal).sort((a, b) => a.sal - b.sal);
+
+        const prox = filas.filter((f) => diffDias(f.sal) <= 30);
+        const cabProx = prox.reduce((s, f) => s + f.c.cab, 0);
+        const kgProx = prox.reduce((s, f) => s + f.kg, 0);
+        let h = '<div class="fl-kpis">' + kpi(miles(cabProx), 'Cab. salen en 30 días') + kpi(miles(kgProx) + ' kg', 'Kg a faena') + kpi(mill(kgProx * S.precio), 'Ingreso estimado') + '</div>';
+        filas.forEach((f) => {
+          const d = diffDias(f.sal);
+          h += '<div class="fl-pen" style="cursor:default"><div><strong>' + f.c.n + ' · ' + f.c.cat + '</strong>' +
+            '<span class="sub">' + f.c.cab + ' cab × ' + f.c.obj + ' kg = ' + miles(f.kg) + ' kg · ' + mill(f.kg * S.precio) + '</span>' +
+            (f.nota ? '<span class="sub" style="color:#8F2D19;font-weight:600">' + f.nota + '</span>' : '') +
+            '</div><span class="badge ' + (d <= 30 ? 'badge-amber' : 'badge-green') + '">≈ ' + fecha(f.sal) + ' · ' + dias(d) + '</span></div>';
+        });
+        h += '<p class="fl-small" style="margin-top:.9rem;">Fechas calculadas con el aumento acumulado de cada corral. El ingreso usa el precio de venta de la pestaña Resultados (' + plata(S.precio) + ' por kg).</p>';
+        q('#fl-salidas').innerHTML = h;
+      }
+
+      /* ---------- Eventos ---------- */
+      root.addEventListener('click', (e) => {
+        const t = e.target.closest('[data-fl],[data-corral],[data-act]');
+        if (!t || !root.contains(t)) return;
+        if (t.dataset.fl) return setTab(t.dataset.fl);
+        if (t.dataset.corral !== undefined) { S.sel = Number(t.dataset.corral); S.msgPes = ''; return setTab('pesadas'); }
+        const act = t.dataset.act;
+        if (act === 'reset') { iniciar(); return setTab('corrales'); }
+        if (act === 'registrar') return registrarTanda();
+        if (act === 'cargar') {
+          const kg = parseFloat(String((q('#flKg') || {}).value || '').replace(',', '.'));
+          if (!(kg >= 100 && kg <= 800)) { S.msgPes = 'Ingresá un peso promedio válido (entre 100 y 800 kg).'; return pesLive(); }
+          agregarPesada(Math.round(kg * 10) / 10, '✅ Pesada cargada: ' + kg + ' kg. La estimación se actualizó.');
+          q('#flKg').value = '';
+        }
+        if (act === 'csv') {
+          const c = corrales[S.sel], k = calc(c);
+          const kg = Math.round(k.last[1] + k.gdp * (0 - k.last[0]) + 1);
+          agregarPesada(kg, '📥 CSV leído: ' + (c.cab - 1) + ' pesadas válidas (1 descartada por lectura incompleta). Promedio ' + kg + ' kg.');
+        }
       });
 
-      // Mixer: reparte los kg entre corrales según las cabezas
-      const corrales = [
-        { n: 'Corral 1', cab: 120 },
-        { n: 'Corral 2', cab: 130 },
-        { n: 'Corral 3', cab: 110 },
-        { n: 'Corral 4', cab: 120 }
-      ];
-      const input = document.getElementById('mixerKg');
-      const valor = document.getElementById('mixerKgVal');
-      const reparto = document.getElementById('mixerReparto');
-      if (!input || !valor || !reparto) return;
+      root.addEventListener('input', (e) => {
+        const id = e.target.id;
+        if (id === 'flObj') { corrales[S.sel].obj = Number(e.target.value); pesLive(); }
+        else if (id === 'flMixer') { S.mixerKg = Number(e.target.value); S.msgMix = ''; mixLive(); }
+        else if (id === 'flPrecio') { S.precio = Number(e.target.value); resLive(); }
+      });
 
-      const maxCab = Math.max(...corrales.map(c => c.cab));
-      const cabTotal = corrales.reduce((s, c) => s + c.cab, 0);
-
-      function renderMixer() {
-        const total = Number(input.value);
-        valor.textContent = total.toLocaleString('es-AR');
-        reparto.innerHTML = corrales.map(c => {
-          const kg = Math.round(total * c.cab / cabTotal);
-          const ancho = Math.round(c.cab / maxCab * 100);
-          return '<div class="fl-bar-row"><div class="fl-bar-label"><span>' + c.n + ' · ' + c.cab +
-            ' cab</span><span>' + kg.toLocaleString('es-AR') + ' kg</span></div>' +
-            '<div class="fl-bar"><div style="width:' + ancho + '%"></div></div></div>';
-        }).join('');
-      }
-      input.addEventListener('input', renderMixer);
-      renderMixer();
+      iniciar();
+      setTab('corrales');
     })();
 
   </script>
