@@ -7,7 +7,7 @@
   <meta name="description" content="Gestioná tu hacienda de forma simple y organizada. Sin planillas, sin papeles, sin perder datos. 15 días gratis, sin tarjeta." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Merriweather+Sans:wght@300;400;700display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Merriweather+Sans:wght@300;400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #F6F5F0;
@@ -277,7 +277,7 @@
 }
 
     h1 {
-      font-size: clamp(2.2rem, 4.6vw, 3.4rem)
+      font-size: clamp(2.2rem, 4.6vw, 3.4rem);
       margin-bottom: 1.15rem;
     }
 
@@ -1055,8 +1055,110 @@
         padding: 2.15rem 1.5rem;
       }
     }
+
+    /* ===== Simulador INICIO del hero ===== */
+.hi-wrap{display:flex;flex-direction:column;align-items:center;gap:.7rem;width:100%}
+.hi-hint{font-size:.82rem;color:var(--ink-muted);text-align:center}
+.hi{--vm:#3E4E2F;--cuero:#8B5A2B;--osc:#3B2A1D;--arena:#F5F3EE;--borde:#E2DCCB;--terra:#A8452F;--exito:#4F6B3A;
+  position:relative;width:100%;max-width:430px;height:660px;display:flex;flex-direction:column;
+  background:var(--arena);border:6px solid #17241A;border-radius:28px;overflow:hidden;
+  font-family:'Inter','DM Sans',system-ui,sans-serif;color:var(--osc);box-shadow:0 14px 34px rgba(23,36,26,.18)}
+.hi *{box-sizing:border-box}
+.hi button{font-family:inherit}
+.hi-head{background:var(--vm);border-bottom:3px solid var(--cuero);padding:10px 14px 8px;color:#FBF7ED;flex-shrink:0}
+.hi-head-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hi-head-left{display:flex;align-items:center;gap:10px;min-width:0}
+.hi-burger{background:none;border:none;color:#FBF7ED;font-size:20px;line-height:1;cursor:pointer;padding:0}
+.hi-brand{display:flex;align-items:center;gap:7px;font-weight:700;font-size:17px;white-space:nowrap}
+.hi-brand img{width:32px;height:32px;border-radius:6px;object-fit:cover}
+.hi-sep{width:1px;height:22px;background:rgba(251,247,237,.3)}
+.hi-date{font-size:10.5px;line-height:1.15;text-transform:capitalize;white-space:nowrap}
+.hi-date div+div{opacity:.85;font-size:10px;text-transform:none}
+.hi-user{font-size:11px;font-weight:600;background:rgba(0,0,0,.15);border:1px solid rgba(251,247,237,.4);border-radius:8px;padding:5px 9px;white-space:nowrap}
+.hi-title{margin:3px 0 0 30px;font-size:14px;font-weight:500}
+
+.hi-stage{position:relative;flex:1;overflow:hidden}
+.hi-body{position:absolute;inset:0;overflow-y:auto;padding:14px 12px 84px;display:flex;flex-direction:column;gap:12px}
+.hi-card{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:14px;box-shadow:0 2px 10px rgba(59,42,29,.06)}
+.hi-card h4{font-size:14px;font-weight:700;margin:0 0 10px;color:var(--osc)}
+
+.hi-alert{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:none;border-radius:16px;padding:16px;
+  background:var(--terra);color:#FBF7ED;cursor:pointer;box-shadow:0 2px 10px rgba(59,42,29,.10)}
+.hi-alert.ok{background:var(--exito)}
+.hi-alert b{display:block;font-size:26px;line-height:1.1}
+.hi-alert small{font-size:12.5px;font-weight:600;opacity:.95}
+.hi-alert-ic{font-size:24px}
+
+.hi-kpis{display:grid;gap:8px}
+.hi-k4{grid-template-columns:repeat(4,1fr)}
+.hi-k3{grid-template-columns:repeat(3,1fr)}
+.hi-kpi{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:12px 4px;
+  background:#F5F3EE;border:1px solid var(--borde);border-top:3px solid;border-radius:12px;min-width:0}
+.hi-kpi b{font-size:18px;line-height:1}
+.hi-kpi span{font-size:9.5px;color:#8A7A63;font-weight:600;line-height:1.2}
+
+.hi-cobro{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:#F5F2EC}
+.hi-cobro strong{display:block;font-size:12.5px}
+.hi-cobro em{font-style:normal;font-size:11px;color:#8A7A63}
+.hi-cobro b{font-size:13px}
+
+.hi-chips{display:flex;flex-wrap:wrap;gap:8px}
+.hi-chip{padding:7px 12px;border-radius:999px;background:#F5F2EC;font-size:12.5px;font-weight:600}
+
+.hi-main-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border:none;border-radius:12px;
+  background:var(--vm);color:#FBF7ED;font-weight:700;font-size:14.5px;cursor:pointer;box-shadow:0 2px 8px rgba(62,78,47,.25);margin-bottom:10px}
+.hi-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hi-acc{display:flex;align-items:center;gap:8px;padding:12px;border-radius:12px;border:2px solid var(--vm);background:#fff;
+  color:var(--vm);font-weight:700;font-size:13px;cursor:pointer;text-align:left}
+.hi-san{text-align:left;width:100%;cursor:pointer;border:1px solid var(--borde);background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 10px rgba(59,42,29,.06)}
+.hi-san p{margin:0 0 6px;font-size:12.5px;font-weight:600}
+.hi-san div{font-size:12px;color:#6B5A45;margin-top:4px}
+
+/* Pantalla de tareas */
+.hi-back{display:flex;align-items:center;gap:5px;background:none;border:none;color:#714823;font-size:12.5px;font-weight:600;cursor:pointer;padding:0}
+.hi-big{text-align:center}
+.hi-big b{display:block;font-size:40px;line-height:1}
+.hi-big span{font-size:13px;color:#8A7A63;font-weight:600}
+.hi-gt{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin:4px 0 6px}
+.hi-task{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 14px;
+  border-radius:10px;border:1px solid var(--borde);background:#FFFDF8;cursor:pointer;margin-bottom:8px}
+.hi-task b{display:block;font-size:15px}
+.hi-task small{font-size:12px;color:#8A7A63}
+.hi-task.done{opacity:.55}
+.hi-task.done b,.hi-task.done small{text-decoration:line-through}
+.hi-tick{width:22px;height:22px;border-radius:6px;border:2px solid var(--vm);display:grid;place-items:center;color:#FBF7ED;font-size:12px;flex-shrink:0}
+.hi-task.done .hi-tick{background:var(--vm)}
+
+/* Menú lateral */
+.hi-overlay{position:absolute;inset:0;background:rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
+.hi-overlay.on{opacity:1;pointer-events:auto}
+.hi-menu{position:absolute;top:0;bottom:0;left:0;width:210px;background:#FBF7ED;border-right:2px solid var(--borde);padding:12px 8px;
+  transform:translateX(-100%);transition:transform .25s;z-index:6;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.hi-menu.on{transform:none}
+.hi-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:none;border-radius:8px;background:transparent;
+  font-size:13.5px;color:#333;cursor:pointer;text-align:left}
+.hi-menu button.act{background:var(--vm);color:#FBF7ED;font-weight:600}
+
+/* Aviso, sync y chat */
+.hi-toast{position:absolute;top:10px;left:50%;transform:translate(-50%,-20px);opacity:0;background:var(--vm);color:#FBF7ED;padding:9px 14px;
+  border-radius:12px;font-size:12.5px;font-weight:600;text-align:center;max-width:90%;transition:all .25s;z-index:9;pointer-events:none}
+.hi-toast.on{opacity:1;transform:translate(-50%,0)}
+.hi-sync{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--exito);
+  color:var(--exito);border-radius:999px;padding:4px 11px;font-size:11px;font-weight:600;box-shadow:0 2px 8px rgba(59,42,29,.12);z-index:4}
+.hi-chat{position:absolute;right:12px;bottom:12px;width:46px;height:46px;border-radius:50%;border:none;background:var(--vm);color:#FBF7ED;
+  font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:8}
+.hi-chatbox{position:absolute;left:10px;right:10px;bottom:66px;background:#EFEADF;border:1px solid var(--borde);border-radius:16px;
+  box-shadow:0 6px 24px rgba(0,0,0,.2);display:none;flex-direction:column;gap:8px;padding:0 0 12px;overflow:hidden;z-index:8}
+.hi-chatbox.on{display:flex}
+.hi-chat-head{background:var(--vm);color:#FBF7ED;padding:10px 14px;font-weight:700;font-size:13.5px;margin-bottom:4px}
+.hi-bub{max-width:86%;padding:8px 12px;border-radius:14px;font-size:13px;line-height:1.45;margin:0 12px}
+.hi-bub.me{align-self:flex-end;background:var(--vm);color:#FBF7ED;border-bottom-right-radius:4px}
+.hi-bub.bot{align-self:flex-start;background:#fff;border:1px solid #DDD3BF;border-left:4px solid var(--vm);border-bottom-left-radius:4px}
+
+    
   </style>
 </head>
+  
 <body id="top">
   <div class="read-progress" id="readProgress"></div>
 
@@ -1115,110 +1217,43 @@
           </div>
         </div>
 
-        <!-- Interactive App Preview -->
-        <div class="app-card" aria-label="Vista previa interactiva de MiAgroData">
-
-        <!-- Interactive App Preview -->
-        <div class="app-card" aria-label="Vista previa interactiva de MiAgroData">
-          <div class="app-topbar">
-            <div class="app-topbar-left">
-              <span>MiAgroData</span>
-              <span style="opacity:0.7;">· INICIO</span>
+            <!-- Interactive App Preview: simulador de INICIO -->
+    <div class="hi-wrap" aria-label="Vista previa interactiva de MiAgroData">
+      <div class="hi" id="hi">
+        <div class="hi-head">
+          <div class="hi-head-top">
+            <div class="hi-head-left">
+              <button type="button" class="hi-burger" id="hiBurger" aria-label="Abrir menú">☰</button>
+              <div class="hi-brand"><img src="hoja.png" alt=""><span>MiAgroData</span></div>
+              <div class="hi-sep"></div>
+              <div class="hi-date"><div id="hiFecha"></div><div id="hiHora"></div></div>
             </div>
-            <div class="sync-pill">
-              <span class="dot-live"></span>
-              <span>Guardado en la nube</span>
-            </div>
+            <div class="hi-user">Mi cuenta ▾</div>
           </div>
-          <div class="app-hint">
-            <span>Probalo: tocá las pestañas y marcá las tareas.</span>
-            <span id="pendingCounter" style="font-weight:600; color:var(--ink);">3 pendientes</span>
+          <p class="hi-title" id="hiTitle">INICIO</p>
+        </div>
+
+        <div class="hi-stage">
+          <div class="hi-body" id="hiBody"></div>
+          <div class="hi-overlay" id="hiOverlay"></div>
+          <aside class="hi-menu" id="hiMenu"></aside>
+          <div class="hi-toast" id="hiToast"></div>
+
+          <div class="hi-chatbox" id="hiChatbox">
+            <div class="hi-chat-head">Asistente de MiAgroData</div>
+            <div class="hi-bub me">¿Cuántas vacas preñadas tengo?</div>
+            <div class="hi-bub bot">Tenés 34 animal(es) preñado(s) en la categoría Vaca.</div>
+            <div class="hi-bub me">¿Qué vacunas le tocan a los terneros?</div>
+            <div class="hi-bub bot">Plan sanitario para Terneros:<br>• Antiparasitario (Diciembre)<br>• Vacuna de Cobre (Abril, Diciembre)</div>
           </div>
-          <div class="app-tabs" role="tablist">
-            <button class="app-tab active" data-tab="hoy" role="tab">Pendientes hoy</button>
-            <button class="app-tab" data-tab="rodeo" role="tab">Estado del rodeo</button>
-          </div>
-          <div class="app-body">
-            <div class="kpi-row">
-              <div class="kpi-box">
-                <div class="kpi-num">212</div>
-                <div class="kpi-lbl">Total rodeo</div>
-              </div>
-              <div class="kpi-box">
-                <div class="kpi-num">34</div>
-                <div class="kpi-lbl">Preñadas</div>
-              </div>
-              <div class="kpi-box">
-                <div class="kpi-num">7</div>
-                <div class="kpi-lbl">Partos (30d)</div>
-              </div>
-            </div>
 
-            <div id="tab-hoy" class="task-list">
-              <div class="task-item" data-task>
-                <div class="task-left">
-                  <span class="check-circle">✓</span>
-                  <div>
-                    <div class="task-title">N° A047 · Vaca</div>
-                    <div class="task-sub">Parto probable en ~12 días</div>
-                  </div>
-                </div>
-                <span class="badge badge-green">Preñada</span>
-              </div>
-
-              <div class="task-item" data-task>
-                <div class="task-left">
-                  <span class="check-circle">✓</span>
-                  <div>
-                    <div class="task-title">N° T108 · Ternero</div>
-                    <div class="task-sub">Vacuna Aftosa pendiente</div>
-                  </div>
-                </div>
-                <span class="badge badge-red">Sanidad</span>
-              </div>
-
-              <div class="task-item" data-task>
-                <div class="task-left">
-                  <span class="check-circle">✓</span>
-                  <div>
-                    <div class="task-title">N° M12 · Vaquillona</div>
-                    <div class="task-sub">Servicio sugerido esta semana</div>
-                  </div>
-                </div>
-                <span class="badge badge-amber">A repasar</span>
-              </div>
-            </div>
-
-            <div id="tab-rodeo" class="task-list" style="display:none;">
-              <div class="task-item">
-                <div>
-                  <div class="task-title">Vacas y Vaquillonas</div>
-                  <div class="task-sub">132 cabezas activas · 34 preñadas confirmadas</div>
-                </div>
-                <span class="badge badge-green">Al día</span>
-              </div>
-              <div class="task-item">
-                <div>
-                  <div class="task-title">Terneros y Terneras</div>
-                  <div class="task-sub">76 cabezas · Control sanitario programado</div>
-                </div>
-                <span class="badge badge-amber">En seguimiento</span>
-              </div>
-              <div class="task-item">
-                <div>
-                  <div class="task-title">Toros</div>
-                  <div class="task-sub">4 reproductores con DEPs y genealogía cargada</div>
-                </div>
-                <span class="badge badge-green">Activo</span>
-              </div>
-            </div>
-
-            <div class="app-footer-note" id="appNote">
-              Tenés 3 pendientes para hoy. Ningún dato se completa solo: vos cargás, AgroData calcula.
-            </div>
-          </div>
+          <div class="hi-sync"><span>✅</span><span>Guardado en la nube</span></div>
+          <button type="button" class="hi-chat" id="hiChat" aria-label="Abrir asistente">💬</button>
         </div>
       </div>
+      <p class="hi-hint">Probalo: tocá el menú ☰, los avisos de hoy o el chat 💬.</p>
+    </div>
+  </div> <!-- cierra hero-grid -->
     </section>
 
     <!-- BENEFICIOS (INTERACTIVE ACCORDIONS) -->
@@ -1955,31 +1990,6 @@ Consultá el historial cuando lo necesites. </div>
       link.addEventListener('click', () => mobileDrawer.classList.remove('open'));
     });
 
-    // Interactive Hero App Tabs & Tasks
-    document.querySelectorAll('.app-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.app-tab').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        const target = tab.dataset.tab;
-        document.getElementById('tab-hoy').style.display = target === 'hoy' ? 'flex' : 'none';
-        document.getElementById('tab-rodeo').style.display = target === 'rodeo' ? 'flex' : 'none';
-      });
-    });
-
-    const taskItems = document.querySelectorAll('[data-task]');
-    const pendingCounter = document.getElementById('pendingCounter');
-    const appNote = document.getElementById('appNote');
-
-    taskItems.forEach(item => {
-      item.addEventListener('click', () => {
-        item.classList.toggle('done');
-        const remaining = document.querySelectorAll('[data-task]:not(.done)').length;
-        pendingCounter.textContent = remaining === 1 ? '1 pendiente' : remaining + ' pendientes';
-        appNote.textContent = remaining === 0
-          ? '¡Todo al día por hoy! Ningún dato se completa solo: vos cargás, AgroData calcula.'
-          : 'Tenés ' + remaining + (remaining === 1 ? ' pendiente' : ' pendientes') + ' para hoy. Ningún dato se completa solo: vos cargás, AgroData calcula.';
-      });
-    });
 
     // Accordions (Benefits & FAQ)
     function setupAccordion(containerId) {
@@ -2000,76 +2010,169 @@ Consultá el historial cuando lo necesites. </div>
         });
       });
     }
+    
     setupAccordion('benefitsAccordion');
     setupAccordion('faqAccordion');
 
-    // Interactive Tag Search Demo
-    const animals = {
-      'M102': {
-        cat: 'Vaquillona',
-        status: 'Preñada',
-        badge: 'badge-green',
-        san: 'Aftosa y Brucelosis al día',
-        gen: 'Padre: Toro #04 · Madre: Vaca #A19',
-        evt: 'Tacto positivo · Parto est. 28 días'
-      },
-      'A047': {
-        cat: 'Vaca',
-        status: 'Preñada',
-        badge: 'badge-green',
-        san: 'Plan sanitario completo',
-        gen: 'Padre: Toro #02 · Madre: Vaca #A03',
-        evt: 'Parto probable en ~12 días'
-      },
-      'T108': {
-        cat: 'Ternero',
-        status: 'Sanidad',
-        badge: 'badge-red',
-        san: 'Vacuna Aftosa pendiente',
-        gen: 'Padre: Toro #04 · Madre: Vaca #A47',
-        evt: 'Destete registrado · Peso: 194 kg'
-      }
-    };
+  </script>
+  <script>
+(function () {
+  const root = document.getElementById('hi');
+  if (!root) return;
+  const body = document.getElementById('hiBody');
+  const title = document.getElementById('hiTitle');
+  const menu = document.getElementById('hiMenu');
+  const overlay = document.getElementById('hiOverlay');
+  const toast = document.getElementById('hiToast');
+  const chatbox = document.getElementById('hiChatbox');
 
-    const tagInput = document.getElementById('tagInput');
-    function renderAnimal(rawCode) {
-      const code = (rawCode || '').trim().toUpperCase() || 'M102';
-      tagInput.value = code;
-      const data = animals[code] || {
-        cat: 'Vaca / Vaquillona',
-        status: 'Registrada',
-        badge: 'badge-green',
-        san: 'Sin tratamientos pendientes',
-        gen: 'Genealogía vinculada en ficha',
-        evt: 'Última consulta sincronizada'
-      };
-      document.getElementById('resId').textContent = 'Caravana N° ' + code;
-      const badgeEl = document.getElementById('resStatus');
-      badgeEl.textContent = data.status;
-      badgeEl.className = 'badge ' + data.badge;
-      document.getElementById('resCat').textContent = data.cat;
-      document.getElementById('resSan').textContent = data.san;
-      document.getElementById('resGen').textContent = data.gen;
-      document.getElementById('resEvt').textContent = data.evt;
+  /* ---- Fecha y hora como en la cabecera de la app ---- */
+  function reloj() {
+    const d = new Date();
+    document.getElementById('hiFecha').textContent = d.toLocaleDateString('es-AR', { weekday: 'short', day: '2-digit', month: 'short' });
+    document.getElementById('hiHora').textContent = d.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }) + ' hs';
+  }
+  reloj(); setInterval(reloj, 30000);
+
+  const enDias = (n) => { const x = new Date(); x.setDate(x.getDate() + n); return x; };
+  const fmt = (d) => String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();
+  const money = (n) => '$' + n.toLocaleString('es-AR');
+
+  /* ---- Datos de ejemplo ---- */
+  const tareas = [
+    { id: 1, tipo: 'parto', car: 'A047', txt: 'Parto probable en ~12 días', done: false },
+    { id: 2, tipo: 'tacto', car: 'M102', txt: 'Servicio hace 45 días, sin tacto registrado', done: false },
+    { id: 3, tipo: 'servicio', car: 'A016', txt: 'Servicio sugerido: ya está en fecha', done: false }
+  ];
+  const pend = () => tareas.filter((t) => !t.done).length;
+  let pantalla = 'inicio';
+
+  const MENU = [
+    ['inicio', '🏠', 'Inicio'], ['alertas', '🗓️', 'Tareas para hoy'], ['x', '➕', 'Cargar animales'],
+    ['x', '📋', 'Mis animales'], ['x', '📍', 'Lotes'], ['x', '🏷️', 'Recría'], ['x', '🔀', 'Genealogía'],
+    ['x', '🧬', 'Genética'], ['x', '💉', 'Sanidad'], ['x', '🛒', 'Compras'], ['x', '💲', 'Ventas'],
+    ['x', '📊', 'Estadísticas'], ['x', '🏭', 'Feedlot']
+  ];
+
+  function pintarMenu() {
+    menu.innerHTML = MENU.map((m) =>
+      '<button type="button" data-menu="' + m[0] + '" data-label="' + m[2] + '" class="' + (m[0] === pantalla ? 'act' : '') + '"><span>' + m[1] + '</span>' + m[2] + '</button>'
+    ).join('');
+  }
+
+  const kpi = (n, l, c) => '<div class="hi-kpi" style="border-top-color:' + c + '"><b style="color:' + c + '">' + n + '</b><span>' + l + '</span></div>';
+
+  /* ---- Pantalla INICIO ---- */
+  function vInicio() {
+    const p = pend();
+    return '' +
+      '<button type="button" class="hi-alert ' + (p ? '' : 'ok') + '" data-go="alertas">' +
+        '<span class="hi-alert-ic">🗓️</span>' +
+        '<span><b>' + p + '</b><small>' + (p === 0 ? 'Todo al día, no hay pendientes' : 'Animales necesitan atención hoy') + '</small></span>' +
+      '</button>' +
+
+      '<div class="hi-card"><h4>💲 Cobros pendientes</h4>' +
+        '<div class="hi-cobro"><div><strong>Pago a 30 días</strong><em>' + fmt(enDias(9)) + '</em></div><b>' + money(4500000) + '</b></div>' +
+      '</div>' +
+
+      '<div class="hi-card"><h4>Estado del rodeo</h4><div class="hi-kpis hi-k4">' +
+        kpi(212, 'Total rodeo', '#3E4E2F') + kpi(34, 'Preñadas', '#4F6B3A') + kpi(41, 'Vacías', '#A8452F') + kpi(7, 'Partos (30d)', '#8B5A2B') +
+      '</div></div>' +
+
+      '<div class="hi-card"><h4>Ventas de este mes</h4><div class="hi-kpis hi-k3">' +
+        kpi(2, 'Ventas', '#8B5A2B') + kpi(18, 'Animales', '#3E4E2F') + kpi(money(9800000), 'Facturado', '#4F6B3A') +
+      '</div></div>' +
+
+      '<div class="hi-card"><h4>Por categoría</h4><div class="hi-chips">' +
+        ['Vaca: 96', 'Vaquillona: 36', 'Toro: 4', 'Ternera: 38', 'Ternero: 38'].map((t) => '<span class="hi-chip">' + t + '</span>').join('') +
+      '</div></div>' +
+
+      '<div class="hi-card"><h4>Acciones rápidas</h4>' +
+        '<button type="button" class="hi-main-btn" data-demo="Cargar animal - Evento">⊕ Cargar animal - Evento</button>' +
+        '<div class="hi-grid2">' +
+          '<button type="button" class="hi-acc" data-demo="Sanidad">💉 Sanidad</button>' +
+          '<button type="button" class="hi-acc" data-demo="Mis animales">📋 Mis animales</button>' +
+          '<button type="button" class="hi-acc" data-demo="Lotes">📍 Lotes</button>' +
+          '<button type="button" class="hi-acc" data-demo="Ventas">💲 Ventas</button>' +
+          '<button type="button" class="hi-acc" data-demo="Genealogía">🔀 Genealogía</button>' +
+          '<button type="button" class="hi-acc" data-demo="Feedlot">🏭 Feedlot</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<button type="button" class="hi-san" data-demo="Sanidad">' +
+        '<h4 style="font-size:14px;margin:0 0 8px">🩺 Sanidad y Vacunación</h4>' +
+        '<p>2 trabajo(s) agendado(s) este mes:</p>' +
+        '<div>• Antiparasitario en Terneros — ' + fmt(enDias(6)) + '</div>' +
+        '<div>• Vacuna de Cobre en Terneros — ' + fmt(enDias(14)) + '</div>' +
+      '</button>';
+  }
+
+  /* ---- Pantalla TAREAS PARA HOY ---- */
+  function vAlertas() {
+    const p = pend();
+    const grupos = [['parto', 'Partos próximos', '#A8452F'], ['tacto', 'Tactos pendientes', '#8B5A2B'], ['servicio', 'Servicios sugeridos', '#3E4E2F']];
+    let h = '<div class="hi-card">' +
+      '<button type="button" class="hi-back" data-go="inicio">← Volver</button>' +
+      '<div class="hi-big" style="margin:12px 0 16px"><b style="color:' + (p ? '#A8452F' : '#4F6B3A') + '">' + p + '</b>' +
+      '<span>' + (p === 0 ? 'Todo al día, no hay pendientes' : p === 1 ? 'pendiente' : 'pendientes') + '</span></div>';
+    grupos.forEach((g) => {
+      const items = tareas.filter((t) => t.tipo === g[0]);
+      if (!items.length) return;
+      h += '<div class="hi-gt" style="color:' + g[2] + '">' + g[1] + ' (' + items.filter((t) => !t.done).length + ')</div>';
+      items.forEach((t) => {
+        h += '<button type="button" class="hi-task ' + (t.done ? 'done' : '') + '" data-task="' + t.id + '">' +
+          '<div><b>N° ' + t.car + '</b><small>' + t.txt + '</small></div><span class="hi-tick">' + (t.done ? '✓' : '') + '</span></button>';
+      });
+    });
+    h += '<p style="font-size:11.5px;color:#8A7A63;text-align:center;margin:10px 0 0">Tocá un aviso para marcarlo como hecho.</p></div>';
+    return h;
+  }
+
+  function render() {
+    title.textContent = pantalla === 'alertas' ? 'TAREAS PARA HOY' : 'INICIO';
+    body.innerHTML = pantalla === 'alertas' ? vAlertas() : vInicio();
+    body.scrollTop = 0;
+    pintarMenu();
+  }
+
+  function avisar(txt) {
+    toast.textContent = txt;
+    toast.classList.add('on');
+    clearTimeout(avisar._t);
+    avisar._t = setTimeout(() => toast.classList.remove('on'), 2200);
+  }
+  const cerrarMenu = () => { menu.classList.remove('on'); overlay.classList.remove('on'); };
+
+  /* ---- Eventos ---- */
+  root.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-go],[data-task],[data-demo],[data-menu],#hiBurger,#hiChat,#hiOverlay');
+    if (!t) return;
+
+    if (t.id === 'hiBurger') { menu.classList.toggle('on'); overlay.classList.toggle('on'); return; }
+    if (t.id === 'hiOverlay') { cerrarMenu(); return; }
+    if (t.id === 'hiChat') { chatbox.classList.toggle('on'); return; }
+
+    if (t.dataset.go) { pantalla = t.dataset.go; chatbox.classList.remove('on'); render(); return; }
+
+    if (t.dataset.task) {
+      const tarea = tareas.find((x) => String(x.id) === t.dataset.task);
+      if (tarea) { tarea.done = !tarea.done; const st = body.scrollTop; render(); body.scrollTop = st; }
+      return;
     }
 
-    document.getElementById('searchBtn').addEventListener('click', () => renderAnimal(tagInput.value));
-    tagInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') renderAnimal(tagInput.value);
-    });
-    document.querySelectorAll('.chip').forEach(chip => {
-      chip.addEventListener('click', () => renderAnimal(chip.dataset.tag));
-    });
+    if (t.dataset.menu) {
+      cerrarMenu();
+      if (t.dataset.menu === 'inicio' || t.dataset.menu === 'alertas') { pantalla = t.dataset.menu; render(); }
+      else avisar('En la app real acá se abre «' + t.dataset.label + '»');
+      return;
+    }
 
-    // Signal online/offline toggle
-    const signalToggle = document.getElementById('signalToggle');
-    const signalText = document.getElementById('signalText');
-    let online = true;
-    signalToggle.addEventListener('click', () => {
-      online = !online;
-      signalToggle.classList.toggle('offline', !online);
-      signalText.textContent = online ? 'Con señal' : 'Sin señal (modo potrero · sincroniza al volver)';
-    });
-  </script>
+    if (t.dataset.demo) avisar('En la app real acá se abre «' + t.dataset.demo + '»');
+  });
+
+  render();
+})();
+</script>
+  
 </body>
 </html>
