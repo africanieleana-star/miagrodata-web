@@ -1711,6 +1711,7 @@ Consultá el historial cuando lo necesites. </div>
 .sim-menu.on{transform:none}
 .sim-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:none;border-radius:8px;background:transparent;font-family:inherit;font-size:13.5px;color:#333;cursor:pointer;text-align:left}
 .sim-menu button.act{background:var(--vm);color:#FBF7ED;font-weight:600}
+.sim-menu button:not(.act){opacity:.7}
 .sim-menu hr{border:none;border-top:1px solid var(--borde);margin:6px 4px}
 .sim-toast{position:absolute;top:10px;left:50%;transform:translate(-50%,-20px);opacity:0;background:var(--vm);color:#FBF7ED;padding:9px 14px;border-radius:12px;font-size:12.5px;font-weight:600;text-align:center;max-width:90%;transition:all .25s;z-index:9;pointer-events:none}
 .sim-toast.on{opacity:1;transform:translate(-50%,0)}
@@ -2053,7 +2054,7 @@ function vBuscar() {
     ['Compras', '🛒'], ['Ventas', '💲'], ['Insumos', '📦'], ['Estadísticas', '📊'], ['---'], ['Feedlot', '🏭']
   ];
   menuEl.innerHTML = MENU.map((m) => m[0] === '---' ? '<hr>' :
-    '<button type="button" data-menu="' + m[0] + '" class="' + (m[0] === 'Cargar animales' ? 'act' : '') + '"><span>' + m[1] + '</span>' + m[0] + '</button>').join('');
+    '<button type="button" data-menu="' + m[0] + '" class="' + (m[0] === 'Cargar animales' ? 'act' : '') + '"><span>' + m[1] + '</span>' + m[0] + (m[0] === 'Cargar animales' ? '' : ' 🔒') + '</button>').join('');
   const cerrarMenu = () => { menuEl.classList.remove('on'); overlayEl.classList.remove('on'); };
   let toastT;
   function avisar(t) {
