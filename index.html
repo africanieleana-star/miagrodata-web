@@ -1182,6 +1182,17 @@
     .fld-stock { font-size: 15px; font-weight: 700; margin-top: 8px; }
     .fld-toast { position: absolute; top: 10px; left: 50%; transform: translate(-50%, -20px); opacity: 0; background: var(--vm); color: #FBF7ED; padding: 9px 14px; border-radius: 12px; font-size: 12.5px; font-weight: 600; text-align: center; max-width: 90%; transition: all .25s; z-index: 9; pointer-events: none; }
     .fld-toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+    .fld-big.lock { opacity: .6; border-color: var(--borde); }
+.fld-body { overscroll-behavior: contain; }
+@media (max-width: 600px) {
+  .fld-wrap { padding: .6rem; gap: 1.25rem; border-radius: 12px; }
+  .fld { height: min(680px, 82vh); border-width: 4px; border-radius: 22px; }
+  .fld .fld-in { font-size: 16px; }
+  .fld-kpi span { font-size: 10.5px; }
+  .fld-navb { font-size: 13.5px; padding: 9px 14px; }
+}
+    
     @media (max-width: 900px) { .fld-wrap { grid-template-columns: 1fr; padding: 1.1rem; } .fld { max-width: 430px; margin: 0 auto; width: 100%; } }
     
 
@@ -2019,14 +2030,14 @@ function vBuscar() {
 
   render();
 })();
-</script
+</script>
 
                   <!-- FEEDLOT DEMO -->
         <div class="feedlot-block" id="feedlotDemo">
           <div class="feedlot-head">
             <div class="eyebrow">Para engorde a corral</div>
             <h2>Y si tenés <span class="brand-name">feedlot</span>, todavía más control</h2>
-            <p>Corrales, mixer, pesadas, insumos, salidas y resultados en un solo lugar. Esta es una réplica de la app: probala con datos de ejemplo.</p>
+            <p>Corrales, pesadas, mixer, insumos, salidas y resultados en un solo lugar. Probá una parte de la app con datos de ejemplo; el resto lo ves al registrarte. Esta es una réplica de la app: probala con datos de ejemplo.</p>
           </div>
 
           <div class="fld-wrap">
@@ -2034,10 +2045,8 @@ function vBuscar() {
               <h3>Probalo como si fuera tu feedlot</h3>
               <p>Todo se recalcula en el momento, igual que en la app.</p>
               <ul class="fld-try">
-              <li><span>Entrá a <b>Pesadas</b>, elegí un corral y mirá en cuántos días llega al peso objetivo. Cambiá el objetivo o cargá una pesada y la fecha se recalcula.</span></li>
-              <li><span>En <b>Mixer</b>, cargá los kg y repartilos entre los corrales: descuenta los insumos del stock.</span></li>
-              <li><span>En <b>Salidas</b>, probá dar de baja el Corral 3: tiene un retiro sanitario vigente y la app te avisa.</span></li>
-              <li><span>En <b>Resultados</b>, cambiá el costo de la ración y mirá el costo por kg producido.</span></li>
+              <li><span>Entrá a <b>Corrales</b> y abrí uno para ver su ficha.</span></li>
+              <li><span>En <b>Pesadas</b>, elegí un corral y cambiá el <b>peso objetivo</b>: mirá la curva y en cuántos días llega al engorde. Cargá una pesada nueva y la fecha se recalcula.</span></li>
               </ul>
   
               <button type="button" class="fld-reset" id="fldReset">↺ Reiniciar demo</button>
@@ -2442,7 +2451,7 @@ function vBuscar() {
         { id: 'excel', l: 'Excel', d: 'Importar, exportar y plantilla', ic: '📋' },
         { id: 'pdf', l: 'Informes PDF', d: 'Descargar informes mensuales, anuales y por corral', ic: '⬇️' }
       ];
-      const IMPLEMENTADAS = ['inicio', 'corrales', 'mixer', 'pesadas', 'insumos', 'salidas', 'resultados'];
+      const IMPLEMENTADAS = ['inicio', 'corrales', 'pesadas'];
       const CATEG = ['Terneros', 'Terneras', 'Novillitos', 'Vaquillonas', 'Vacas'];
 
       let D, S;
@@ -2539,7 +2548,7 @@ function vBuscar() {
       /* ---------- Navegación ---------- */
       function renderNav() {
         const items = [{ id: 'inicio', l: 'Inicio' }].concat(SECC.map((s) => ({ id: s.id, l: s.l })));
-        navEl.innerHTML = items.map((i) => '<button type="button" class="fld-navb' + (S.sec === i.id ? ' on' : '') + '" data-sec="' + i.id + '">' + i.l + '</button>').join('');
+        navEl.innerHTML = items.map((i) => '<button type="button" class="fld-navb' + (S.sec === i.id ? ' on' : '') + '" data-sec="' + i.id + '">' + i.l + (IMPLEMENTADAS.indexOf(i.id) === -1 ? ' 🔒' : '') + '</button>').join('');
         const on = navEl.querySelector('.on'); if (on) navEl.scrollLeft = Math.max(0, on.offsetLeft - 40);
       }
       function go(sec) {
@@ -2563,7 +2572,7 @@ function vBuscar() {
       function vInicio() {
         const act = D.corrales.filter((c) => c.estado === 'en engorde');
         return card(kpis([kpi(act.length, 'Corrales en engorde', VM), kpi(fn(sum(act, (c) => c.cabezas)), 'Cabezas', EX)]) +
-          '<div class="fld-bigs">' + SECC.map((s) => '<button type="button" class="fld-big" data-sec="' + s.id + '"><span class="ic">' + s.ic + '</span><b>' + s.l + '</b><small>' + s.d + '</small></button>').join('') + '</div>');
+          '<div class="fld-bigs">' + SECC.map((s) => '<button type="button" class="fld-big' + (IMPLEMENTADAS.indexOf(s.id) === -1 ? ' lock' : '') + '" data-sec="' + s.id + '"> <span class="ic">' + s.ic + '</span><b>' + s.l + (IMPLEMENTADAS.indexOf(s.id) === -1 ? ' 🔒' : '') + '</b><small>' + s.d + '</small></button>').join('') + '</div>');
       }
 
       /* ================= CORRALES ================= */
@@ -2604,7 +2613,7 @@ function vBuscar() {
       }
       function vFicha(c) {
         const r = calcular(c);
-        const tabs = [['resumen', 'Resumen'], ['alimentacion', 'Alimentación'], ['pesadas', 'Pesadas'], ['sanidad', 'Sanidad']];
+        const tabs = [['resumen', 'Resumen'], ['pesadas', 'Pesadas']];
         let h = back('cerrarFicha', 'Todos los corrales') +
           '<div class="fld-row" style="margin-bottom:12px"><h3 class="fld-h3" style="margin:0">' + c.nombre + '</h3>' + estadoPill(c) + '</div>' +
           kpis([kpi(c.cabezas, 'Cabezas', VM), kpi(diasEntre(c.fechaIngreso, HOY), 'Días en engorde', EX), kpi(fn(c.pesoIngreso), 'Kg ingreso', CU)]) +
@@ -2651,7 +2660,8 @@ function vBuscar() {
           (P.proy && P.proy.dias !== undefined ? '<p class="fld-proy">Con el aumento acumulado, llegaría a <strong>' + fn(P.obj) + ' kg</strong> en unos <strong>' + P.proy.dias + ' días</strong> (≈ ' + fLarga(P.proy.fecha) + ').</p>' : '') +
           (P.obj > 0 && P.hay && !P.proy ? '<p class="fld-mini">Todavía no hay aumento positivo para estimar la fecha de salida.</p>' : ''), 'margin-bottom:14px');
         h += sub(tit('Curva de peso (kg por cabeza)') + curva(P), 'margin-bottom:14px');
-        h += sub(tit('Importar pesadas de la balanza (CSV)') + '<p class="fld-mini" style="margin:0 0 8px">Subí el archivo que baja tu balanza y la app carga todas las pesadas juntas.</p>' + btn('csv', '📥 Probar con un archivo de ejemplo', 'sec', 'data-id="' + c.id + '"'), 'margin-bottom:14px');
+
+        
         const eq = f.modo === 'total' && Number(f.valor) > 0 && c.cabezas > 0 ? '<p class="fld-mini" style="margin:0 0 10px">Equivale a ' + fn(Number(f.valor) / c.cabezas, 1) + ' kg por cabeza (' + c.cabezas + ' cabezas).</p>' : '';
         h += sub(tit('Cargar pesada') +
           '<div class="fld-two"><div>' + field('Fecha', inp('pf.fecha', f.fecha, 'type="date"')) + '</div><div>' + field('Cargar como', sel('pf.modo', f.modo, [['promedio', 'Promedio por cabeza'], ['total', 'Peso total del corral']])) + '</div></div>' +
@@ -2664,7 +2674,7 @@ function vBuscar() {
           const ant = arr[i + 1]; const d = ant ? diasEntre(ant.fecha, p.fecha) : 0; const a = ant && d > 0 ? (p.peso - ant.peso) / d : null;
           return '<div class="fld-subc fld-row"><div><b style="font-size:13.5px">' + fCorta(p.fecha) + ' · ' + fn(p.peso, 1) + ' kg/cabeza' + (p.ingreso ? ' <span class="fld-gris">(ingreso)</span>' : '') + '</b>' +
             (a !== null ? '<div class="fld-l2">' + (a >= 0 ? '+' : '') + fn(a, 2) + ' kg/día · ' + d + ' días' + '</div>' : '') + '</div>' +
-            (p.ingreso ? '' : '<button type="button" class="fld-x" data-act="borrarPes" data-id="' + c.id + '" data-p="' + p.id + '">Eliminar</button>') + '</div>';
+           '' + '</div>';
         }).join('') + '</div>';
         return h;
       }
