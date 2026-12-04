@@ -1702,7 +1702,18 @@ Consultá el historial cuando lo necesites. </div>
 .sim-logo img{width:32px;height:32px;border-radius:6px;object-fit:cover}
 .sim-user{font-size:11px;font-weight:600;background:rgba(0,0,0,.15);border:1px solid rgba(251,247,237,.4);border-radius:8px;padding:5px 9px}
 .sim-title{margin:4px 0 0;font-size:13px;font-weight:500;opacity:.95;letter-spacing:.3px}
-.sim-body{flex:1;overflow-y:auto;padding:16px 14px 70px}
+.sim-body{position:absolute;inset:0;overflow-y:auto;padding:16px 14px 70px}
+.sim-burger{background:none;border:none;color:#FBF7ED;font-size:20px;line-height:1;cursor:pointer;padding:0}
+.sim-stage{position:relative;flex:1;min-height:0;overflow:hidden}
+.sim-overlay{position:absolute;inset:0;background:rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
+.sim-overlay.on{opacity:1;pointer-events:auto}
+.sim-menu{position:absolute;top:0;bottom:0;left:0;width:210px;background:#FBF7ED;border-right:2px solid var(--borde);padding:12px 8px;transform:translateX(-100%);transition:transform .25s;z-index:6;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.sim-menu.on{transform:none}
+.sim-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:none;border-radius:8px;background:transparent;font-family:inherit;font-size:13.5px;color:#333;cursor:pointer;text-align:left}
+.sim-menu button.act{background:var(--vm);color:#FBF7ED;font-weight:600}
+.sim-menu hr{border:none;border-top:1px solid var(--borde);margin:6px 4px}
+.sim-toast{position:absolute;top:10px;left:50%;transform:translate(-50%,-20px);opacity:0;background:var(--vm);color:#FBF7ED;padding:9px 14px;border-radius:12px;font-size:12.5px;font-weight:600;text-align:center;max-width:90%;transition:all .25s;z-index:9;pointer-events:none}
+.sim-toast.on{opacity:1;transform:translate(-50%,0)}
 .sim-card{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:18px 14px;box-shadow:0 2px 10px rgba(59,42,29,.06)}
 .sim-back{display:flex;align-items:center;gap:5px;background:none;border:none;color:var(--cuero2);font:600 12.5px inherit;cursor:pointer;padding:0;margin-bottom:12px}
 .sim-label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
@@ -1780,12 +1791,17 @@ Consultá el historial cuando lo necesites. </div>
   <div class="sim" id="sim" aria-label="Simulador de MiAgroData">
     <div class="sim-head">
       <div class="sim-head-top">
-      <div class="sim-logo"><img src="hoja.png" alt="">MiAgroData</div>
+      <div class="sim-logo"><button type="button" class="sim-burger" id="simBurger" aria-label="Abrir menú">☰</button><img src="hoja.png" alt="">MiAgroData</div>
         <div class="sim-user">Hola, Productor ▾</div>
       </div>
       <p class="sim-title" id="simTitulo">BUSCAR ANIMAL</p>
     </div>
-    <div class="sim-body" id="simBody"></div>
+<div class="sim-stage">
+  <div class="sim-body" id="simBody"></div>
+  <div class="sim-overlay" id="simOverlay"></div>
+  <aside class="sim-menu" id="simMenu"></aside>
+  <div class="sim-toast" id="simToast"></div>
+</div>
     <div class="sim-sync" id="simSync"><span>✅</span><span id="simSyncTxt">Guardado en la nube</span></div>
   </div>
 </div>
@@ -2025,6 +2041,32 @@ function vBuscar() {
       pintarSync('work');
       setTimeout(() => { S.pend = 0; refrescarSync(); }, 1100);
     } else refrescarSync();
+  });
+
+    /* ---------- Menú lateral como en la app ---------- */
+  const menuEl = document.getElementById('simMenu');
+  const overlayEl = document.getElementById('simOverlay');
+  const toastEl = document.getElementById('simToast');
+  const MENU = [
+    ['Inicio', '🏠'], ['Tareas para hoy', '🗓️'], ['Cargar animales', '➕'], ['Mis animales', '📋'],
+    ['Lotes', '📍'], ['Recría', '🏷️'], ['Genealogía', '🔀'], ['Genética', '🧬'], ['Sanidad', '💉'],
+    ['Compras', '🛒'], ['Ventas', '💲'], ['Insumos', '📦'], ['Estadísticas', '📊'], ['---'], ['Feedlot', '🏭']
+  ];
+  menuEl.innerHTML = MENU.map((m) => m[0] === '---' ? '<hr>' :
+    '<button type="button" data-menu="' + m[0] + '" class="' + (m[0] === 'Cargar animales' ? 'act' : '') + '"><span>' + m[1] + '</span>' + m[0] + '</button>').join('');
+  const cerrarMenu = () => { menuEl.classList.remove('on'); overlayEl.classList.remove('on'); };
+  let toastT;
+  function avisar(t) {
+    toastEl.textContent = t; toastEl.classList.add('on');
+    clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2200);
+  }
+  document.getElementById('simBurger').addEventListener('click', () => { menuEl.classList.toggle('on'); overlayEl.classList.toggle('on'); });
+  overlayEl.addEventListener('click', cerrarMenu);
+  menuEl.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-menu]'); if (!b) return;
+    cerrarMenu();
+    if (b.dataset.menu === 'Cargar animales') { S.p = 'buscar'; render(); }
+    else avisar('En la app real acá se abre «' + b.dataset.menu + '»');
   });
 
   render();
