@@ -1078,97 +1078,101 @@
     .feedlot-head { text-align: center; max-width: 640px; margin: 0 auto 1.75rem; }
     .feedlot-head h2 { margin-bottom: 0.9rem; }
     .feedlot-head p { color: var(--ink-muted); }
-    .feedlot-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      box-shadow: var(--shadow-md);
-      overflow: hidden;
-    }
-    .feedlot-top {
-      background: var(--green); color: #F6F5F0;
-      padding: 0.95rem 1.25rem;
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: .5rem;
-      font-size: 0.88rem; font-weight: 600;
-    }
-    .fl-top-right { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
-    .fl-reset {
-      background: rgba(255,255,255,.14); color: #F6F5F0; border: none; border-radius: 999px;
-      padding: .28rem .7rem; font-size: .76rem; font-weight: 600; font-family: inherit; cursor: pointer;
-    }
-    .fl-reset:hover { background: rgba(255,255,255,.24); }
-    .fl-tabs { display: flex; gap: 0.4rem; padding: 0.9rem 1.25rem 0; flex-wrap: wrap; }
-    .fl-tab {
-      background: transparent; border: 1px solid var(--border); color: var(--ink-muted);
-      padding: 0.4rem 0.9rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
-      cursor: pointer; font-family: inherit; transition: all .18s;
-    }
-    .fl-tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .fl-panel { display: none; padding: 1.15rem 1.25rem 1.35rem; }
-    .fl-panel.active { display: block; }
-    .fl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
-    .fl-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; margin-bottom: 1rem; }
-    .fl-pen {
-      display: flex; justify-content: space-between; align-items: center; gap: .75rem;
-      width: 100%; text-align: left; font-family: inherit; color: inherit; cursor: pointer;
-      padding: .75rem .9rem; border: 1px solid var(--border); border-radius: 10px;
-      margin-bottom: .55rem; background: var(--bg); transition: border-color .18s;
-    }
-    .fl-pen:hover { border-color: var(--green); }
-    .fl-pen strong { font-size: .92rem; }
-    .fl-pen .sub { display: block; font-size: .78rem; color: var(--ink-muted); }
-    .fl-chart { width: 100%; height: auto; display: block; }
-    .fl-bar-row { margin-bottom: .75rem; }
-    .fl-bar-label { display: flex; justify-content: space-between; gap: .5rem; font-size: .82rem; font-weight: 600; margin-bottom: .25rem; }
-    .fl-bar { height: 10px; background: var(--bg-alt); border-radius: 999px; overflow: hidden; }
-    .fl-bar > div { height: 100%; background: var(--green); border-radius: 999px; transition: width .4s ease; }
-    .fl-sel { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
-    .fl-selbtn {
-      background: var(--bg); border: 1px solid var(--border); color: var(--ink);
-      padding: .35rem .8rem; border-radius: 999px; font-size: .8rem; font-weight: 600; cursor: pointer; font-family: inherit;
-    }
-    .fl-selbtn.on { background: var(--green); color: #fff; border-color: var(--green); }
-    .fl-ctl { margin-bottom: .9rem; }
-    .fl-ctl label { display: block; font-size: .74rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: .35rem; }
-    .fl-range { width: 100%; accent-color: var(--green); }
-    .fl-est {
-      background: var(--green-soft); color: var(--green); border-radius: 10px;
-      padding: .75rem .9rem; font-size: .9rem; font-weight: 600; line-height: 1.5; margin-bottom: .9rem;
-    }
-    .fl-est small { display: block; font-weight: 500; font-size: .78rem; margin-top: .3rem; color: var(--ink-muted); }
-    .fl-est .warn-line { color: #8F2D19; font-weight: 700; }
-    .fl-form { display: flex; gap: .5rem; margin-bottom: .55rem; }
-    .fl-form input {
-      flex: 1; min-width: 0; padding: .65rem .85rem; border: 1px solid var(--border); border-radius: 9px;
-      font-family: inherit; font-size: .92rem; font-weight: 600; background: var(--bg); color: var(--ink);
-    }
-    .fl-btn {
-      background: var(--green); color: #fff; border: 1px solid var(--green); border-radius: 9px;
-      padding: .65rem 1rem; font-size: .85rem; font-weight: 600; cursor: pointer; font-family: inherit;
-    }
-    .fl-btn:hover { background: var(--green-hover); }
-    .fl-btn.ghost { background: transparent; color: var(--ink); border-color: var(--border); width: 100%; }
-    .fl-btn.ghost:hover { border-color: var(--green); background: var(--surface); }
-    .fl-btn.full { width: 100%; margin-top: .6rem; }
-    .fl-msg { font-size: .8rem; color: var(--green); font-weight: 600; margin-top: .5rem; min-height: 1.1em; }
-    .fl-sub { font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: .55rem; }
-    .fl-line { display: flex; justify-content: space-between; gap: .5rem; padding: .45rem 0; border-bottom: 1px solid var(--border); font-size: .88rem; }
-    .fl-line em { font-style: normal; color: var(--ink-muted); font-size: .78rem; }
-    .fl-line.total { border-bottom: none; font-size: .95rem; padding-top: .7rem; }
-    .fl-small { font-size: .78rem; color: var(--ink-muted); }
-    .fl-hist { margin-top: 1.1rem; }
-    .fl-hist-row { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: .5rem; padding: .45rem 0; border-bottom: 1px solid var(--border); font-size: .84rem; }
-    .fl-hist-row span:last-child { text-align: right; color: var(--ink-muted); }
-    .fl-alert {
-      margin-top: .75rem; padding: .65rem .85rem; border-radius: 9px; font-size: .8rem; font-weight: 600;
-      background: #F8E4DF; color: #8F2D19;
-    }
-    .fl-alert.warn { background: #F5EAD7; color: #7C4D12; }
-    .fl-alert.ok { background: #E3EFE5; color: #1E4625; }
-    .fl-hint { text-align: center; font-size: .82rem; color: var(--ink-muted); margin-top: .9rem; }
-    .fl-chips { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: 1.1rem; }
+    .fld-wrap { display: grid; grid-template-columns: 1fr 430px; gap: 2.5rem; align-items: start; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem; }
+    .fld-side h3 { font-size: 1.2rem; margin-bottom: .6rem; }
+    .fld-side > p { color: var(--ink-muted); font-size: .95rem; margin-bottom: 1rem; }
+    .fld-try { list-style: none; display: flex; flex-direction: column; gap: .6rem; margin-bottom: 1.1rem; }
+    .fld-try li { display: flex; gap: .6rem; font-size: .92rem; color: var(--ink); }
+    .fld-try li::before { content: "👆"; flex-shrink: 0; }
+    .fld-reset { display: inline-flex; align-items: center; gap: .4rem; font: 600 .82rem 'DM Sans', sans-serif; color: var(--green); background: var(--green-soft); padding: .4rem .85rem; border-radius: 999px; border: none; cursor: pointer; }
+    .fld-nota { font-size: .78rem; color: var(--ink-muted); margin-top: 1rem; line-height: 1.5; }
+    .fl-chips { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: 1.25rem; }
     .fl-chip { font-size: .8rem; font-weight: 600; background: var(--green-soft); color: var(--green); padding: .35rem .8rem; border-radius: 999px; }
+
+    /* Marco tipo celular */
+    .fld { --vm: #3E4E2F; --cuero: #8B5A2B; --osc: #3B2A1D; --arena: #F5F3EE; --borde: #E2DCCB; --terra: #A8452F; --exito: #4F6B3A;
+      position: relative; height: 700px; display: flex; flex-direction: column; background: var(--arena); border: 6px solid #17241A; border-radius: 28px; overflow: hidden;
+      font-family: 'Inter', 'DM Sans', system-ui, sans-serif; color: var(--osc); box-shadow: 0 14px 34px rgba(23,36,26,.18); font-size: 14px; }
+    .fld * { box-sizing: border-box; }
+    .fld button, .fld input, .fld select { font-family: inherit; }
+    .fld-banner { background: var(--vm); color: #FBF7ED; margin: 10px 10px 8px; border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; }
+    .fld-banner b { display: block; font-size: 20px; line-height: 1.1; }
+    .fld-banner small { font-size: 11px; opacity: .85; }
+    .fld-volver { background: rgba(251,247,237,.15); border: 1px solid rgba(251,247,237,.55); color: #FBF7ED; border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .fld-nav { display: flex; gap: 8px; overflow-x: auto; padding: 0 10px 8px; flex-shrink: 0; scrollbar-width: thin; }
+    .fld-navb { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--vm); background: #FFFDF8; color: var(--vm); font-weight: 700; font-size: 12.5px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .fld-navb.on { background: var(--vm); color: #FBF7ED; }
+    .fld-body { flex: 1; overflow-y: auto; padding: 0 10px 20px; }
+    .fld-card { background: #fff; border: 1px solid var(--borde); border-radius: 16px; padding: 14px; box-shadow: 0 2px 10px rgba(59,42,29,.06); }
+    .fld-subc { background: #FFFDF8; border: 1px solid var(--borde); border-radius: 12px; padding: 11px 12px; margin-bottom: 10px; }
+    .fld-click { cursor: pointer; transition: border-color .15s; }
+    .fld-click:hover { border-color: var(--vm); }
+    .fld-h3 { font-size: 17px; font-weight: 700; color: var(--osc); margin: 0 0 8px; }
+    .fld-tit { font-size: 14px; font-weight: 700; color: var(--osc); margin: 4px 0 8px; }
+    .fld-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .fld-nom { font-size: 15.5px; font-weight: 700; color: var(--osc); }
+    .fld-pill { background: #E9F0E2; color: var(--vm); border-radius: 999px; padding: 3px 10px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+    .fld-pill.off { background: #EFE9D8; }
+    .fld-l1 { font-size: 13px; font-weight: 600; margin-top: 6px; }
+    .fld-l2 { font-size: 12px; color: #8A7A63; margin-top: 3px; }
+    .fld-go { font-size: 12px; font-weight: 700; color: var(--vm); margin-top: 6px; }
+    .fld-mini { font-size: 12px; color: #8A7A63; line-height: 1.45; }
+    .fld-gris { color: #8A7A63; font-weight: 600; }
+    .fld-vacio { text-align: center; color: #8A7A63; font-size: 13px; margin: 14px 0; }
+    .fld-kpis { display: flex; gap: 8px; margin-bottom: 12px; }
+    .fld-kpi { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; padding: 12px 4px; background: #F5F3EE; border: 1px solid var(--borde); border-top: 3px solid; border-radius: 12px; }
+    .fld-kpi b { font-size: 17px; line-height: 1.05; word-break: break-word; }
+    .fld-kpi span { font-size: 9.5px; color: #8A7A63; font-weight: 600; line-height: 1.2; }
+    .fld-bigs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .fld-big { text-align: left; padding: 12px 11px; border-radius: 14px; border: 2px solid var(--vm); background: #fff; color: var(--vm); cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+    .fld-big .ic { font-size: 20px; }
+    .fld-big b { font-size: 14.5px; }
+    .fld-big small { font-size: 11px; color: #8A7A63; font-weight: 500; line-height: 1.3; }
+    .fld-back { display: flex; align-items: center; gap: 5px; background: none; border: none; color: #714823; font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 0; margin-bottom: 12px; }
+    .fld-tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+    .fld-tab, .fld-pl { flex: 1; padding: 9px 3px; border-radius: 999px; border: 1px solid var(--vm); background: #FFFDF8; color: var(--vm); font-weight: 700; font-size: 12px; cursor: pointer; white-space: nowrap; }
+    .fld-tab.on, .fld-pl.on { background: var(--vm); color: #FBF7ED; }
+    .fld-pills { display: flex; gap: 8px; margin-bottom: 12px; }
+    .fld-pl { font-size: 12px; padding: 9px 6px; white-space: normal; }
+    .fld-lab { display: block; font-size: 12.5px; font-weight: 600; color: var(--osc); margin: 0 0 4px; }
+    .fld-in { width: 100%; font-size: 14px; padding: 10px 11px; border-radius: 10px; border: 2px solid var(--borde); background: #FFFDF8; color: var(--osc); margin-bottom: 10px; min-width: 0; }
+    .fld-in:focus { outline: 2px solid var(--vm); outline-offset: 1px; }
+    .fld-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .fld-btn { width: 100%; padding: 13px; border-radius: 12px; border: none; background: var(--vm); color: #FBF7ED; font-weight: 700; font-size: 14.5px; cursor: pointer; margin-bottom: 8px; display: block; }
+    .fld-btn.sec { background: transparent; color: var(--vm); border: 2px solid var(--vm); }
+    .fld-btn.chico { width: auto; padding: 9px 12px; font-size: 12.5px; margin: 0 0 10px; }
+    .fld-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .fld-x { background: none; border: 1px solid var(--borde); border-radius: 8px; padding: 5px 9px; font-size: 12px; font-weight: 700; color: var(--terra); cursor: pointer; flex-shrink: 0; }
+    .fld-err { color: var(--terra); font-size: 13px; font-weight: 600; margin: 0 0 8px; min-height: 0; }
+    .fld-ok { color: var(--vm); font-size: 13px; font-weight: 700; margin: 0 0 10px; }
+    .fld-alerta { background: #FBEAE3; border: 1px solid var(--terra); border-radius: 12px; padding: 10px 12px; margin: 10px 0 14px; font-size: 13px; color: var(--terra); font-weight: 700; }
+    .fld-fila { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid #EFE9D8; font-size: 13px; }
+    .fld-fila span { color: #8A7A63; }
+    .fld-fila b { text-align: right; }
+    .fld-obj { display: flex; gap: 8px; align-items: flex-end; margin-bottom: 4px; }
+    .fld-obj .fld-btn { margin-bottom: 10px; }
+    .fld-prog { display: flex; justify-content: space-between; font-size: 12.5px; color: #8A7A63; margin: 6px 0 4px; }
+    .fld-prog b { color: var(--vm); }
+    .fld-barra { height: 12px; border-radius: 999px; background: #E9E2CE; overflow: hidden; }
+    .fld-barra div { height: 100%; background: var(--vm); border-radius: 999px; transition: width .4s; }
+    .fld-proy { margin: 10px 0 0; font-size: 13.5px; line-height: 1.45; }
+    .fld-proy.ok { color: var(--vm); font-weight: 700; }
+    .fld-svg { width: 100%; height: auto; display: block; }
+    .fld-busca { display: flex; gap: 8px; align-items: flex-start; }
+    .fld-busca .fld-in { flex: 1; }
+    .fld-mrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; margin-bottom: 6px; }
+    .fld-mrow.off { opacity: .55; }
+    .fld-mrow input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--vm); }
+    .fld-mnom { flex: 1 1 110px; min-width: 0; }
+    .fld-mkg { color: var(--vm); font-size: 14px; min-width: 70px; text-align: right; }
+    .fld-kgin { width: 80px; margin: 0; padding: 8px; }
+    .fld-com { width: 82px; margin: 0; padding: 8px 4px; font-size: 12.5px; }
+    .fld-asig { margin: 0 0 10px; font-size: 13px; font-weight: 700; }
+    .fld-stock { font-size: 15px; font-weight: 700; margin-top: 8px; }
+    .fld-toast { position: absolute; top: 10px; left: 50%; transform: translate(-50%, -20px); opacity: 0; background: var(--vm); color: #FBF7ED; padding: 9px 14px; border-radius: 12px; font-size: 12.5px; font-weight: 600; text-align: center; max-width: 90%; transition: all .25s; z-index: 9; pointer-events: none; }
+    .fld-toast.on { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 900px) { .fld-wrap { grid-template-columns: 1fr; padding: 1.1rem; } .fld { max-width: 430px; margin: 0 auto; width: 100%; } }
+    
 
     
     @media (max-width: 1180px) {
@@ -2007,40 +2011,37 @@ function vBuscar() {
 </script
 
                   <!-- FEEDLOT DEMO -->
-        <div class="feedlot-block" id="flDemo">
+        <div class="feedlot-block" id="feedlotDemo">
           <div class="feedlot-head">
             <div class="eyebrow">Para engorde a corral</div>
             <h2>Y si tenés <span class="brand-name">feedlot</span>, todavía más control</h2>
-            <p>Corrales, mixer, pesadas, insumos y resultados en un solo lugar. Probalo: todo se recalcula con datos de ejemplo.</p>
+            <p>Corrales, mixer, pesadas, insumos, salidas y resultados en un solo lugar. Esta es una réplica de la app: probala con datos de ejemplo.</p>
           </div>
 
-          <div class="feedlot-card">
-            <div class="feedlot-top">
-              <span>MiAgroData · Feedlot</span>
-              <span class="fl-top-right">
-                <button type="button" class="fl-reset" data-act="reset">↺ Reiniciar demo</button>
-                <span class="sync-pill"><span class="dot-live"></span>Guardado en la nube</span>
-              </span>
+          <div class="fld-wrap">
+            <div class="fld-side">
+              <h3>Probalo como si fuera tu feedlot</h3>
+              <p>Todo se recalcula en el momento, igual que en la app.</p>
+              <ul class="fld-try">
+                <li>Entrá a <b>Pesadas</b>, elegí un corral y mirá en cuántos días llega al peso objetivo. Cambiá el objetivo o cargá una pesada y la fecha se recalcula.</li>
+                <li>En <b>Mixer</b>, cargá los kg y repartilos entre los corrales: descuenta los insumos del stock.</li>
+                <li>En <b>Salidas</b>, probá dar de baja el Corral 3: tiene un retiro sanitario vigente y la app te avisa.</li>
+                <li>En <b>Resultados</b>, cambiá el costo de la ración y mirá el costo por kg producido.</li>
+              </ul>
+              <button type="button" class="fld-reset" id="fldReset">↺ Reiniciar demo</button>
+              <p class="fld-nota">Datos de ejemplo, con valores de referencia del mercado (hacienda en Cañuelas y maíz en Rosario).</p>
             </div>
 
-            <div class="fl-tabs" role="tablist">
-              <button type="button" class="fl-tab active" data-fl="corrales">🏠 Corrales</button>
-              <button type="button" class="fl-tab" data-fl="mixer">🚜 Mixer</button>
-              <button type="button" class="fl-tab" data-fl="pesadas">⚖️ Pesadas</button>
-              <button type="button" class="fl-tab" data-fl="insumos">📦 Insumos</button>
-              <button type="button" class="fl-tab" data-fl="resultados">📈 Resultados</button>
-              <button type="button" class="fl-tab" data-fl="salidas">🚚 Salidas</button>
+            <div class="fld" id="fld" aria-label="Simulador de Feedlot de MiAgroData">
+              <div class="fld-banner">
+                <div><b>Feedlot</b><small>MiAgroData · Engorde a corral</small></div>
+                <button type="button" class="fld-volver" data-act="volverApp">← MiAgroData</button>
+              </div>
+              <div class="fld-nav" id="fldNav"></div>
+              <div class="fld-body" id="fldBody"></div>
+              <div class="fld-toast" id="fldToast"></div>
             </div>
-
-            <div class="fl-panel active" id="fl-corrales"></div>
-            <div class="fl-panel" id="fl-mixer"></div>
-            <div class="fl-panel" id="fl-pesadas"></div>
-            <div class="fl-panel" id="fl-insumos"></div>
-            <div class="fl-panel" id="fl-resultados"></div>
-            <div class="fl-panel" id="fl-salidas"></div>
           </div>
-
-          <p class="fl-hint">Tocá un corral, movés el mixer, cargá una pesada o cambiá el precio de venta: todo se recalcula.</p>
 
           <div class="fl-chips">
             <span class="fl-chip">Alimentación y dietas</span>
@@ -2345,377 +2346,622 @@ function vBuscar() {
 
   
     
-    // ===== Feedlot demo =====
+   // ===== Feedlot demo (réplica de la app) =====
     (function () {
-      const root = document.getElementById('flDemo');
+      const root = document.getElementById('fld');
       if (!root) return;
-      const q = (s) => root.querySelector(s);
+      const $ = (s) => root.querySelector(s);
+      const body = $('#fldBody'), navEl = $('#fldNav'), toastEl = $('#fldToast');
+      const VM = '#3E4E2F', CU = '#8B5A2B', EX = '#4F6B3A', TE = '#A8452F';
 
       /* ---------- Helpers ---------- */
-      const HOY = new Date(); HOY.setHours(0, 0, 0, 0);
-      const DIA = 86400000;
-      const addDias = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
-      const p2 = (n) => String(n).padStart(2, '0');
-      const fecha = (d) => p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + '/' + d.getFullYear();
-      const corto = (d) => p2(d.getDate()) + '/' + p2(d.getMonth() + 1);
-      const miles = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-      const coma = (n, d) => Number(n).toFixed(d).replace('.', ',');
-      const plata = (n) => '$ ' + miles(n);
-      const mill = (n) => '$ ' + coma(n / 1e6, 1) + ' M';
-      const dias = (n) => n + (n === 1 ? ' día' : ' días');
-      const kpi = (n, l) => '<div class="kpi-box"><div class="kpi-num">' + n + '</div><div class="kpi-lbl">' + l + '</div></div>';
-      const diffDias = (d) => Math.round((d - HOY) / DIA);
+      const pad = (n) => String(n).padStart(2, '0');
+      const toISO = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      const addD = (iso, n) => { const p = iso.split('-').map(Number); return toISO(new Date(p[0], p[1] - 1, p[2] + Math.round(n), 12)); };
+      const HOY = toISO(new Date());
+      const rel = (n) => addD(HOY, n);
+      const diasEntre = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
+      const fLarga = (iso) => iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4) : '';
+      const fCorta = (iso) => iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) : '';
+      const fn = (n, d) => { d = d || 0; const s = Math.abs(Number(n) || 0).toFixed(d).split('.'); const i = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return (n < 0 && Number(s.join('')) !== 0 ? '-' : '') + i + (s[1] ? ',' + s[1] : ''); };
+      const plata = (n) => '$ ' + fn(n, 0);
+      const r1 = (n) => Math.round((n + Number.EPSILON) * 10) / 10;
+      const r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+      const sum = (a, f) => a.reduce((s, x) => s + (f(x) || 0), 0);
+      const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const mayus = (t) => t ? t.charAt(0).toUpperCase() + t.slice(1) : '';
+      let uid = 100; const nid = () => 'x' + (uid++);
 
       /* ---------- Datos de ejemplo ---------- */
-      // Precios y stocks son de EJEMPLO: ajustalos a valores actuales.
-      const DIETA = [
-        { id: 'maiz', n: 'Maíz molido',               pct: 52, ms: 0.88, precio: 280,  stock: 62000 },
-        { id: 'silo', n: 'Silo de planta entera',     pct: 28, ms: 0.35, precio: 55,   stock: 85000 },
-        { id: 'exp',  n: 'Expeller de soja',          pct: 14, ms: 0.90, precio: 520,  stock: 24000 },
-        { id: 'nuc',  n: 'Núcleo vitamínico-mineral', pct: 4,  ms: 0.95, precio: 1100, stock: 5500 },
-        { id: 'sal',  n: 'Sal y bicarbonato',         pct: 2,  ms: 0.95, precio: 400,  stock: 3000 }
-      ];
-      const MS_MEZCLA = DIETA.reduce((s, i) => s + i.pct / 100 * i.ms, 0);
-      const COSTO_KG = DIETA.reduce((s, i) => s + i.pct / 100 * i.precio, 0);
-
-      // pes = [días respecto de hoy (negativo = pasado), kg promedio]
-      const CORRALES0 = [
-        { n: 'Corral 1', cat: 'Novillitos',  cab: 120, bajas: 1, obj: 420, retiro: null,
-          pes: [[-91, 268], [-63, 308], [-35, 348], [-7, 387]] },
-        { n: 'Corral 2', cat: 'Terneros',    cab: 130, bajas: 0, obj: 380, retiro: null,
-          pes: [[-58, 190], [-33, 227], [-7, 262]] },
-        { n: 'Corral 3', cat: 'Vaquillonas', cab: 110, bajas: 1, obj: 400, retiro: { prod: 'Ivermectina 3,15%', dias: 30 },
-          pes: [[-119, 245], [-91, 277], [-63, 309], [-35, 341], [-7, 372]] },
-        { n: 'Corral 4', cat: 'Terneras',    cab: 120, bajas: 0, obj: 340, retiro: null,
-          pes: [[-30, 175], [-19, 192], [-7, 207]] }
-      ];
-
-      let corrales, stock, tandas, S;
-      function iniciar() {
-        corrales = JSON.parse(JSON.stringify(CORRALES0));
-        stock = {}; DIETA.forEach((i) => { stock[i.id] = i.stock; });
-        tandas = [];
-        S = { tab: 'corrales', sel: 0, mixerKg: 5800, precio: 3600, msgPes: '', msgMix: '' };
+      // Valores de referencia: novillo ~$3.900-4.100/kg vivo (Cañuelas), maíz ~$272/kg (pizarra Rosario).
+      function seed() {
+        const P = (fecha, peso) => ({ id: nid(), fecha: fecha, peso: peso, nota: '' });
+        const corrales = [
+          { id: 'c1', nombre: 'Corral 1', categoria: 'Novillitos', cabezas: 120, bajas: 1, fechaIngreso: rel(-68), pesoIngreso: 321, origen: 'Remate Cañuelas', precioCompra: 4350, estado: 'en engorde', pesoObjetivo: 450, racion: 78300, costoRacionKg: 288, otrosCostos: 2150000, pes: [P(rel(-41), 360), P(rel(-20), 389), P(rel(-3), 414)] },
+          { id: 'c2', nombre: 'Corral 2', categoria: 'Terneros', cabezas: 140, bajas: 0, fechaIngreso: rel(-96), pesoIngreso: 182, origen: 'Campo propio', precioCompra: 5480, estado: 'en engorde', pesoObjetivo: 380, racion: 87400, costoRacionKg: 288, otrosCostos: 2400000, pes: [P(rel(-66), 218), P(rel(-38), 252), P(rel(-12), 283)] },
+          { id: 'c3', nombre: 'Corral 3', categoria: 'Vaquillonas', cabezas: 95, bajas: 1, fechaIngreso: rel(-131), pesoIngreso: 258, origen: 'Remate Cañuelas', precioCompra: 4560, estado: 'en engorde', pesoObjetivo: 400, racion: 107000, costoRacionKg: 288, otrosCostos: 2100000, retiro: { prod: 'Ivermectina 3,15%', hasta: rel(10) }, pes: [P(rel(-100), 291), P(rel(-69), 322), P(rel(-35), 357), P(rel(-6), 388)] },
+          { id: 'c4', nombre: 'Corral 4', categoria: 'Terneras', cabezas: 110, bajas: 0, fechaIngreso: rel(-41), pesoIngreso: 176, origen: 'Campo propio', precioCompra: 5250, estado: 'en engorde', pesoObjetivo: 330, racion: 29800, costoRacionKg: 288, otrosCostos: 1600000, pes: [P(rel(-20), 204), P(rel(-5), 224)] },
+          { id: 'c5', nombre: 'Corral 5', categoria: 'Novillitos', cabezas: 0, bajas: 2, fechaIngreso: rel(-120), pesoIngreso: 305, origen: 'Remate Cañuelas', precioCompra: 4050, estado: 'cerrado', fechaCierre: rel(-12), pesoObjetivo: 440, racion: 118500, costoRacionKg: 288, otrosCostos: 8200000, pes: [P(rel(-90), 347), P(rel(-60), 388), P(rel(-30), 421), P(rel(-13), 441)] }
+        ];
+        const salidas = [
+          { id: 's1', corralId: 'c5', fecha: rel(-12), cabezas: 116, destino: 'Faena', comprador: 'Frigorífico zona sur', modo: 'promedio', pesoPromedio: 445, pesoTotal: 51620, rinde: 59, precioKg: 4100, base: 'vivo', importe: 4100 * 51620, adpv: 1.3, nota: '' }
+        ];
+        const ins = (id, nombre, categoria, unidad, minimo) => ({ id: id, nombre: nombre, categoria: categoria, unidad: unidad, stockMinimo: minimo });
+        const insumos = [
+          ins('i1', 'Maíz grano molido', 'Alimento', 'kg', 15000),
+          ins('i2', 'Silo de maíz planta entera', 'Alimento', 'kg', 30000),
+          ins('i3', 'Expeller de soja', 'Alimento', 'kg', 6000),
+          ins('i4', 'Núcleo vitamínico-mineral', 'Alimento', 'kg', 1000),
+          ins('i5', 'Sal y bicarbonato', 'Alimento', 'kg', 600),
+          ins('i6', 'Ivermectina 3,15%', 'Sanitario', 'litros', 6),
+          ins('i7', 'Vacuna clostridial', 'Sanitario', 'unidades', 200)
+        ];
+        const M = (insumoId, tipo, fecha, cantidad, precio, extra) => Object.assign({ id: nid(), insumoId: insumoId, tipo: tipo, fecha: fecha, cantidad: cantidad, precioUnit: precio || 0, proveedor: '', motivo: '', nota: '' }, extra || {});
+        const C = 'Consumo en corrales';
+        const movs = [
+          M('i1', 'ingreso', rel(-34), 60000, 270, { proveedor: 'Acopio local' }), M('i1', 'ingreso', rel(-9), 30000, 272, { proveedor: 'Acopio local' }),
+          M('i1', 'salida', rel(-22), 20000, 0, { motivo: C }), M('i1', 'salida', rel(-12), 16500, 0, { motivo: C }), M('i1', 'salida', rel(-3), 12000, 0, { motivo: C }),
+          M('i2', 'ingreso', rel(-45), 180000, 55, { proveedor: 'Silo propio' }), M('i2', 'salida', rel(-20), 42000, 0, { motivo: C }), M('i2', 'salida', rel(-4), 42000, 0, { motivo: C }),
+          M('i3', 'ingreso', rel(-35), 24000, 560, { proveedor: 'Cooperativa agrícola' }), M('i3', 'salida', rel(-18), 9400, 0, { motivo: C }), M('i3', 'salida', rel(-3), 9400, 0, { motivo: C }),
+          M('i4', 'ingreso', rel(-35), 6000, 1100, { proveedor: 'Casa de nutrición animal' }), M('i4', 'salida', rel(-14), 1700, 0, { motivo: C }), M('i4', 'salida', rel(-3), 1550, 0, { motivo: C }),
+          M('i5', 'ingreso', rel(-35), 3000, 400, { proveedor: 'Casa de nutrición animal' }), M('i5', 'salida', rel(-14), 800, 0, { motivo: C }), M('i5', 'salida', rel(-3), 720, 0, { motivo: C }),
+          M('i6', 'ingreso', rel(-60), 24, 38000, { proveedor: 'Veterinaria' }), M('i6', 'salida', rel(-12), 6, 0, { motivo: 'Uso sanitario', nota: 'Corral 3' }),
+          M('i7', 'ingreso', rel(-60), 600, 1100, { proveedor: 'Veterinaria' }), M('i7', 'salida', rel(-50), 400, 0, { motivo: 'Uso sanitario', nota: 'Ingreso de corrales' })
+        ];
+        const dietas = [
+          { id: 'd1', nombre: 'Terminación (novillitos y vaquillonas)', ing: [['i1', 55], ['i2', 25], ['i3', 15], ['i4', 3], ['i5', 2]] },
+          { id: 'd2', nombre: 'Recría de terneros', ing: [['i1', 40], ['i2', 35], ['i3', 18], ['i4', 5], ['i5', 2]] }
+        ];
+        return { corrales: corrales, salidas: salidas, insumos: insumos, movs: movs, dietas: dietas };
       }
-      const cabTotal = () => corrales.reduce((s, c) => s + c.cab, 0);
 
-      /* ---------- Cálculo de un corral ---------- */
-      function calc(c) {
-        const p = c.pes.slice().sort((a, b) => a[0] - b[0]);
-        const first = p[0], last = p[p.length - 1];
-        const span = last[0] - first[0];
-        const gdp = span > 0 ? (last[1] - first[1]) / span : 0;
-        const faltan = c.obj - last[1];
-        let fechaObj = null, diasHoy = null, llego = false;
-        if (faltan <= 0) { llego = true; fechaObj = HOY; diasHoy = 0; }
-        else if (gdp > 0) {
-          const d = Math.ceil(faltan / gdp);
-          fechaObj = addDias(HOY, last[0] + d);
-          diasHoy = Math.max(0, last[0] + d);
+      const SECC = [
+        { id: 'corrales', l: 'Corrales', d: 'Ingresos y ficha de cada corral', ic: '🏠' },
+        { id: 'alimentacion', l: 'Alimentación', d: 'Repartos diarios y curva de consumo', ic: '📅' },
+        { id: 'mixer', l: 'Mixer', d: 'Repartir una carga a varios corrales', ic: '🚜' },
+        { id: 'pesadas', l: 'Pesadas', d: 'Pesos y aumento diario', ic: '⚖️' },
+        { id: 'sanidad', l: 'Sanidad', d: 'Tratamientos, retiros y bajas', ic: '💉' },
+        { id: 'insumos', l: 'Insumos', d: 'Stock de alimento y sanitarios', ic: '🛒' },
+        { id: 'salidas', l: 'Salidas', d: 'Faena, ventas y cierre de corrales', ic: '🚚' },
+        { id: 'traslados', l: 'Traslados', d: 'Dividir o pasar animales a otro corral', ic: '📍' },
+        { id: 'resultados', l: 'Resultados', d: 'Conversión, costos y margen', ic: '💲' },
+        { id: 'contable', l: 'Contable', d: 'Resumen mensual y anual', ic: '📄' },
+        { id: 'clientes', l: 'Clientes', d: 'Proveedores y compradores', ic: '👥' },
+        { id: 'excel', l: 'Excel', d: 'Importar, exportar y plantilla', ic: '📋' },
+        { id: 'pdf', l: 'Informes PDF', d: 'Descargar informes mensuales, anuales y por corral', ic: '⬇️' }
+      ];
+      const IMPLEMENTADAS = ['inicio', 'corrales', 'mixer', 'pesadas', 'insumos', 'salidas', 'resultados'];
+      const CATEG = ['Terneros', 'Terneras', 'Novillitos', 'Vaquillonas', 'Vacas'];
+
+      let D, S;
+      function init() {
+        D = seed();
+        S = {
+          sec: 'inicio', abierto: null, pest: 'resumen', nuevo: false, fq: '', fe: 'todos', fc: 'todas', fo: 'recientes',
+          nc: { nombre: '', categoria: 'Terneros', cabezas: '', peso: '', precio: '', fecha: HOY, origen: '' },
+          pesC: null, pf: { fecha: HOY, modo: 'promedio', valor: '', cab: '', nota: '' }, obj: '', msgPes: '',
+          mx: { fecha: HOY, total: '4100', modo: 'proporcional', nota: '', dieta: 'dieta:d1', sel: {}, manual: {}, comedero: {}, busca: '', msg: '', err: '' },
+          salC: null, sf: null, errSal: '',
+          insId: null, imodo: 'ingreso', fi: { fecha: HOY, cantidad: '', precio: '', proveedor: '', nota: '' }, fs: { fecha: HOY, cantidad: '', motivo: 'Consumo en corrales', nota: '' }, errIns: '',
+          resC: null, rr: { racion: '', otros: '' }, msgRes: ''
+        };
+      }
+
+      /* ---------- Cálculos (misma lógica que la app) ---------- */
+      const salidasDe = (c) => D.salidas.filter((s) => s.corralId === c.id);
+      function puntosDe(c) {
+        const l = [{ fecha: c.fechaIngreso, peso: c.pesoIngreso, ingreso: true }].concat(c.pes.map((p) => ({ fecha: p.fecha, peso: p.peso, id: p.id, nota: p.nota })));
+        return l.sort((a, b) => a.fecha.localeCompare(b.fecha) || (a.ingreso ? -1 : 1));
+      }
+      function pesData(c) {
+        const puntos = puntosDe(c), inicio = puntos[0], ult = puntos[puntos.length - 1], prev = puntos.length > 1 ? puntos[puntos.length - 2] : null;
+        const hay = puntos.length > 1;
+        const diasTot = hay ? diasEntre(inicio.fecha, ult.fecha) : 0;
+        const gan = hay ? ult.peso - inicio.peso : 0;
+        const adpv = hay && diasTot > 0 ? gan / diasTot : null;
+        const dUlt = prev ? diasEntre(prev.fecha, ult.fecha) : 0;
+        const adpvUlt = prev && dUlt > 0 ? (ult.peso - prev.peso) / dUlt : null;
+        const obj = Number(c.pesoObjetivo) || 0;
+        const prog = obj > inicio.peso ? Math.min(1, Math.max(0, (ult.peso - inicio.peso) / (obj - inicio.peso))) : null;
+        let proy = null;
+        if (obj && hay) {
+          if (ult.peso >= obj) proy = { llego: true };
+          else if (adpv && adpv > 0) { const dr = (obj - ult.peso) / adpv; proy = { dias: Math.ceil(dr), fecha: addD(ult.fecha, dr) }; }
         }
-        return { p, first, last, gdp, faltan, fechaObj, diasHoy, llego, diasCorral: -first[0], ganado: last[1] - first[1] };
+        const dHoy = Math.max(1, diasEntre(c.fechaIngreso, HOY));
+        const kgR = hay ? c.racion * Math.min(1, diasTot / dHoy) : 0;
+        const kgG = gan * (c.cabezas || 0);
+        const conv = kgR > 0 && kgG > 0 ? kgR / kgG : null;
+        return { puntos: puntos, inicio: inicio, ult: ult, hay: hay, gan: gan, adpv: adpv, adpvUlt: adpvUlt, obj: obj, prog: prog, proy: proy, conv: conv };
       }
-      const finRetiro = (c) => (c.retiro ? addDias(HOY, c.retiro.dias) : null);
+      function calcular(c) {
+        const pes = puntosDe(c).slice(1), sal = salidasDe(c);
+        const bajasN = c.bajas || 0, salN = sum(sal, (s) => s.cabezas);
+        const ingresadas = (c.cabezas || 0) + bajasN + salN;
+        const pIng = c.pesoIngreso || 0, ult = pes.length ? pes[pes.length - 1] : null;
+        const pAct = ult ? ult.peso : pIng;
+        const kgRacion = c.racion || 0;
+        const kgGanSal = sum(sal, (s) => (s.pesoTotal || 0) - (s.cabezas || 0) * pIng);
+        const kgGanados = kgGanSal + (c.cabezas || 0) * (pAct - pIng);
+        const conv = kgGanados > 0 && kgRacion > 0 ? kgRacion / kgGanados : null;
+        const cerrado = c.estado === 'cerrado';
+        const dias = diasEntre(c.fechaIngreso, cerrado && c.fechaCierre ? c.fechaCierre : HOY);
+        let adpv = null;
+        const conA = sal.filter((s) => s.adpv != null);
+        if (conA.length) { const cab = sum(conA, (s) => s.cabezas); adpv = cab > 0 ? sum(conA, (s) => s.adpv * s.cabezas) / cab : null; }
+        else if (ult) { const dd = diasEntre(c.fechaIngreso, ult.fecha); adpv = dd > 0 ? (pAct - pIng) / dd : null; }
+        const costoHac = c.precioCompra > 0 ? c.precioCompra * pIng * ingresadas : 0;
+        const costoAlim = (c.costoRacionKg || 0) * kgRacion, otros = c.otrosCostos || 0;
+        const costoProd = costoAlim + otros, costoTotal = costoHac + costoProd;
+        const costoKg = kgGanados > 0 && costoProd > 0 ? costoProd / kgGanados : null;
+        const ingresos = sum(sal, (s) => s.importe);
+        const margen = cerrado && ingresos > 0 && costoHac > 0 ? ingresos - costoTotal : null;
+        return { ingresadas: ingresadas, bajasN: bajasN, pctBajas: ingresadas > 0 ? bajasN / ingresadas * 100 : 0, kgRacion: kgRacion, kgGanados: kgGanados, conv: conv, adpv: adpv, dias: dias, cerrado: cerrado, costoHac: costoHac, costoAlim: costoAlim, otros: otros, costoTotal: costoTotal, costoKg: costoKg, ingresos: ingresos, margen: margen };
+      }
+      const stockDe = (id) => r1(sum(D.movs.filter((m) => m.insumoId === id), (m) => m.tipo === 'ingreso' ? m.cantidad : -m.cantidad) * 1000) / 1000;
+      function precioUlt(id) {
+        const l = D.movs.filter((m) => m.insumoId === id && m.tipo === 'ingreso' && m.precioUnit > 0).sort((a, b) => b.fecha.localeCompare(a.fecha));
+        return l.length ? l[0].precioUnit : 0;
+      }
+      const esBajo = (i) => { const s = stockDe(i.id), m = Number(i.stockMinimo) || 0; return s <= 0 || (m > 0 && s <= m); };
 
-      /* ---------- Navegación de pestañas ---------- */
-      const RENDER = { corrales: renderCorrales, mixer: renderMixer, pesadas: renderPesadas, insumos: renderInsumos, resultados: renderResultados, salidas: renderSalidas };
-      function setTab(t) {
-        S.tab = t;
-        root.querySelectorAll('.fl-tab').forEach((b) => b.classList.toggle('active', b.dataset.fl === t));
-        root.querySelectorAll('.fl-panel').forEach((p) => p.classList.toggle('active', p.id === 'fl-' + t));
-        RENDER[t]();
+      /* ---------- Piezas de UI ---------- */
+      const kpi = (n, l, c) => '<div class="fld-kpi" style="border-top-color:' + c + '"><b style="color:' + c + '">' + n + '</b><span>' + l + '</span></div>';
+      const kpis = (arr) => '<div class="fld-kpis">' + arr.join('') + '</div>';
+      const back = (act, t) => '<button type="button" class="fld-back" data-act="' + act + '">← ' + t + '</button>';
+      const card = (h) => '<div class="fld-card">' + h + '</div>';
+      const sub = (h, extra) => '<div class="fld-subc"' + (extra ? ' style="' + extra + '"' : '') + '>' + h + '</div>';
+      const tit = (t) => '<div class="fld-tit">' + t + '</div>';
+      const estadoPill = (c) => '<span class="fld-pill ' + (c.estado === 'cerrado' ? 'off' : '') + '">' + mayus(c.estado) + '</span>';
+      const fila = (a, v, col) => '<div class="fld-fila"><span>' + a + '</span><b' + (col ? ' style="color:' + col + '"' : '') + '>' + v + '</b></div>';
+      const field = (label, inner) => '<label class="fld-lab">' + label + '</label>' + inner;
+      const inp = (key, val, attrs) => '<input class="fld-in" data-in="' + key + '" value="' + esc(val) + '" ' + (attrs || '') + '>';
+      const sel = (key, val, opts) => '<select class="fld-in" data-in="' + key + '">' + opts.map((o) => { const v = Array.isArray(o) ? o[0] : o, t = Array.isArray(o) ? o[1] : o; return '<option value="' + esc(v) + '"' + (String(v) === String(val) ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select>';
+      const btn = (act, t, cls, extra) => '<button type="button" class="fld-btn ' + (cls || '') + '" data-act="' + act + '" ' + (extra || '') + '>' + t + '</button>';
+
+      function toast(m) {
+        toastEl.textContent = m; toastEl.classList.add('on');
+        clearTimeout(toast._t); toast._t = setTimeout(() => toastEl.classList.remove('on'), 2600);
+      }
+
+      /* ---------- Navegación ---------- */
+      function renderNav() {
+        const items = [{ id: 'inicio', l: 'Inicio' }].concat(SECC.map((s) => ({ id: s.id, l: s.l })));
+        navEl.innerHTML = items.map((i) => '<button type="button" class="fld-navb' + (S.sec === i.id ? ' on' : '') + '" data-sec="' + i.id + '">' + i.l + '</button>').join('');
+        const on = navEl.querySelector('.on'); if (on) navEl.scrollLeft = Math.max(0, on.offsetLeft - 40);
+      }
+      function go(sec) {
+        const nombre = (SECC.find((s) => s.id === sec) || {}).l || sec;
+        if (IMPLEMENTADAS.indexOf(sec) === -1) { toast('En la app real acá se abre «' + nombre + '»'); return; }
+        S.sec = sec; S.abierto = null; S.nuevo = false; S.pesC = null; S.salC = null; S.sf = null; S.insId = null; S.resC = null; S.msgRes = ''; S.msgPes = '';
+        render(true);
+      }
+      function render(arriba) {
+        const st = body.scrollTop;
+        renderNav();
+        const V = { inicio: vInicio, corrales: vCorrales, mixer: vMixer, pesadas: vPesadas, insumos: vInsumos, salidas: vSalidas, resultados: vResultados };
+        body.innerHTML = V[S.sec]();
+        body.scrollTop = arriba ? 0 : st;
+        if (S.sec === 'corrales' && !S.abierto && !S.nuevo) renderCorList();
+        if (S.sec === 'mixer') mxLive();
+        if (S.sec === 'salidas' && S.sf) salLive();
+      }
+
+      /* ================= INICIO ================= */
+      function vInicio() {
+        const act = D.corrales.filter((c) => c.estado === 'en engorde');
+        return card(kpis([kpi(act.length, 'Corrales en engorde', VM), kpi(fn(sum(act, (c) => c.cabezas)), 'Cabezas', EX)]) +
+          '<div class="fld-bigs">' + SECC.map((s) => '<button type="button" class="fld-big" data-sec="' + s.id + '"><span class="ic">' + s.ic + '</span><b>' + s.l + '</b><small>' + s.d + '</small></button>').join('') + '</div>');
       }
 
       /* ================= CORRALES ================= */
-      function renderCorrales() {
-        const cab = cabTotal();
-        const bajas = corrales.reduce((s, c) => s + c.bajas, 0);
-        let h = '<div class="fl-kpis">' + kpi(corrales.length, 'Corrales') + kpi(miles(cab), 'Cabezas') +
-          kpi(coma(bajas / (cab + bajas) * 100, 1) + '%', 'Bajas (' + bajas + ')') + '</div>';
-
-        corrales.forEach((c, i) => {
-          const k = calc(c);
-          const cerca = k.diasHoy !== null && k.diasHoy <= 30;
-          const fin = finRetiro(c);
-          h += '<button type="button" class="fl-pen" data-corral="' + i + '"><div><strong>' + c.n + '</strong>' +
-            '<span class="sub">' + c.cab + ' cab · ' + c.cat + ' · ' + dias(k.diasCorral) + ' en corral</span>' +
-            '<span class="sub">' + k.last[1] + ' kg · +' + coma(k.gdp, 2) + ' kg/día · objetivo ' + c.obj + ' kg</span>' +
-            (fin ? '<span class="sub">💉 Retiro (' + c.retiro.prod + ') hasta el ' + fecha(fin) + '</span>' : '') +
-            '</div><span class="badge ' + (cerca ? 'badge-amber' : 'badge-green') + '">' +
-            (k.diasHoy === null ? 'Sin estimar' : cerca ? 'Salida en ~' + dias(k.diasHoy) : 'En engorde') + '</span></button>';
-        });
-
-        corrales.forEach((c) => {
-          const fin = finRetiro(c);
-          if (fin) h += '<div class="fl-alert">⚠️ Retiro sanitario vigente en ' + c.n + ' (' + c.retiro.prod + '): no enviar a faena antes del ' + fecha(fin) + '.</div>';
-        });
-        const low = DIETA.map((i) => ({ i: i, d: stock[i.id] / (S.mixerKg * i.pct / 100) })).sort((a, b) => a.d - b.d)[0];
-        if (low.d < 30) {
-          h += '<div class="fl-alert warn">📦 ' + low.i.n + ': stock para ~' + dias(Math.floor(low.d)) + ' (hasta el ' + corto(addDias(HOY, Math.floor(low.d))) + '). Conviene pedir antes.</div>';
-        }
-        q('#fl-corrales').innerHTML = h;
+      function vCorrales() {
+        if (S.abierto) return vFicha(D.corrales.find((c) => c.id === S.abierto));
+        if (S.nuevo) return vNuevo();
+        const cats = Array.from(new Set(D.corrales.map((c) => c.categoria)));
+        return card(
+          btn('nuevo', '⊕ Nuevo ingreso a corral', 'verde') +
+          sub('<input class="fld-in" data-in="fq" placeholder="Buscar por nombre, origen o categoría..." value="' + esc(S.fq) + '" style="margin-bottom:10px">' +
+            '<div class="fld-two"><div>' + field('Estado', sel('fe', S.fe, [['todos', 'Todos'], ['en engorde', 'En engorde'], ['cerrado', 'Cerrado']])) + '</div>' +
+            '<div>' + field('Categoría', sel('fc', S.fc, [['todas', 'Todas']].concat(cats.map((x) => [x, x])))) + '</div></div>' +
+            field('Ordenar por', sel('fo', S.fo, [['recientes', 'Ingreso más reciente'], ['antiguos', 'Ingreso más antiguo'], ['nombre', 'Nombre (A–Z)'], ['cabezas', 'Más cabezas']])) +
+            '<div class="fld-mini" id="corCuenta"></div>', 'margin-bottom:12px') +
+          '<div id="corList"></div>');
+      }
+      function renderCorList() {
+        const q = S.fq.trim().toLowerCase();
+        let l = D.corrales.filter((c) => (!q || (c.nombre + ' ' + (c.origen || '') + ' ' + c.categoria).toLowerCase().indexOf(q) !== -1) && (S.fe === 'todos' || c.estado === S.fe) && (S.fc === 'todas' || c.categoria === S.fc));
+        l.sort((a, b) => S.fo === 'antiguos' ? a.fechaIngreso.localeCompare(b.fechaIngreso) : S.fo === 'nombre' ? a.nombre.localeCompare(b.nombre, 'es', { numeric: true }) : S.fo === 'cabezas' ? b.cabezas - a.cabezas : b.fechaIngreso.localeCompare(a.fechaIngreso));
+        const cu = $('#corCuenta'); if (cu) cu.textContent = 'Mostrando ' + l.length + ' de ' + D.corrales.length + ' corrales';
+        const el = $('#corList'); if (!el) return;
+        el.innerHTML = l.length === 0 ? '<p class="fld-vacio">Ningún corral coincide con los filtros.</p>' : l.map((c) =>
+          '<div class="fld-subc fld-click" data-act="abrir" data-id="' + c.id + '"><div class="fld-row"><b class="fld-nom">' + c.nombre + '</b>' + estadoPill(c) + '</div>' +
+          '<div class="fld-l1">' + c.cabezas + ' cabezas · ' + c.categoria + '</div>' +
+          '<div class="fld-l2">Ingreso: ' + c.pesoIngreso + ' kg promedio · ' + diasEntre(c.fechaIngreso, HOY) + ' días en engorde (desde ' + fLarga(c.fechaIngreso) + ')</div>' +
+          (c.origen ? '<div class="fld-l2">Origen: ' + esc(c.origen) + '</div>' : '') + '<div class="fld-go">Abrir corral →</div></div>').join('');
+      }
+      function vNuevo() {
+        const f = S.nc;
+        return card(back('cancelarNuevo', 'Todos los corrales') + '<h3 class="fld-h3">Nuevo ingreso a corral</h3>' +
+          field('Nombre del corral', inp('nc.nombre', f.nombre, 'placeholder="Ej: Corral 6"')) +
+          field('Categoría', sel('nc.categoria', f.categoria, CATEG)) +
+          '<div class="fld-two"><div>' + field('Cabezas', inp('nc.cabezas', f.cabezas, 'type="number" inputmode="numeric"')) + '</div><div>' + field('Peso promedio (kg)', inp('nc.peso', f.peso, 'type="number" inputmode="decimal"')) + '</div></div>' +
+          '<div class="fld-two"><div>' + field('Precio de compra ($/kg)', inp('nc.precio', f.precio, 'type="number" inputmode="decimal"')) + '</div><div>' + field('Fecha de ingreso', inp('nc.fecha', f.fecha, 'type="date"')) + '</div></div>' +
+          field('Origen (opcional)', inp('nc.origen', f.origen, 'placeholder="Ej: Remate Cañuelas"')) +
+          '<div class="fld-err" id="ncErr"></div>' + btn('guardarNuevo', 'Guardar corral', 'verde') + btn('cancelarNuevo', 'Cancelar', 'sec'));
+      }
+      function vFicha(c) {
+        const r = calcular(c);
+        const tabs = [['resumen', 'Resumen'], ['alimentacion', 'Alimentación'], ['pesadas', 'Pesadas'], ['sanidad', 'Sanidad']];
+        let h = back('cerrarFicha', 'Todos los corrales') +
+          '<div class="fld-row" style="margin-bottom:12px"><h3 class="fld-h3" style="margin:0">' + c.nombre + '</h3>' + estadoPill(c) + '</div>' +
+          kpis([kpi(c.cabezas, 'Cabezas', VM), kpi(diasEntre(c.fechaIngreso, HOY), 'Días en engorde', EX), kpi(fn(c.pesoIngreso), 'Kg ingreso', CU)]) +
+          '<div class="fld-tabs">' + tabs.map((t) => '<button type="button" class="fld-tab' + (S.pest === t[0] ? ' on' : '') + '" data-act="pest" data-id="' + t[0] + '">' + t[1] + '</button>').join('') + '</div>';
+        if (S.pest === 'resumen') {
+          h += sub('<div><b>Categoría:</b> ' + c.categoria + '</div><div><b>Fecha de ingreso:</b> ' + fLarga(c.fechaIngreso) + '</div>' +
+            '<div><b>Peso promedio de ingreso:</b> ' + fn(c.pesoIngreso) + ' kg</div><div><b>Kg totales de ingreso:</b> ' + fn(c.pesoIngreso * r.ingresadas) + ' kg</div>' +
+            (c.origen ? '<div><b>Origen:</b> ' + esc(c.origen) + '</div>' : '') +
+            (c.precioCompra > 0 ? '<div><b>Precio de compra:</b> $ ' + fn(c.precioCompra, 2) + ' / kg</div><div><b>Inversión en hacienda:</b> ' + plata(r.costoHac) + '</div>' : ''), 'line-height:1.75;font-size:13px');
+          if (c.retiro) h += '<div class="fld-alerta">⚠️ Retiro sanitario vigente (' + c.retiro.prod + '): no enviar a faena antes del ' + fLarga(c.retiro.hasta) + '.</div>';
+        } else if (S.pest === 'pesadas') h += vPesaCorral(c, false);
+        else h += sub('<p class="fld-mini" style="margin:0">En la app real, esta pestaña muestra ' + (S.pest === 'alimentacion' ? 'los repartos diarios del corral y su curva de consumo.' : 'los tratamientos, retiros y bajas del corral.') + '</p>');
+        return card(h);
       }
 
       /* ================= PESADAS ================= */
-      function renderPesadas() {
-        const c = corrales[S.sel];
-        let h = '<div class="fl-sel">' + corrales.map((x, i) =>
-          '<button type="button" class="fl-selbtn' + (i === S.sel ? ' on' : '') + '" data-corral="' + i + '">' + x.n + '</button>').join('') + '</div>' +
-          '<div class="fl-grid">' +
-            '<div id="pesChart"></div>' +
-            '<div>' +
-              '<div class="fl-kpis" id="pesKpis"></div>' +
-              '<div class="fl-ctl"><label for="flObj">Peso objetivo: <b id="flObjVal"></b> kg</label>' +
-                '<input type="range" class="fl-range" id="flObj" min="250" max="550" step="5" value="' + c.obj + '" /></div>' +
-              '<div class="fl-est" id="pesEst"></div>' +
-              '<div class="fl-form"><input type="text" inputmode="decimal" id="flKg" placeholder="Peso promedio de hoy (kg)" />' +
-                '<button type="button" class="fl-btn" data-act="cargar">Cargar pesada</button></div>' +
-              '<button type="button" class="fl-btn ghost" data-act="csv">📥 Importar CSV de la balanza</button>' +
-              '<div class="fl-msg" id="pesMsg"></div>' +
-            '</div>' +
-          '</div>' +
-          '<div class="fl-hist" id="pesHist"></div>';
-        q('#fl-pesadas').innerHTML = h;
-        pesLive();
+      function vPesadas() {
+        if (S.pesC) { const c = D.corrales.find((x) => x.id === S.pesC); return card(back('pesVolver', 'Todos los corrales') + '<div class="fld-row" style="margin-bottom:12px"><h3 class="fld-h3" style="margin:0">' + c.nombre + '</h3>' + estadoPill(c) + '</div>' + vPesaCorral(c, true)); }
+        return card('<p class="fld-mini" style="margin:0 0 12px">Elegí un corral para ver sus pesos, el aumento diario y la fecha estimada de salida.</p>' +
+          D.corrales.filter((c) => c.estado === 'en engorde').map((c) => '<div class="fld-subc fld-click" data-act="pesAbrir" data-id="' + c.id + '"><b class="fld-nom">' + c.nombre + '</b><div class="fld-l1">' + c.cabezas + ' cabezas · ' + c.categoria + '</div><div class="fld-go">Ver pesadas →</div></div>').join(''));
       }
-
-      function chart(c, k) {
-        const W = 340, H = 200, L = 42, R = 14, T = 16, B = 30;
-        const dEnd = k.fechaObj && !k.llego ? diffDias(k.fechaObj) : 0;
-        const xMin = k.first[0], xMax = Math.max(dEnd, 0) + 8;
-        const kgs = k.p.map((p) => p[1]).concat([c.obj]);
-        const yMin = Math.floor((Math.min.apply(null, kgs) - 15) / 10) * 10;
-        const yMax = Math.ceil((Math.max.apply(null, kgs) + 15) / 10) * 10;
-        const X = (d) => (L + (d - xMin) / (xMax - xMin) * (W - L - R)).toFixed(1);
-        const Y = (v) => (T + (yMax - v) / (yMax - yMin) * (H - T - B)).toFixed(1);
-        let s = '<svg class="fl-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Curva de peso del ' + c.n + '">';
-        for (let i = 0; i < 4; i++) {
-          const v = yMin + (yMax - yMin) * i / 3;
-          s += '<line x1="' + L + '" y1="' + Y(v) + '" x2="' + (W - R) + '" y2="' + Y(v) + '" stroke="#E4E0D4"/>' +
-               '<text x="' + (L - 6) + '" y="' + (Number(Y(v)) + 3) + '" font-size="10" fill="#526055" text-anchor="end">' + Math.round(v) + '</text>';
-        }
-        s += '<line x1="' + X(0) + '" y1="' + T + '" x2="' + X(0) + '" y2="' + (H - B) + '" stroke="#9AA59B" stroke-dasharray="2 4"/>';
-        s += '<line x1="' + L + '" y1="' + Y(c.obj) + '" x2="' + (W - R) + '" y2="' + Y(c.obj) + '" stroke="#B5593C" stroke-dasharray="5 4"/>' +
-             '<text x="' + (W - R) + '" y="' + (Number(Y(c.obj)) - 5) + '" font-size="10" fill="#B5593C" text-anchor="end">Objetivo ' + c.obj + ' kg</text>';
-        if (dEnd > 0 && k.gdp > 0) {
-          s += '<line x1="' + X(k.last[0]) + '" y1="' + Y(k.last[1]) + '" x2="' + X(dEnd) + '" y2="' + Y(c.obj) + '" stroke="#26402B" stroke-opacity=".55" stroke-width="2.5" stroke-dasharray="5 4"/>' +
-               '<circle cx="' + X(dEnd) + '" cy="' + Y(c.obj) + '" r="5" fill="#fff" stroke="#B5593C" stroke-width="2"/>' +
-               '<text x="' + X(dEnd) + '" y="' + (H - 10) + '" font-size="10" fill="#B5593C" font-weight="700" text-anchor="middle">' + corto(k.fechaObj) + '</text>';
-        }
-        s += '<polyline fill="none" stroke="#26402B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="' +
-             k.p.map((p) => X(p[0]) + ',' + Y(p[1])).join(' ') + '"/>';
-        k.p.forEach((p) => { s += '<circle cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '" r="4" fill="#26402B"/>'; });
-        s += '<text x="' + X(k.last[0]) + '" y="' + (Number(Y(k.last[1])) - 9) + '" font-size="11" font-weight="700" fill="#26402B" text-anchor="middle">' + k.last[1] + ' kg</text>';
-        s += '<text x="' + L + '" y="' + (H - 10) + '" font-size="10" fill="#526055">Ingreso</text>' +
-             '<text x="' + X(0) + '" y="' + (H - 10) + '" font-size="10" fill="#526055" text-anchor="middle">Hoy</text>';
+      function curva(P) {
+        const W = 330, H = 190, L = 36, R = 14, T = 14, B = 26, pts = P.puntos;
+        const vals = pts.map((p) => p.peso).concat(P.obj ? [P.obj] : []);
+        const mn = Math.floor((Math.min.apply(null, vals) - 10) / 10) * 10, mx = Math.ceil((Math.max.apply(null, vals) + 10) / 10) * 10;
+        const X = (i) => (L + (pts.length === 1 ? 0.5 : i / (pts.length - 1)) * (W - L - R)).toFixed(1);
+        const Y = (v) => (T + (mx - v) / (mx - mn) * (H - T - B)).toFixed(1);
+        let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="fld-svg" role="img" aria-label="Curva de peso">';
+        for (let i = 0; i < 4; i++) { const v = mn + (mx - mn) * i / 3; s += '<line x1="' + L + '" y1="' + Y(v) + '" x2="' + (W - R) + '" y2="' + Y(v) + '" stroke="#E2DCCB" stroke-dasharray="3 3"/><text x="' + (L - 5) + '" y="' + (Number(Y(v)) + 3) + '" font-size="10" fill="#8A7A63" text-anchor="end">' + Math.round(v) + '</text>'; }
+        if (P.obj) s += '<line x1="' + L + '" y1="' + Y(P.obj) + '" x2="' + (W - R) + '" y2="' + Y(P.obj) + '" stroke="#B5593C" stroke-dasharray="5 4"/><text x="' + (W - R - 4) + '" y="' + (Number(Y(P.obj)) + 12) + '" font-size="10.5" fill="#B5593C" text-anchor="end">Objetivo</text>';
+        s += '<polyline fill="none" stroke="#3E4E2F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="' + pts.map((p, i) => X(i) + ',' + Y(p.peso)).join(' ') + '"/>';
+        pts.forEach((p, i) => { s += '<circle cx="' + X(i) + '" cy="' + Y(p.peso) + '" r="3.5" fill="#3E4E2F"><title>' + fCorta(p.fecha) + ': ' + fn(p.peso, 1) + ' kg</title></circle>'; if (pts.length <= 7 || i % 2 === 0 || i === pts.length - 1) s += '<text x="' + X(i) + '" y="' + (H - 8) + '" font-size="10" fill="#8A7A63" text-anchor="middle">' + fCorta(p.fecha) + '</text>'; });
         return s + '</svg>';
       }
-
-      function estimacion(c, k) {
-        let t;
-        if (k.llego) t = 'Ya alcanzó el peso objetivo de ' + c.obj + ' kg.';
-        else if (k.gdp <= 0) t = 'Con las pesadas cargadas el peso no aumenta: todavía no se puede estimar.';
-        else t = 'Con el aumento acumulado, llegaría a ' + c.obj + ' kg en unos ' + dias(k.diasHoy) + ' (≈ ' + fecha(k.fechaObj) + ')';
-        let h = '<div>' + t + '</div><small>Base: pesada de ' + k.last[1] + ' kg del ' + fecha(addDias(HOY, k.last[0])) +
-          ' · aumento acumulado ' + coma(k.gdp, 2) + ' kg/día</small>';
-        const fin = finRetiro(c);
-        if (fin && k.fechaObj && fin > k.fechaObj) {
-          h += '<small class="warn-line">⚠️ Retiro sanitario hasta el ' + fecha(fin) + ': esperá a esa fecha para enviar a faena.</small>';
-        }
+      function vPesaCorral(c, conBack) {
+        const P = pesData(c), f = S.pf;
+        if (S.obj === '' || S.objC !== c.id) { S.obj = c.pesoObjetivo ? String(c.pesoObjetivo) : ''; S.objC = c.id; }
+        let h = kpis([kpi(fn(P.ult.peso), 'Peso actual (kg/cab)', VM), kpi(P.adpv !== null ? fn(P.adpv, 2) : '—', 'Aumento diario (kg/día)', EX), kpi(P.hay ? fn(P.gan) : '—', 'Ganancia total (kg/cab)', CU)]) +
+          kpis([kpi(P.adpvUlt !== null ? fn(P.adpvUlt, 2) : '—', 'Aumento última pesada', VM), kpi(P.conv !== null ? fn(P.conv, 1) + ' : 1' : '—', 'Conversión (ración/kg ganado)', CU)]);
+        h += sub(tit('Peso objetivo de salida') +
+          '<div class="fld-obj"><div style="flex:1">' + field('Kg por cabeza', inp('obj', S.obj, 'type="number" inputmode="decimal" placeholder="Ej: 420"')) + '</div>' + btn('guardarObj', 'Guardar', 'verde chico', 'data-id="' + c.id + '"') + '</div>' +
+          (P.prog !== null ? '<div class="fld-prog"><span>' + fn(P.inicio.peso) + ' kg</span><b>' + fn(P.prog * 100) + '%</b><span>' + fn(P.obj) + ' kg</span></div><div class="fld-barra"><div style="width:' + (P.prog * 100) + '%"></div></div>' : '') +
+          (P.proy && P.proy.llego ? '<p class="fld-proy ok">✅ El corral ya alcanzó el peso objetivo.</p>' : '') +
+          (P.proy && P.proy.dias !== undefined ? '<p class="fld-proy">Con el aumento acumulado, llegaría a <strong>' + fn(P.obj) + ' kg</strong> en unos <strong>' + P.proy.dias + ' días</strong> (≈ ' + fLarga(P.proy.fecha) + ').</p>' : '') +
+          (P.obj > 0 && P.hay && !P.proy ? '<p class="fld-mini">Todavía no hay aumento positivo para estimar la fecha de salida.</p>' : ''), 'margin-bottom:14px');
+        h += sub(tit('Curva de peso (kg por cabeza)') + curva(P), 'margin-bottom:14px');
+        h += sub(tit('Importar pesadas de la balanza (CSV)') + '<p class="fld-mini" style="margin:0 0 8px">Subí el archivo que baja tu balanza y la app carga todas las pesadas juntas.</p>' + btn('csv', '📥 Probar con un archivo de ejemplo', 'sec', 'data-id="' + c.id + '"'), 'margin-bottom:14px');
+        const eq = f.modo === 'total' && Number(f.valor) > 0 && c.cabezas > 0 ? '<p class="fld-mini" style="margin:0 0 10px">Equivale a ' + fn(Number(f.valor) / c.cabezas, 1) + ' kg por cabeza (' + c.cabezas + ' cabezas).</p>' : '';
+        h += sub(tit('Cargar pesada') +
+          '<div class="fld-two"><div>' + field('Fecha', inp('pf.fecha', f.fecha, 'type="date"')) + '</div><div>' + field('Cargar como', sel('pf.modo', f.modo, [['promedio', 'Promedio por cabeza'], ['total', 'Peso total del corral']])) + '</div></div>' +
+          '<div class="fld-two"><div>' + field(f.modo === 'total' ? 'Peso total (kg)' : 'Peso promedio (kg/cabeza)', inp('pf.valor', f.valor, 'type="number" inputmode="decimal"')) + '</div><div>' + field('Cabezas pesadas (opcional)', inp('pf.cab', f.cab, 'type="number" inputmode="numeric" placeholder="Si fue una muestra"')) + '</div></div>' + eq +
+          field('Nota (opcional)', inp('pf.nota', f.nota, 'placeholder="Ej: pesada de control"')) +
+          '<div class="fld-err" id="pfErr">' + esc(S.msgPes && S.msgPes.charAt(0) === '!' ? S.msgPes.slice(1) : '') + '</div>' +
+          (S.msgPes && S.msgPes.charAt(0) !== '!' ? '<div class="fld-ok">' + esc(S.msgPes) + '</div>' : '') +
+          btn('guardarPes', 'Guardar pesada', 'verde', 'data-id="' + c.id + '"'), 'margin-bottom:14px');
+        h += tit('Historial de pesos') + '<div class="fld-hist">' + puntosDe(c).slice().reverse().map((p, i, arr) => {
+          const ant = arr[i + 1]; const d = ant ? diasEntre(ant.fecha, p.fecha) : 0; const a = ant && d > 0 ? (p.peso - ant.peso) / d : null;
+          return '<div class="fld-subc fld-row"><div><b style="font-size:13.5px">' + fCorta(p.fecha) + ' · ' + fn(p.peso, 1) + ' kg/cabeza' + (p.ingreso ? ' <span class="fld-gris">(ingreso)</span>' : '') + '</b>' +
+            (a !== null ? '<div class="fld-l2">' + (a >= 0 ? '+' : '') + fn(a, 2) + ' kg/día · ' + d + ' días' + '</div>' : '') + '</div>' +
+            (p.ingreso ? '' : '<button type="button" class="fld-x" data-act="borrarPes" data-id="' + c.id + '" data-p="' + p.id + '">Eliminar</button>') + '</div>';
+        }).join('') + '</div>';
         return h;
       }
 
-      function pesLive() {
-        const c = corrales[S.sel], k = calc(c);
-        q('#flObjVal').textContent = c.obj;
-        q('#pesChart').innerHTML = chart(c, k);
-        q('#pesKpis').innerHTML = kpi(k.last[1], 'Peso actual kg') + kpi(coma(k.gdp, 2), 'Aumento kg/día') + kpi(k.diasCorral, 'Días en corral');
-        q('#pesEst').innerHTML = estimacion(c, k);
-        q('#pesMsg').textContent = S.msgPes || '';
-        let h = '<div class="fl-sub">Historial de pesadas · ' + c.n + '</div>';
-        for (let i = k.p.length - 1; i >= 0; i--) {
-          const p = k.p[i], ant = k.p[i - 1];
-          let d = 'Ingreso';
-          if (ant) { const v = (p[1] - ant[1]) / (p[0] - ant[0]); d = (v >= 0 ? '+' : '') + coma(v, 2) + ' kg/día'; }
-          h += '<div class="fl-hist-row"><span>' + fecha(addDias(HOY, p[0])) + (p[0] === 0 ? ' · hoy' : '') + '</span><b>' + p[1] + ' kg</b><span>' + d + '</span></div>';
-        }
-        q('#pesHist').innerHTML = h;
-      }
-
-      function agregarPesada(kg, msg) {
-        const c = corrales[S.sel];
-        c.pes = c.pes.filter((p) => p[0] !== 0);
-        c.pes.push([0, kg]);
-        S.msgPes = msg;
-        pesLive();
-      }
-
       /* ================= MIXER ================= */
-      function renderMixer() {
-        q('#fl-mixer').innerHTML =
-          '<div class="fl-grid">' +
-            '<div>' +
-              '<div class="fl-ctl"><label for="flMixer">Kg que salieron del mixer hoy: <b id="flMixerVal"></b> kg</label>' +
-                '<input type="range" class="fl-range" id="flMixer" min="3000" max="8000" step="100" value="' + S.mixerKg + '" /></div>' +
-              '<div id="mixIng"></div>' +
-            '</div>' +
-            '<div id="mixRep"></div>' +
-          '</div>' +
-          '<div id="mixAct"></div>';
-        mixLive();
+      function dietaSel() {
+        const v = S.mx.dieta; if (!v) return null;
+        const t = v.split(':')[0], id = v.split(':')[1];
+        if (t === 'dieta') { const d = D.dietas.find((x) => x.id === id); return d ? { nombre: d.nombre, ing: d.ing.map((x) => ({ id: x[0], pct: x[1] })), esInsumo: false } : null; }
+        const i = D.insumos.find((x) => x.id === id); return i ? { nombre: i.nombre, ing: [{ id: i.id, pct: 100 }], esInsumo: true } : null;
       }
-
-      function mixLive() {
-        const kg = S.mixerKg, cab = cabTotal();
-        q('#flMixerVal').textContent = miles(kg);
-        const ks = corrales.map(calc);
-        const pesos = corrales.map((c, i) => c.cab * Math.pow(ks[i].last[1], 0.75));
-        const totP = pesos.reduce((a, b) => a + b, 0);
-
-        q('#mixIng').innerHTML = '<div class="fl-sub">Ración de terminación</div>' +
-          DIETA.map((i) => '<div class="fl-line"><span>' + i.n + ' <em>' + i.pct + '%</em></span><b>' + miles(kg * i.pct / 100) + ' kg</b></div>').join('') +
-          '<div class="fl-line total"><span>Costo de la tanda</span><b>' + plata(kg * COSTO_KG) + '</b></div>' +
-          '<div class="fl-small">' + plata(COSTO_KG) + ' por kg de ración · ' + coma(kg * MS_MEZCLA / cab, 1) + ' kg de MS por cabeza</div>';
-
-        const kgC = corrales.map((c, i) => kg * pesos[i] / totP);
-        const maxKg = Math.max.apply(null, kgC);
-        q('#mixRep').innerHTML = '<div class="fl-sub">Reparto por corral (según cabezas y peso)</div>' +
-          corrales.map((c, i) => '<div class="fl-bar-row"><div class="fl-bar-label"><span>' + c.n + ' · ' + c.cab + ' cab</span><span>' + miles(kgC[i]) + ' kg</span></div>' +
-            '<div class="fl-bar"><div style="width:' + (kgC[i] / maxKg * 100).toFixed(0) + '%"></div></div>' +
-            '<div class="fl-small">' + coma(kgC[i] / c.cab, 1) + ' kg por cabeza</div></div>').join('');
-
-        let a = '<button type="button" class="fl-btn full" data-act="registrar">✅ Registrar distribución de hoy (descuenta del stock)</button>' +
-          '<div class="fl-msg">' + (S.msgMix || '') + '</div>';
-        if (tandas.length) {
-          a += '<div class="fl-hist"><div class="fl-sub">Últimas distribuciones</div>' + tandas.slice(0, 3).map((t) =>
-            '<div class="fl-hist-row"><span>' + fecha(t.f) + ' ' + t.f.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }) + '</span><b>' + miles(t.kg) + ' kg</b><span>' + plata(t.costo) + '</span></div>').join('') + '</div>';
+      const consumoDe = (dieta, kg) => dieta.ing.map((x) => { const i = D.insumos.find((z) => z.id === x.id); return { id: x.id, nombre: i.nombre, unidad: i.unidad, cantidad: kg * x.pct / 100 }; });
+      function repMix() {
+        const m = S.mx, act = D.corrales.filter((c) => c.estado === 'en engorde'), elegidos = act.filter((c) => m.sel[c.id] !== false);
+        const total = Number(m.total) || 0, cabT = sum(elegidos, (c) => c.cabezas), rep = {};
+        if (m.modo === 'proporcional') {
+          let acu = 0;
+          elegidos.forEach((c, i) => { if (i === elegidos.length - 1) rep[c.id] = cabT > 0 ? Math.max(0, r1(total - acu)) : 0; else { const kg = cabT > 0 ? r1(total * c.cabezas / cabT) : 0; rep[c.id] = kg; acu += kg; } });
+        } else elegidos.forEach((c) => { rep[c.id] = Number(m.manual[c.id]) || 0; });
+        const asignado = r1(Object.keys(rep).reduce((s, k) => s + rep[k], 0));
+        return { act: act, elegidos: elegidos, total: total, cabT: cabT, rep: rep, asignado: asignado, dif: r1(total - asignado), kgCab: cabT > 0 ? (m.modo === 'proporcional' ? total : asignado) / cabT : 0 };
+      }
+      function vMixer() {
+        const m = S.mx;
+        const ins = D.insumos.filter((i) => i.categoria === 'Alimento');
+        return card('<p class="fld-mini" style="margin:0 0 12px;font-size:12.5px">Cargá una vez lo que salió del mixer y repartilo entre los corrales. Se crea un reparto en cada uno.</p>' +
+          '<div class="fld-two"><div>' + field('Fecha', inp('mx.fecha', m.fecha, 'type="date"')) + '</div><div>' + field('Kg totales del mixer', inp('mx.total', m.total, 'type="number" inputmode="decimal"')) + '</div></div>' +
+          '<div class="fld-pills"><button type="button" class="fld-pl' + (m.modo === 'proporcional' ? ' on' : '') + '" data-act="mxModo" data-id="proporcional">Proporcional a las cabezas</button><button type="button" class="fld-pl' + (m.modo === 'manual' ? ' on' : '') + '" data-act="mxModo" data-id="manual">Indicar kg por corral</button></div>' +
+          field('Nota o dieta (opcional, para todos los corrales)', inp('mx.nota', m.nota, 'placeholder="Ej: Dieta de terminación"')) +
+          field('Dieta o insumo del mixer (descuenta del stock)', '<select class="fld-in" data-in="mx.dieta"><option value="">Sin descontar stock</option><optgroup label="Dietas">' + D.dietas.map((d) => '<option value="dieta:' + d.id + '"' + (m.dieta === 'dieta:' + d.id ? ' selected' : '') + '>' + esc(d.nombre) + '</option>').join('') + '</optgroup><optgroup label="Insumos (descuenta todo el reparto de ese insumo)">' + ins.map((i) => '<option value="insumo:' + i.id + '"' + (m.dieta === 'insumo:' + i.id ? ' selected' : '') + '>' + esc(i.nombre) + ' (stock ' + fn(stockDe(i.id), 1) + ' ' + i.unidad + ')</option>').join('') + '</optgroup></select>') +
+          '<div id="mxPrev"></div><div id="mxKpis"></div><div id="mxSum"></div>' +
+          '<div class="fld-busca"><input class="fld-in" data-in="mx.busca" placeholder="Buscar corral" value="' + esc(m.busca) + '"><button type="button" class="fld-btn sec chico" data-act="mxTodos" data-id="1">Todos</button><button type="button" class="fld-btn sec chico" data-act="mxTodos" data-id="0">Ninguno</button></div>' +
+          '<div id="mxRows">' + mxRows() + '</div>' +
+          '<div class="fld-err" id="mxErr">' + esc(m.err) + '</div>' + (m.msg ? '<div class="fld-ok">' + esc(m.msg) + '</div>' : '') +
+          '<div id="mxBtn"></div>');
+      }
+      function mxRows() {
+        const R = repMix(), m = S.mx, q = m.busca.trim().toLowerCase();
+        return '<div class="fld-rows">' + R.act.filter((c) => !q || (c.nombre + ' ' + c.categoria).toLowerCase().indexOf(q) !== -1).map((c) => {
+          const on = m.sel[c.id] !== false;
+          return '<div class="fld-subc fld-mrow' + (on ? '' : ' off') + '"><input type="checkbox" data-in="mx.chk:' + c.id + '"' + (on ? ' checked' : '') + '><div class="fld-mnom"><b>' + c.nombre + '</b><div class="fld-l2">' + c.cabezas + ' cabezas · ' + c.categoria + '</div></div>' +
+            (on ? (m.modo === 'manual' ? '<input class="fld-in fld-kgin" type="number" inputmode="decimal" placeholder="kg" data-in="mx.man:' + c.id + '" value="' + esc(m.manual[c.id] == null ? '' : m.manual[c.id]) + '">' : '<b class="fld-mkg" data-kg="' + c.id + '">' + fn(R.rep[c.id] || 0, 1) + ' kg</b>') +
+              '<select class="fld-in fld-com" data-in="mx.com:' + c.id + '">' + [['vacio', 'Vacío'], ['justo', 'Justo'], ['sobra', 'Sobra']].map((o) => '<option value="' + o[0] + '"' + ((m.comedero[c.id] || 'justo') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select>' : '') + '</div>';
+        }).join('') + '</div>';
+      }
+      function mxLive() {
+        const R = repMix(), m = S.mx, dieta = dietaSel();
+        const kp = $('#mxKpis'); if (!kp) return;
+        kp.innerHTML = kpis([kpi(R.elegidos.length, 'Corrales', VM), kpi(R.cabT, 'Cabezas', CU), kpi(R.kgCab > 0 ? fn(R.kgCab, 2) : '—', 'Kg por cabeza', EX)]);
+        $('#mxSum').innerHTML = m.modo === 'manual' && R.total > 0 ? '<p class="fld-asig" style="color:' + (Math.abs(R.dif) > 0.5 ? TE : VM) + '">Asignado: ' + fn(R.asignado, 1) + ' kg de ' + fn(R.total, 1) + ' kg' + (Math.abs(R.dif) > 0.5 ? (R.dif > 0 ? ' · faltan ' + fn(R.dif, 1) + ' kg' : ' · sobran ' + fn(-R.dif, 1) + ' kg') : ' ✓') + '</p>' : '';
+        let pv = '';
+        if (dieta) {
+          const con = consumoDe(dieta, R.asignado);
+          pv = '<div class="fld-subc" style="margin-bottom:12px;font-size:12.5px">' + (R.asignado <= 0 ? '<span class="fld-gris">Poné los kg del mixer para ver cuánto se descuenta.</span>' : '<div style="font-weight:700;margin-bottom:4px">Se va a descontar del stock:</div>' + con.map((x) => { const disp = stockDe(x.id), falta = disp < x.cantidad; return '<div style="' + (falta ? 'color:' + TE + ';font-weight:700' : '') + '">' + x.nombre + ': ' + fn(x.cantidad, 1) + ' ' + x.unidad + ' (stock ' + fn(disp, 1) + ' ' + x.unidad + ')' + (falta ? ' · no alcanza' : '') + '</div>'; }).join('')) + '</div>';
         }
-        q('#mixAct').innerHTML = a;
+        $('#mxPrev').innerHTML = pv;
+        root.querySelectorAll('[data-kg]').forEach((el) => { el.textContent = fn(R.rep[el.dataset.kg] || 0, 1) + ' kg'; });
+        $('#mxBtn').innerHTML = btn('mxGuardar', 'Cargar el reparto en ' + R.elegidos.length + ' corral(es)', 'verde', R.elegidos.length === 0 ? 'disabled' : '');
       }
-
-      function registrarTanda() {
-        const kg = S.mixerKg;
-        const falta = DIETA.filter((i) => stock[i.id] < kg * i.pct / 100);
-        if (falta.length) { S.msgMix = '⚠️ No alcanza el stock de: ' + falta.map((i) => i.n).join(', ') + '.'; return mixLive(); }
-        DIETA.forEach((i) => { stock[i.id] -= kg * i.pct / 100; });
-        tandas.unshift({ f: new Date(), kg: kg, costo: kg * COSTO_KG });
-        S.msgMix = '✅ Distribución registrada: se descontaron ' + miles(kg) + ' kg de insumos. Mirá la pestaña Insumos.';
-        mixLive();
+      function mxGuardar() {
+        const R = repMix(), m = S.mx, dieta = dietaSel();
+        const filas = R.elegidos.filter((c) => R.rep[c.id] > 0);
+        m.msg = ''; m.err = '';
+        if (!m.fecha) { m.err = 'Elegí la fecha.'; return render(); }
+        if (m.modo === 'proporcional' && !(R.total > 0)) { m.err = 'Poné los kg totales que cargaste en el mixer.'; return render(); }
+        if (filas.length === 0) { m.err = 'No hay ningún corral con kg para repartir.'; return render(); }
+        if (m.modo === 'manual' && R.total > 0 && Math.abs(R.dif) > 0.5 && !window.confirm('Los kg asignados a los corrales (' + fn(R.asignado, 1) + ') no coinciden con el total del mixer (' + fn(R.total, 1) + '). ¿Guardar igual?')) return;
+        if (dieta) {
+          const falta = consumoDe(dieta, R.asignado).filter((x) => stockDe(x.id) < x.cantidad);
+          if (falta.length && !window.confirm('No alcanza el stock de: ' + falta.map((x) => x.nombre).join(', ') + '. El stock va a quedar en negativo. ¿Guardar igual?')) return;
+          consumoDe(dieta, R.asignado).forEach((x) => D.movs.push({ id: nid(), insumoId: x.id, tipo: 'salida', fecha: m.fecha, cantidad: r2(x.cantidad), precioUnit: 0, proveedor: '', motivo: 'Consumo en corrales', nota: 'Reparto a ' + filas.length + ' corral(es) · ' + (dieta.esInsumo ? 'insumo ' : 'dieta ') + dieta.nombre }));
+        }
+        filas.forEach((c) => { c.racion += R.rep[c.id]; });
+        m.msg = 'Listo: se cargaron ' + filas.length + ' repartos (' + fn(sum(filas, (c) => R.rep[c.id]), 1) + ' kg en total).' + (dieta ? ' Se descontaron los insumos del stock.' : '');
+        m.manual = {}; m.nota = '';
+        render();
       }
 
       /* ================= INSUMOS ================= */
-      function renderInsumos() {
-        const kg = S.mixerKg;
-        const filas = DIETA.map((i) => { const d = stock[i.id] / (kg * i.pct / 100); return { i: i, d: d }; });
-        const minD = Math.min.apply(null, filas.map((f) => f.d));
-        const valor = DIETA.reduce((s, i) => s + stock[i.id] * i.precio, 0);
-        let h = '<div class="fl-kpis">' + kpi(mill(valor), 'Valor en stock') + kpi(miles(kg) + ' kg', 'Consumo diario') + kpi(Math.floor(minD) + ' días', 'Autonomía mínima') + '</div>';
-        filas.forEach((f) => {
-          const col = f.d < 15 ? '#B5593C' : f.d < 30 ? '#C58A2B' : '#26402B';
-          h += '<div class="fl-bar-row"><div class="fl-bar-label"><span>' + f.i.n + '</span><span>' + miles(stock[f.i.id]) + ' kg · alcanza ~' + dias(Math.floor(f.d)) + '</span></div>' +
-               '<div class="fl-bar"><div style="width:' + Math.min(100, f.d / 60 * 100).toFixed(0) + '%;background:' + col + '"></div></div></div>';
-        });
-        filas.filter((f) => f.d < 30).forEach((f) => {
-          h += '<div class="fl-alert ' + (f.d < 15 ? '' : 'warn') + '">' + (f.d < 15 ? '🚨' : '📦') + ' ' + f.i.n + ': alcanza hasta el ' + fecha(addDias(HOY, Math.floor(f.d))) + '. Conviene pedir antes.</div>';
-        });
-        h += '<p class="fl-small" style="margin-top:.9rem;">El consumo diario sale de la última distribución del Mixer (' + miles(kg) + ' kg). Probá cambiarlo en esa pestaña y volvé.</p>';
-        q('#fl-insumos').innerHTML = h;
+      function vInsumos() {
+        if (S.insId) return vFichaIns(D.insumos.find((i) => i.id === S.insId));
+        const bajos = D.insumos.filter(esBajo);
+        return card(kpis([kpi(D.insumos.length, 'Insumos', VM), kpi(bajos.length, 'Con stock bajo', bajos.length ? TE : EX)]) +
+          '<div class="fld-cols">' + D.insumos.map((i) => {
+            const s = stockDe(i.id), min = Number(i.stockMinimo) || 0, bajo = esBajo(i);
+            return '<div class="fld-subc fld-click" data-act="insAbrir" data-id="' + i.id + '"><div class="fld-row"><b class="fld-nom">' + i.nombre + '</b><span class="fld-pill">' + i.categoria + '</span></div>' +
+              '<div class="fld-stock" style="color:' + (bajo ? TE : VM) + '">' + fn(s, 1) + ' ' + i.unidad + '</div>' +
+              '<div class="fld-l2">' + (s <= 0 ? '⚠️ Sin stock' : bajo ? '⚠️ Stock bajo' : min > 0 ? 'Mínimo: ' + fn(min, 1) + ' ' + i.unidad : 'Sin mínimo definido') + '</div></div>';
+          }).join('') + '</div>');
       }
-
-      /* ================= RESULTADOS ================= */
-      function renderResultados() {
-        q('#fl-resultados').innerHTML =
-          '<div id="resKpis"></div>' +
-          '<div class="fl-ctl"><label for="flPrecio">Precio de venta: <b id="flPrecioVal"></b> por kg vivo</label>' +
-            '<input type="range" class="fl-range" id="flPrecio" min="2500" max="5000" step="50" value="' + S.precio + '" /></div>' +
-          '<div id="resRows"></div>';
-        resLive();
-      }
-
-      function resLive() {
-        const ks = corrales.map(calc), cab = cabTotal();
-        const msCab = S.mixerKg * MS_MEZCLA / cab;
-        const gdpPond = corrales.reduce((s, c, i) => s + c.cab * ks[i].gdp, 0) / cab;
-        const conv = gdpPond > 0 ? msCab / gdpPond : 0;
-        const costoKg = gdpPond > 0 ? (conv / MS_MEZCLA) * COSTO_KG : 0;
-        q('#flPrecioVal').textContent = '$ ' + miles(S.precio);
-        q('#resKpis').innerHTML = '<div class="fl-kpis">' + kpi(coma(conv, 1) + ' : 1', 'Conversión (MS)') + kpi(coma(gdpPond, 2), 'Kg/día promedio') + kpi(plata(costoKg), 'Costo alim. por kg') + '</div>';
-
-        const filas = corrales.map((c, i) => {
-          const kgProd = c.cab * ks[i].ganado;
-          return { c: c, kgProd: kgProd, costo: kgProd * costoKg, valor: kgProd * S.precio, margen: kgProd * (S.precio - costoKg) };
-        });
-        const tot = filas.reduce((a, f) => ({ kg: a.kg + f.kgProd, margen: a.margen + f.margen }), { kg: 0, margen: 0 });
-        const maxM = Math.max.apply(null, filas.map((f) => Math.abs(f.margen))) || 1;
-        let h = '<div class="fl-sub">Margen por corral sobre los kg producidos</div>';
-        filas.forEach((f) => {
-          h += '<div class="fl-bar-row"><div class="fl-bar-label"><span>' + f.c.n + ' · ' + miles(f.kgProd) + ' kg producidos</span><span>' + mill(f.margen) + '</span></div>' +
-               '<div class="fl-bar"><div style="width:' + (Math.abs(f.margen) / maxM * 100).toFixed(0) + '%;background:' + (f.margen >= 0 ? '#26402B' : '#B5593C') + '"></div></div></div>';
-        });
-        h += '<div class="fl-line total"><span>Margen bruto acumulado</span><b>' + mill(tot.margen) + '</b></div>' +
-             '<p class="fl-small">Margen sobre alimentación: precio de venta menos costo de ración por kg producido (' + plata(S.precio - costoKg) + ' por kg). No incluye compra de animales ni sanidad. Valores de ejemplo.</p>';
-        q('#resRows').innerHTML = h;
+      function vFichaIns(i) {
+        const s = stockDe(i.id), min = Number(i.stockMinimo) || 0, bajo = esBajo(i), pu = precioUlt(i.id);
+        const movs = D.movs.filter((m) => m.insumoId === i.id).sort((a, b) => b.fecha.localeCompare(a.fecha));
+        const f = S.fi, g = S.fs;
+        let h = back('insVolver', 'Todos los insumos') + '<div class="fld-row" style="margin-bottom:12px"><h3 class="fld-h3" style="margin:0">' + i.nombre + '</h3><span class="fld-pill">' + i.categoria + '</span></div>' +
+          kpis([kpi(fn(s, 1) + ' ' + i.unidad, 'Stock actual', bajo ? TE : VM), kpi(min > 0 ? fn(min, 1) + ' ' + i.unidad : '—', 'Stock mínimo', CU), kpi(pu > 0 ? plata(s > 0 ? s * pu : 0) : '—', 'Valor estimado', EX)]);
+        if (bajo) h += '<div class="fld-alerta">⚠️ ' + (s <= 0 ? 'Sin stock.' : 'Stock bajo: llegó al mínimo.') + ' Conviene reponer.</div>';
+        h += '<div class="fld-pills" style="margin-top:12px"><button type="button" class="fld-pl' + (S.imodo === 'ingreso' ? ' on' : '') + '" data-act="imodo" data-id="ingreso">Registrar ingreso</button><button type="button" class="fld-pl' + (S.imodo === 'salida' ? ' on' : '') + '" data-act="imodo" data-id="salida">Registrar salida</button></div>';
+        if (S.imodo === 'ingreso') {
+          h += sub('<div class="fld-two"><div>' + field('Fecha', inp('fi.fecha', f.fecha, 'type="date"')) + '</div><div>' + field('Cantidad (' + i.unidad + ')', inp('fi.cantidad', f.cantidad, 'type="number" inputmode="decimal"')) + '</div></div>' +
+            field('Precio por ' + i.unidad + ' ($)', inp('fi.precio', f.precio, 'type="number" inputmode="decimal"')) + field('Proveedor (opcional)', inp('fi.proveedor', f.proveedor)) + field('Nota (opcional)', inp('fi.nota', f.nota)) +
+            '<div class="fld-err">' + esc(S.errIns) + '</div>' + btn('guardarIng', 'Guardar ingreso', 'verde'), 'margin-bottom:14px');
+        } else {
+          h += sub('<div class="fld-two"><div>' + field('Fecha', inp('fs.fecha', g.fecha, 'type="date"')) + '</div><div>' + field('Cantidad (' + i.unidad + ')', inp('fs.cantidad', g.cantidad, 'type="number" inputmode="decimal"')) + '</div></div>' +
+            field('Motivo', sel('fs.motivo', g.motivo, ['Consumo en corrales', 'Uso sanitario', 'Merma', 'Ajuste de stock', 'Otro'])) + field('Nota (opcional)', inp('fs.nota', g.nota, 'placeholder="Ej: mixer del corral 3"')) +
+            '<div class="fld-err">' + esc(S.errIns) + '</div>' + btn('guardarSal', 'Guardar salida', 'verde'), 'margin-bottom:14px');
+        }
+        h += tit('Movimientos') + (movs.length === 0 ? '<p class="fld-vacio">Todavía no hay movimientos.</p>' : '') + movs.slice(0, 12).map((m) =>
+          '<div class="fld-subc fld-row" style="margin-bottom:8px"><div><b style="font-size:13.5px;color:' + (m.tipo === 'ingreso' ? VM : TE) + '">' + fCorta(m.fecha) + ' · ' + (m.tipo === 'ingreso' ? '+' : '−') + fn(m.cantidad, 1) + ' ' + i.unidad + '</b><div class="fld-l2">' +
+          [m.tipo === 'ingreso' ? (m.proveedor || '') : m.motivo, m.precioUnit > 0 ? '$ ' + fn(m.precioUnit, 0) + '/' + i.unidad : '', m.nota].filter(Boolean).map(esc).join(' · ') + '</div></div><button type="button" class="fld-x" data-act="borrarMov" data-id="' + m.id + '">Eliminar</button></div>').join('');
+        return card(h);
       }
 
       /* ================= SALIDAS ================= */
-      function renderSalidas() {
-        const filas = corrales.map((c) => {
-          const k = calc(c);
-          let sal = k.fechaObj, nota = '';
-          const fin = finRetiro(c);
-          if (sal && fin && fin > sal) {
-            nota = '⚠️ Retiro sanitario (' + c.retiro.prod + ') hasta el ' + fecha(fin) + ': la salida se mueve a esa fecha.';
-            sal = fin;
-          }
-          return { c: c, sal: sal, nota: nota, kg: c.cab * c.obj };
-        }).filter((f) => f.sal).sort((a, b) => a.sal - b.sal);
-
-        const prox = filas.filter((f) => diffDias(f.sal) <= 30);
-        const cabProx = prox.reduce((s, f) => s + f.c.cab, 0);
-        const kgProx = prox.reduce((s, f) => s + f.kg, 0);
-        let h = '<div class="fl-kpis">' + kpi(miles(cabProx), 'Cab. salen en 30 días') + kpi(miles(kgProx) + ' kg', 'Kg a faena') + kpi(mill(kgProx * S.precio), 'Ingreso estimado') + '</div>';
-        filas.forEach((f) => {
-          const d = diffDias(f.sal);
-          h += '<div class="fl-pen" style="cursor:default"><div><strong>' + f.c.n + ' · ' + f.c.cat + '</strong>' +
-            '<span class="sub">' + f.c.cab + ' cab × ' + f.c.obj + ' kg = ' + miles(f.kg) + ' kg · ' + mill(f.kg * S.precio) + '</span>' +
-            (f.nota ? '<span class="sub" style="color:#8F2D19;font-weight:600">' + f.nota + '</span>' : '') +
-            '</div><span class="badge ' + (d <= 30 ? 'badge-amber' : 'badge-green') + '">≈ ' + fecha(f.sal) + ' · ' + dias(d) + '</span></div>';
-        });
-        h += '<p class="fl-small" style="margin-top:.9rem;">Fechas calculadas con el aumento acumulado de cada corral. El ingreso usa el precio de venta de la pestaña Resultados (' + plata(S.precio) + ' por kg).</p>';
-        q('#fl-salidas').innerHTML = h;
+      function vSalidas() {
+        if (S.salC) return vFormSalida(D.corrales.find((c) => c.id === S.salC));
+        const act = D.corrales.filter((c) => c.estado === 'en engorde'), cerr = D.corrales.filter((c) => c.estado === 'cerrado').length;
+        const nom = {}; D.corrales.forEach((c) => { nom[c.id] = c.nombre; });
+        const lista = D.salidas.slice().sort((a, b) => b.fecha.localeCompare(a.fecha));
+        return card(kpis([kpi(fn(sum(D.salidas, (s) => s.cabezas)), 'Cabezas salidas', VM), kpi(cerr, 'Corrales cerrados', CU), kpi(sum(D.salidas, (s) => s.importe) > 0 ? plata(sum(D.salidas, (s) => s.importe)) : '—', 'Ingresos', EX)]) +
+          tit('Registrar una salida') + '<div class="fld-cols" style="margin-bottom:16px">' + act.map((c) => '<div class="fld-subc fld-click" data-act="salAbrir" data-id="' + c.id + '"><b class="fld-nom">' + c.nombre + '</b><div class="fld-l1" style="margin-top:2px">' + c.cabezas + ' cabezas · ' + c.categoria + '</div><div class="fld-go">Registrar salida →</div></div>').join('') + '</div>' +
+          tit('Salidas registradas') + (lista.length === 0 ? '<p class="fld-vacio">Todavía no hay salidas.</p>' : '') + lista.map((s) =>
+            '<div class="fld-subc fld-row" style="margin-bottom:8px"><div><b style="font-size:13px">' + fCorta(s.fecha) + ' · ' + nom[s.corralId] + ' · ' + s.cabezas + ' cab → ' + s.destino + (s.comprador ? ' (' + esc(s.comprador) + ')' : '') + '</b>' +
+            '<div class="fld-l2">' + fn(s.pesoPromedio, 1) + ' kg/cab · ' + fn(s.pesoTotal) + ' kg' + (s.adpv != null ? ' · ' + fn(s.adpv, 2) + ' kg/día' : '') + (s.rinde ? ' · rinde ' + fn(s.rinde, 1) + '%' : '') + (s.importe > 0 ? ' · ' + plata(s.importe) : '') + '</div></div>' +
+            '<button type="button" class="fld-x" data-act="borrarSal" data-id="' + s.id + '">Eliminar</button></div>').join(''));
+      }
+      function salInit(c) {
+        const P = pesData(c);
+        S.sf = { fecha: HOY, cabezas: String(c.cabezas), destino: 'Faena', comprador: '', modo: 'promedio', peso: String(Math.round(P.ult.peso)), rinde: '58', precio: '4000', base: 'vivo', nota: '' };
+        S.errSal = '';
+      }
+      function vFormSalida(c) {
+        if (!S.sf) salInit(c);
+        const f = S.sf, retiro = c.retiro && c.retiro.hasta >= HOY ? c.retiro.hasta : null;
+        return card(back('salVolver', 'Volver a salidas') + '<h3 class="fld-h3" style="margin:0 0 4px">Salida de ' + c.nombre + '</h3>' +
+          '<p class="fld-mini" style="margin:0 0 12px">' + c.cabezas + ' cabezas disponibles · ingresaron con ' + fn(c.pesoIngreso) + ' kg promedio el ' + fLarga(c.fechaIngreso) + '</p>' +
+          (retiro ? '<div class="fld-alerta" style="margin-top:0">⚠️ Retiro vigente: no enviar a faena antes del ' + fLarga(retiro) + '.</div>' : '') +
+          '<div class="fld-two"><div>' + field('Fecha de salida', inp('sf.fecha', f.fecha, 'type="date"')) + '</div><div>' + field('Cabezas que salen', inp('sf.cabezas', f.cabezas, 'type="number" inputmode="numeric"')) + '</div></div>' +
+          '<div class="fld-two"><div>' + field('Destino', sel('sf.destino', f.destino, ['Faena', 'Venta', 'Traslado', 'Otro'])) + '</div><div>' + field('Comprador (opcional)', inp('sf.comprador', f.comprador)) + '</div></div>' +
+          '<div class="fld-two"><div>' + field('Cargar como', sel('sf.modo', f.modo, [['promedio', 'Promedio por cabeza'], ['total', 'Peso total']])) + '</div><div>' + field(f.modo === 'total' ? 'Kg totales' : 'Kg por cabeza', inp('sf.peso', f.peso, 'type="number" inputmode="decimal"')) + '</div></div>' +
+          (f.destino === 'Faena' ? field('Rinde (%) (opcional)', inp('sf.rinde', f.rinde, 'type="number" inputmode="decimal" placeholder="Ej: 58"')) : '') +
+          '<div class="fld-two"><div>' + field('Precio de venta ($ por kg)', inp('sf.precio', f.precio, 'type="number" inputmode="decimal"')) + '</div>' +
+          (f.destino === 'Faena' ? '<div>' + field('El precio es por kg', sel('sf.base', f.base, [['vivo', 'Vivo'], ['gancho', 'Gancho (carne)']])) + '</div>' : '') + '</div>' +
+          field('Nota (opcional)', inp('sf.nota', f.nota)) + '<div id="salSum"></div><div class="fld-err" id="salErr">' + esc(S.errSal) + '</div>' +
+          btn('salGuardar', 'Registrar salida', 'verde') + btn('salVolver', 'Cancelar', 'sec'));
+      }
+      function salCalc() {
+        const c = D.corrales.find((x) => x.id === S.salC), f = S.sf;
+        const n = Math.round(Number(f.cabezas)) || 0, v = Number(f.peso) || 0;
+        const prom = f.modo === 'total' ? (n > 0 ? v / n : 0) : v, kgVivo = prom * n;
+        const rinde = f.destino === 'Faena' ? Number(f.rinde) || 0 : 0, kgCarne = rinde > 0 ? kgVivo * rinde / 100 : 0;
+        const dias = f.fecha ? diasEntre(c.fechaIngreso, f.fecha) : 0, gan = prom > 0 ? prom - c.pesoIngreso : 0;
+        const adpv = prom > 0 && dias > 0 ? gan / dias : null, gancho = f.destino === 'Faena' && f.base === 'gancho';
+        const precio = Number(f.precio) || 0, importe = precio > 0 ? precio * (gancho ? kgCarne : kgVivo) : 0;
+        return { c: c, n: n, prom: prom, kgVivo: kgVivo, rinde: rinde, kgCarne: kgCarne, dias: dias, gan: gan, adpv: adpv, gancho: gancho, importe: importe };
+      }
+      function salLive() {
+        const el = $('#salSum'); if (!el) return;
+        const k = salCalc();
+        el.innerHTML = k.prom > 0 && k.n > 0 ? sub('<div class="fld-tit" style="margin-bottom:4px">Resumen de la salida</div><div>Salen <b>' + k.n + '</b> de ' + k.c.cabezas + ' cabezas' + (k.n === k.c.cabezas ? ' (el corral se cierra)' : '') + '.</div><div>Peso: <b>' + fn(k.prom, 1) + ' kg</b> por cabeza · ' + fn(k.kgVivo) + ' kg en total.</div><div>Engorde: <b>' + (k.gan >= 0 ? '+' : '') + fn(k.gan, 1) + ' kg</b> por cabeza' + (k.dias > 0 ? ' en ' + k.dias + ' días' : '') + (k.adpv !== null ? ' (' + fn(k.adpv, 2) + ' kg/día)' : '') + '.</div>' + (k.kgCarne > 0 ? '<div>Carne estimada: <b>' + fn(k.kgCarne) + ' kg</b>.</div>' : '') + (k.importe > 0 ? '<div>Ingreso estimado: <b>' + plata(k.importe) + '</b>.</div>' : ''), 'margin:6px 0 14px;font-size:13px;line-height:1.7') : '';
+      }
+      function salGuardar() {
+        const k = salCalc(), c = k.c, f = S.sf, err = (m) => { S.errSal = m; const e = $('#salErr'); if (e) e.textContent = m; };
+        const retiro = c.retiro && c.retiro.hasta >= HOY ? c.retiro.hasta : null;
+        if (!f.fecha) return err('Elegí la fecha.');
+        if (!(k.n >= 1)) return err('Poné cuántas cabezas salen.');
+        if (k.n > c.cabezas) return err('Solo hay ' + c.cabezas + ' cabezas disponibles para esta salida.');
+        if (!(k.prom > 0)) return err('Poné el peso de salida.');
+        if (k.gancho && !(k.kgCarne > 0)) return err('Para vender por kg gancho cargá el rinde.');
+        if (retiro && f.destino === 'Faena' && !window.confirm('⚠️ Hay un retiro sanitario vigente hasta el ' + fLarga(retiro) + '. ¿Registrar la faena igual?')) return;
+        D.salidas.push({ id: nid(), corralId: c.id, fecha: f.fecha, cabezas: k.n, destino: f.destino, comprador: f.comprador.trim(), modo: f.modo, pesoPromedio: r1(k.prom), pesoTotal: Math.round(k.kgVivo), rinde: k.rinde || null, precioKg: Number(f.precio) || 0, base: f.base, importe: Math.round(k.importe), adpv: k.adpv !== null ? r2(k.adpv) : null, nota: f.nota.trim() });
+        c.cabezas -= k.n;
+        if (c.cabezas <= 0) { c.cabezas = 0; c.estado = 'cerrado'; c.fechaCierre = f.fecha; }
+        S.salC = null; S.sf = null; render(true);
+        toast('✅ Salida registrada: ' + k.n + ' cabezas · ' + plata(k.importe));
       }
 
-      /* ---------- Eventos ---------- */
+      /* ================= RESULTADOS ================= */
+      function vResultados() {
+        if (S.resC) return vDetalleRes(D.corrales.find((c) => c.id === S.resC));
+        const lista = D.corrales.slice().sort((a, b) => (a.estado === 'cerrado') - (b.estado === 'cerrado'));
+        return card('<p class="fld-mini" style="margin:0 0 12px">Elegí un corral para ver su conversión, su costo por kg producido y su margen.</p>' + lista.map((c) => {
+          const r = calcular(c);
+          return '<div class="fld-subc fld-click" data-act="resAbrir" data-id="' + c.id + '"><div class="fld-row"><b class="fld-nom">' + c.nombre + '</b>' + estadoPill(c) + '</div>' +
+            '<div class="fld-l1" style="line-height:1.6;margin-top:8px">Conversión: <b>' + (r.conv !== null ? fn(r.conv, 1) + ' : 1' : '—') + '</b> · Aumento: <b>' + (r.adpv !== null ? fn(r.adpv, 2) + ' kg/día' : '—') + '</b></div>' +
+            '<div class="fld-l1" style="line-height:1.6">Costo por kg: <b>' + (r.costoKg !== null ? '$ ' + fn(r.costoKg, 0) : '—') + '</b>' + (r.margen !== null ? ' · Margen: <b style="color:' + (r.margen >= 0 ? VM : TE) + '">' + plata(r.margen) + '</b>' : '') + '</div><div class="fld-go">Ver resultado →</div></div>';
+        }).join(''));
+      }
+      function vDetalleRes(c) {
+        const r = calcular(c);
+        if (S.rrC !== c.id) { S.rr = { racion: c.costoRacionKg > 0 ? String(c.costoRacionKg) : '', otros: c.otrosCostos > 0 ? String(c.otrosCostos) : '' }; S.rrC = c.id; }
+        const mc = r.margen === null ? undefined : r.margen >= 0 ? VM : TE;
+        return card(back('resVolver', 'Todos los corrales') + '<div class="fld-row" style="margin-bottom:12px"><h3 class="fld-h3" style="margin:0">' + c.nombre + '</h3><span class="fld-pill ' + (r.cerrado ? 'off' : '') + '">' + (r.cerrado ? 'Cerrado' : 'En engorde') + '</span></div>' +
+          kpis([kpi(r.conv !== null ? fn(r.conv, 1) + ' : 1' : '—', 'Conversión', VM), kpi(r.adpv !== null ? fn(r.adpv, 2) : '—', 'Aumento kg/día', EX), kpi(r.costoKg !== null ? '$ ' + fn(r.costoKg, 0) : '—', 'Costo por kg producido', CU)]) +
+          sub(tit('Producción') + fila('Días en engorde', r.dias) + fila('Cabezas ingresadas', r.ingresadas) + fila('Bajas', r.bajasN + ' (' + fn(r.pctBajas, 1) + '%)', r.bajasN > 0 ? TE : null) + fila('Kg de ración repartidos', fn(r.kgRacion) + ' kg') + fila('Kg producidos (ganados)', fn(r.kgGanados) + ' kg'), 'margin-bottom:14px') +
+          sub(tit('Costos y margen') + fila('Hacienda (compra)', r.costoHac > 0 ? plata(r.costoHac) : 'Falta el precio de compra') + fila('Alimentación', r.costoAlim > 0 ? plata(r.costoAlim) : 'Cargá el costo de la ración') + fila('Otros costos', r.otros > 0 ? plata(r.otros) : '—') + fila('Costo total', r.costoTotal > 0 ? plata(r.costoTotal) : '—') + fila('Ingresos por ventas', r.ingresos > 0 ? plata(r.ingresos) : '—') +
+            fila('Margen', r.margen !== null ? plata(r.margen) : r.cerrado ? 'Faltan precios para calcularlo' : 'Se calcula al cerrar el corral', mc) + (r.margen !== null && r.ingresadas > 0 ? fila('Margen por cabeza', plata(r.margen / r.ingresadas), mc) : ''), 'margin-bottom:14px') +
+          sub(tit('Datos para calcular los costos') + field('Costo promedio de la ración ($ por kg repartido)', inp('rr.racion', S.rr.racion, 'type="number" inputmode="decimal"')) + field('Otros costos del corral ($ en total: sanidad, mano de obra, flete…)', inp('rr.otros', S.rr.otros, 'type="number" inputmode="decimal"')) +
+            (S.msgRes ? '<div class="fld-ok">' + esc(S.msgRes) + '</div>' : '') + btn('resGuardar', 'Guardar y recalcular', 'verde', 'data-id="' + c.id + '"'), 'margin-bottom:14px') +
+          '<p class="fld-mini" style="margin:0">Los kg producidos suman lo ganado por los animales que ya salieron más lo que llevan ganado los que siguen en el corral, según la última pesada. La ración se cuenta tal cual se reparte.</p>');
+      }
+
+      /* ================= EVENTOS ================= */
       root.addEventListener('click', (e) => {
-        const t = e.target.closest('[data-fl],[data-corral],[data-act]');
+        const t = e.target.closest('[data-sec],[data-act]');
         if (!t || !root.contains(t)) return;
-        if (t.dataset.fl) return setTab(t.dataset.fl);
-        if (t.dataset.corral !== undefined) { S.sel = Number(t.dataset.corral); S.msgPes = ''; return setTab('pesadas'); }
-        const act = t.dataset.act;
-        if (act === 'reset') { iniciar(); return setTab('corrales'); }
-        if (act === 'registrar') return registrarTanda();
-        if (act === 'cargar') {
-          const kg = parseFloat(String((q('#flKg') || {}).value || '').replace(',', '.'));
-          if (!(kg >= 100 && kg <= 800)) { S.msgPes = 'Ingresá un peso promedio válido (entre 100 y 800 kg).'; return pesLive(); }
-          agregarPesada(Math.round(kg * 10) / 10, '✅ Pesada cargada: ' + kg + ' kg. La estimación se actualizó.');
-          q('#flKg').value = '';
-        }
-        if (act === 'csv') {
-          const c = corrales[S.sel], k = calc(c);
-          const kg = Math.round(k.last[1] + k.gdp * (0 - k.last[0]) + 1);
-          agregarPesada(kg, '📥 CSV leído: ' + (c.cab - 1) + ' pesadas válidas (1 descartada por lectura incompleta). Promedio ' + kg + ' kg.');
+        if (t.dataset.sec) return go(t.dataset.sec);
+        const a = t.dataset.act, id = t.dataset.id;
+        const cor = (x) => D.corrales.find((c) => c.id === x);
+        switch (a) {
+          case 'volverApp': return toast('En la app real, este botón te lleva de vuelta a MiAgroData.');
+          case 'nuevo': S.nuevo = true; return render(true);
+          case 'cancelarNuevo': S.nuevo = false; return render(true);
+          case 'guardarNuevo': {
+            const f = S.nc, er = $('#ncErr');
+            if (!f.nombre.trim() || !Number(f.cabezas) || !Number(f.peso)) { er.textContent = 'Completá el nombre del corral, las cabezas y el peso de ingreso.'; return; }
+            D.corrales.push({ id: nid(), nombre: f.nombre.trim(), categoria: f.categoria, cabezas: Number(f.cabezas), bajas: 0, fechaIngreso: f.fecha || HOY, pesoIngreso: Number(f.peso), origen: f.origen.trim(), precioCompra: Number(f.precio) || 0, estado: 'en engorde', pesoObjetivo: 0, racion: 0, costoRacionKg: 288, otrosCostos: 0, pes: [] });
+            S.nc = { nombre: '', categoria: 'Terneros', cabezas: '', peso: '', precio: '', fecha: HOY, origen: '' }; S.nuevo = false; render(true); return toast('✅ Corral guardado. Ya figura en Mixer, Pesadas y Salidas.');
+          }
+          case 'abrir': S.abierto = id; S.pest = 'resumen'; S.obj = ''; return render(true);
+          case 'cerrarFicha': S.abierto = null; return render(true);
+          case 'pest': S.pest = id; return render();
+          case 'pesAbrir': S.pesC = id; S.obj = ''; S.msgPes = ''; return render(true);
+          case 'pesVolver': S.pesC = null; return render(true);
+          case 'guardarObj': { const c = cor(id), v = Number(S.obj); c.pesoObjetivo = v > 0 ? v : 0; S.msgPes = ''; render(); return toast(v > 0 ? '✅ Peso objetivo guardado: ' + fn(v) + ' kg' : 'Peso objetivo quitado'); }
+          case 'guardarPes': {
+            const c = cor(id), f = S.pf, v = Number(f.valor);
+            if (!v || v <= 0) { S.msgPes = '!Poné el peso.'; return render(); }
+            if (!f.fecha) { S.msgPes = '!Elegí la fecha.'; return render(); }
+            const peso = f.modo === 'total' ? v / c.cabezas : v;
+            c.pes = c.pes.filter((p) => p.fecha !== f.fecha); c.pes.push({ id: nid(), fecha: f.fecha, peso: Math.round(peso * 10) / 10, nota: f.nota.trim() });
+            S.pf = { fecha: HOY, modo: 'promedio', valor: '', cab: '', nota: '' }; S.msgPes = 'Pesada guardada: la curva y la fecha de salida se actualizaron.'; return render();
+          }
+          case 'borrarPes': { const c = cor(id); c.pes = c.pes.filter((p) => p.id !== t.dataset.p); return render(); }
+          case 'csv': {
+            const c = cor(id), P = pesData(c), d = diasEntre(P.ult.fecha, HOY), peso = Math.round((P.ult.peso + (P.adpv || 1.2) * Math.max(d, 1)) * 10) / 10;
+            c.pes = c.pes.filter((p) => p.fecha !== HOY); c.pes.push({ id: nid(), fecha: HOY, peso: peso, nota: 'Importada de la balanza' });
+            S.msgPes = 'Se leyeron ' + Math.round(c.cabezas * 0.97) + ' pesadas de la balanza. Promedio: ' + fn(peso, 1) + ' kg.'; return render();
+          }
+          case 'mxModo': S.mx.modo = id; return render();
+          case 'mxTodos': { S.mx.sel = {}; D.corrales.forEach((c) => { S.mx.sel[c.id] = id === '1'; }); $('#mxRows').innerHTML = mxRows(); return mxLive(); }
+          case 'mxGuardar': return mxGuardar();
+          case 'insAbrir': S.insId = id; S.errIns = ''; return render(true);
+          case 'insVolver': S.insId = null; return render(true);
+          case 'imodo': S.imodo = id; S.errIns = ''; return render();
+          case 'guardarIng': {
+            const i = D.insumos.find((x) => x.id === S.insId), f = S.fi, cant = Number(f.cantidad);
+            if (!f.fecha) { S.errIns = 'Elegí la fecha.'; return render(); }
+            if (!(cant > 0)) { S.errIns = 'Poné la cantidad que ingresó.'; return render(); }
+            D.movs.push({ id: nid(), insumoId: i.id, tipo: 'ingreso', fecha: f.fecha, cantidad: cant, precioUnit: Number(f.precio) || 0, proveedor: f.proveedor.trim(), motivo: '', nota: f.nota.trim() });
+            S.fi = { fecha: HOY, cantidad: '', precio: '', proveedor: '', nota: '' }; S.errIns = ''; render(); return toast('✅ Ingreso guardado: el stock se actualizó.');
+          }
+          case 'guardarSal': {
+            const i = D.insumos.find((x) => x.id === S.insId), g = S.fs, cant = Number(g.cantidad);
+            if (!g.fecha) { S.errIns = 'Elegí la fecha.'; return render(); }
+            if (!(cant > 0)) { S.errIns = 'Poné la cantidad que salió.'; return render(); }
+            if (cant > stockDe(i.id) && !window.confirm('Hay ' + fn(stockDe(i.id), 1) + ' ' + i.unidad + ' en stock y estás sacando ' + fn(cant, 1) + '. El stock va a quedar en negativo. ¿Seguir igual?')) return;
+            D.movs.push({ id: nid(), insumoId: i.id, tipo: 'salida', fecha: g.fecha, cantidad: cant, precioUnit: 0, proveedor: '', motivo: g.motivo, nota: g.nota.trim() });
+            S.fs = { fecha: HOY, cantidad: '', motivo: 'Consumo en corrales', nota: '' }; S.errIns = ''; render(); return toast('✅ Salida guardada: el stock se actualizó.');
+          }
+          case 'borrarMov': D.movs = D.movs.filter((m) => m.id !== id); return render();
+          case 'salAbrir': S.salC = id; S.sf = null; return render(true);
+          case 'salVolver': S.salC = null; S.sf = null; return render(true);
+          case 'salGuardar': return salGuardar();
+          case 'borrarSal': {
+            const s = D.salidas.find((x) => x.id === id), c = cor(s.corralId);
+            c.cabezas += s.cabezas; if (c.estado === 'cerrado') { c.estado = 'en engorde'; delete c.fechaCierre; }
+            D.salidas = D.salidas.filter((x) => x.id !== id); render(); return toast('Salida eliminada: las cabezas volvieron al corral.');
+          }
+          case 'resAbrir': S.resC = id; S.rrC = null; S.msgRes = ''; return render(true);
+          case 'resVolver': S.resC = null; S.msgRes = ''; return render(true);
+          case 'resGuardar': { const c = cor(id); c.costoRacionKg = Number(S.rr.racion) || 0; c.otrosCostos = Number(S.rr.otros) || 0; S.msgRes = 'Guardado.'; return render(); }
         }
       });
 
       root.addEventListener('input', (e) => {
-        const id = e.target.id;
-        if (id === 'flObj') { corrales[S.sel].obj = Number(e.target.value); pesLive(); }
-        else if (id === 'flMixer') { S.mixerKg = Number(e.target.value); S.msgMix = ''; mixLive(); }
-        else if (id === 'flPrecio') { S.precio = Number(e.target.value); resLive(); }
+        const k = e.target.dataset.in; if (!k) return;
+        const v = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+        const p = k.split(':'), key = p[0], id = p[1];
+        const set = { 'nc.nombre': 1, 'nc.categoria': 1, 'nc.cabezas': 1, 'nc.peso': 1, 'nc.precio': 1, 'nc.fecha': 1, 'nc.origen': 1 };
+        if (set[key]) { S.nc[key.slice(3)] = v; return; }
+        switch (key) {
+          case 'fq': S.fq = v; return renderCorList();
+          case 'fe': S.fe = v; return renderCorList();
+          case 'fc': S.fc = v; return renderCorList();
+          case 'fo': S.fo = v; return renderCorList();
+          case 'obj': S.obj = v; return;
+          case 'pf.fecha': case 'pf.valor': case 'pf.cab': case 'pf.nota': S.pf[key.slice(3)] = v; return;
+          case 'pf.modo': S.pf.modo = v; return render();
+          case 'mx.fecha': case 'mx.nota': S.mx[key.slice(3)] = v; return;
+          case 'mx.total': S.mx.total = v; return mxLive();
+          case 'mx.dieta': S.mx.dieta = v; return mxLive();
+          case 'mx.busca': S.mx.busca = v; $('#mxRows').innerHTML = mxRows(); return mxLive();
+          case 'mx.chk': S.mx.sel[id] = v; $('#mxRows').innerHTML = mxRows(); return mxLive();
+          case 'mx.man': S.mx.manual[id] = v; return mxLive();
+          case 'mx.com': S.mx.comedero[id] = v; return;
+          case 'fi.fecha': case 'fi.cantidad': case 'fi.precio': case 'fi.proveedor': case 'fi.nota': S.fi[key.slice(3)] = v; return;
+          case 'fs.fecha': case 'fs.cantidad': case 'fs.motivo': case 'fs.nota': S.fs[key.slice(3)] = v; return;
+          case 'sf.destino': case 'sf.modo': case 'sf.base': S.sf[key.slice(3)] = v; return render();
+          case 'sf.fecha': case 'sf.cabezas': case 'sf.comprador': case 'sf.peso': case 'sf.rinde': case 'sf.precio': case 'sf.nota': S.sf[key.slice(3)] = v; return salLive();
+          case 'rr.racion': S.rr.racion = v; return;
+          case 'rr.otros': S.rr.otros = v; return;
+        }
       });
 
-      iniciar();
-      setTab('corrales');
+      const reset = document.getElementById('fldReset');
+      if (reset) reset.addEventListener('click', () => { init(); render(true); toast('Demo reiniciada'); });
+      init();
+      render(true);
     })();
 
   </script>
