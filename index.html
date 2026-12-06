@@ -3238,7 +3238,24 @@ document.querySelectorAll('a[href*="utm_source=landing"]').forEach(function (a) 
   a.addEventListener('click', function () { if (window.fbq) fbq('track', 'Lead'); });
 });
 </script>
-  
+
+<script>
+(function () {
+  var p = new URLSearchParams(location.search), found = {};
+  ['utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(function (k) {
+    if (p.get(k)) found[k] = p.get(k);
+  });
+  if (p.get('utm_source')) found.ad_source = p.get('utm_source');
+  try { if (Object.keys(found).length) localStorage.setItem('mad_utm', JSON.stringify(found)); } catch (e) {}
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem('mad_utm') || '{}'); } catch (e) {}
+  document.querySelectorAll('a[href*="utm_source=landing"]').forEach(function (a) {
+    var u = new URL(a.href);
+    Object.keys(saved).forEach(function (k) { u.searchParams.set(k, saved[k]); });
+    a.href = u.toString();
+  });
+})();
+</script>
   
 </body>
 </html>
