@@ -40,6 +40,19 @@ src="https://www.facebook.com/tr?id=3592392197587785&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 
+  <script>
+  // Guarda de qué anuncio vino el usuario (para atribuir el registro)
+  (function () {
+    try {
+      var p = new URLSearchParams(location.search), f = {};
+      ['utm_campaign', 'utm_medium', 'utm_content', 'utm_term', 'ad_source', 'fbclid'].forEach(function (k) {
+        if (p.get(k)) f[k] = p.get(k);
+      });
+      if (Object.keys(f).length) localStorage.setItem('mad_utm', JSON.stringify(f));
+    } catch (e) {}
+  })();
+</script>
+
   <style>
     :root {
       --bg: #F6F5F0;
