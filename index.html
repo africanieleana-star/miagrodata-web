@@ -1434,6 +1434,11 @@ src="https://www.facebook.com/tr?id=3592392197587785&ev=PageView&noscript=1"
         z-index: 2;
       }
     }
+
+  .plan-card {
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
     
   </style>
 </head>
@@ -2268,6 +2273,30 @@ function vBuscar() {
         </div>
       </div>
     </section>
+
+    <script>
+(function () {
+  var cards = document.querySelectorAll('#suscripcion .plan-card');
+
+  function select(card) {
+    cards.forEach(function (c) {
+      var btn = c.querySelector('.btn');
+      var on = (c === card);
+      c.classList.toggle('featured', on);
+      if (btn) {
+        btn.classList.toggle('btn-primary', on);
+        btn.classList.toggle('btn-outline', !on);
+      }
+    });
+  }
+
+  cards.forEach(function (c) {
+    c.addEventListener('mouseenter', function () { select(c); });
+    c.addEventListener('click', function () { select(c); });
+    c.addEventListener('focusin', function () { select(c); });
+  });
+})();
+</script>
 
     <!-- FAQ (INTERACTIVE ACCORDIONS) -->
     <section id="faq">
